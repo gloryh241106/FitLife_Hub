@@ -34,18 +34,31 @@ UNION ALL SELECT N'Có gói nhưng đã hết hạn hết', COUNT(*) FROM G WHER
 UNION ALL SELECT N'Có gói còn hạn', COUNT(*) FROM G WHERE ConHan = 1
 UNION ALL SELECT N'Đang mở lượt check-in', COUNT(DISTINCT MaHoiVien) FROM dbo.CHECKIN WHERE TrangThaiLuot = N'Đang mở';
 
-/* 3. KB01: ca "sai dịch vụ" và "sai chi nhánh".
-      3a. Hội viên chỉ có gói thuộc đúng một loại dịch vụ (ví dụ chỉ Spa) -> thử vào dịch vụ khác.
-      3b. Dịch vụ có trong gói nhưng có chi nhánh không cung cấp (cần > 0 thì mới dựng được ca sai chi nhánh). */
-SELECT N'Cặp (gói, chi nhánh) mà chi nhánh không cung cấp dịch vụ nào trong gói' AS KiemTra, COUNT(*) AS SoCap
-FROM dbo.GOIDICHVU g CROSS JOIN dbo.CHINHANH cn
-WHERE NOT EXISTS (SELECT 1 FROM dbo.GOI_DICHVU gd
-                  JOIN dbo.CUNGCAP_DICHVU cc ON cc.MaDV = gd.MaDV AND cc.MaCN = cn.MaCN
-                  WHERE gd.MaGoi = g.MaGoi);
-SELECT cn.MaCN, dv.TenDV AS DichVuTrongGoiNhungChiNhanhKhongCoSan
+/* 3. KB01: "sai chi nhánh" xét đúng dịch vụ yêu cầu, không xét mọi dịch vụ trong gói.
+      CN12 thiếu DV03 (GroupX), nhưng có DV01/DV02; không tự đổi dịch vụ để cho qua.
+      Xem data/csv/FIXTURE_HUONG_DAN.md và tests/03_P207_DoiChieu_KB01_KB07.sql
+      để kiểm chứng đủ 40 ca, gồm cả nhóm không có quyền Gym ("sai dịch vụ"). */
+SELECT cn.MaCN, dv.MaDV AS MaDVYeuCau, dv.TenDV AS DichVuChiNhanhKhongCungCap
 FROM dbo.CHINHANH cn CROSS JOIN dbo.DICHVU dv
 WHERE EXISTS (SELECT 1 FROM dbo.GOI_DICHVU gd WHERE gd.MaDV = dv.MaDV)
   AND NOT EXISTS (SELECT 1 FROM dbo.CUNGCAP_DICHVU cc WHERE cc.MaCN = cn.MaCN AND cc.MaDV = dv.MaDV);
+
+DECLARE @MocKB01 datetime2(0) = '2026-12-01T07:00:00';
+DECLARE @CNKB01 varchar(20) = 'CN12', @DVKB01 varchar(20) = 'DV03';
+SELECT N'KB01: có quyền dịch vụ yêu cầu nhưng chi nhánh không cung cấp' AS KiemTra,
+       h.MaHoiVien, s.MaSoHuuGoi, @CNKB01 AS MaCN, q.MaDV AS MaDVYeuCau
+FROM dbo.HOADON h
+JOIN dbo.CHITIET_HOADON c ON c.MaHoaDon = h.MaHoaDon
+JOIN dbo.DIEUKIEN_CAPGOI d ON d.MaChiTiet = c.MaChiTiet
+JOIN dbo.SOHUU_GOI s ON s.MaChiTiet = d.MaChiTiet
+JOIN dbo.QUYEN_DICHVU q ON q.MaSoHuuGoi = s.MaSoHuuGoi
+WHERE h.MaHoiVien IN (1,6,8,9,31,32,33,36,38,40)
+  AND h.KetQuaThanhToan = N'Thành công' AND q.MaDV = @DVKB01
+  AND d.ThoiDiemBatDau <= @MocKB01 AND @MocKB01 < d.ThoiDiemHetHan
+  AND d.SoBuoiDuocCap IS NULL
+  AND NOT EXISTS (SELECT 1 FROM dbo.CUNGCAP_DICHVU cc
+                  WHERE cc.MaCN = @CNKB01 AND cc.MaDV = @DVKB01)
+ORDER BY h.MaHoiVien, s.MaSoHuuGoi;
 
 /* 4. KB05: lượt thiếu giờ ra mà thời điểm xử lý thủ công sau lần check-in kế tiếp của cùng hội viên. */
 ;WITH X AS (
@@ -55,12 +68,30 @@ WHERE EXISTS (SELECT 1 FROM dbo.GOI_DICHVU gd WHERE gd.MaDV = dv.MaDV)
 SELECT N'KB05: xử lý thủ công sau lần vào kế tiếp' AS KiemTra, COUNT(*) AS SoTruongHop
 FROM X WHERE ThoiGianRa IS NULL AND ThoiDiemXuLyThuCong IS NOT NULL AND VaoKeTiep IS NOT NULL AND ThoiDiemXuLyThuCong > VaoKeTiep;
 
-/* 5. KB07: buổi hoàn thành mà chi nhánh trên LICHHEN khác nơi công tác lúc dạy (kỳ vọng 0). */
-SELECT l.MaLichHen, l.MaPT, l.ThoiGianBatDau, l.MaCN AS CN_TrenLich, ct.MaCN AS CN_TheoLichSuCongTac
+/* 5. KB07: nơi dạy thực tế có thể khác nơi công tác lúc bắt đầu dạy.
+      Ảnh nền có đúng 3 ca cố ý NV007: 61869, 62496, 63123; không sửa LICHHEN.MaCN.
+      Mỗi lịch phải khớp đúng một khoảng công tác [bắt đầu, kết thúc).
+      Script 03_P207_DoiChieu_KB01_KB07.sql kiểm chứng chi tiết và phân bổ 1/2/0 buổi. */
+SELECT l.MaLichHen, l.MaPT, l.ThoiGianBatDau, l.MaCN AS CN_TrenLich,
+       ct.MaCN AS CN_TheoLichSuCongTac, ct.SoKhoangKhop,
+       CASE WHEN ct.SoKhoangKhop <> 1 THEN N'Lỗi: không khớp đúng một khoảng công tác'
+            WHEN e.MaLichHen IS NOT NULL THEN N'Fixture cố ý: nơi dạy khác nơi công tác'
+            ELSE N'Cần đối chiếu: khác fixture đã mô tả' END AS GhiChu
 FROM dbo.LICHHEN l
-LEFT JOIN dbo.LICHSU_CONGTAC ct ON ct.MaNhanVien = l.MaPT AND ct.ThoiDiemBatDau <= l.ThoiGianBatDau
-     AND (ct.ThoiDiemKetThuc IS NULL OR l.ThoiGianBatDau < ct.ThoiDiemKetThuc)
-WHERE l.TrangThai = N'Đã hoàn thành' AND (ct.MaCN IS NULL OR ct.MaCN <> l.MaCN)
+OUTER APPLY (
+    SELECT COUNT(*) AS SoKhoangKhop, MIN(ls.MaCN) AS MaCN
+    FROM dbo.LICHSU_CONGTAC ls
+    WHERE ls.MaNhanVien = l.MaPT AND ls.ThoiDiemBatDau <= l.ThoiGianBatDau
+      AND (ls.ThoiDiemKetThuc IS NULL OR l.ThoiGianBatDau < ls.ThoiDiemKetThuc)
+) ct
+LEFT JOIN (VALUES
+    (61869, CONVERT(datetime2(0),'2026-11-15T10:00:00'), 'CN02', 'CN01'),
+    (62496, CONVERT(datetime2(0),'2026-11-16T10:00:00'), 'CN03', 'CN02'),
+    (63123, CONVERT(datetime2(0),'2026-11-17T10:00:00'), 'CN03', 'CN02')
+) e(MaLichHen, ThoiGianBatDau, NoiDay, NoiCongTac)
+    ON e.MaLichHen = l.MaLichHen AND l.MaPT = 'NV007'
+   AND e.ThoiGianBatDau = l.ThoiGianBatDau AND e.NoiDay = l.MaCN AND e.NoiCongTac = ct.MaCN
+WHERE l.TrangThai = N'Đã hoàn thành' AND (ct.SoKhoangKhop <> 1 OR ct.MaCN <> l.MaCN)
 ORDER BY l.MaPT, l.ThoiGianBatDau;
 
 /* 6. KB07: các PT chuyển chi nhánh trong tháng 11/2026 và số buổi hoàn thành trước, sau mốc chuyển. */

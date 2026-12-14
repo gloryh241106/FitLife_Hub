@@ -112,5 +112,6 @@ GROUP BY t.name ORDER BY t.name;
 Tổng phải là 1.304.717 dòng (`CHECKIN` 750.000, `CHITIET_HOADON` 129.600, `QUYEN_DICHVU` 90.000, `HOADON` và `LICHHEN` mỗi bảng 72.000, `HOIVIEN` 70.000, `DIEUKIEN_CAPGOI` và `SOHUU_GOI` mỗi bảng 60.000). Xem thử `SELECT TOP 5 * FROM dbo.CHINHANH;`, chữ tiếng Việt phải đọc được.
 
 Sau đó:
-1. Chạy `solutions/KB10_01_proc.sql` rồi `EXEC dbo.usp_KB10_KhoiTao '2026-11-30';`.
-2. Chạy `tests/kiem_tra_du_lieu_co_ban.sql` (mọi dòng "Đạt") và `tests/kiem_tra_du_lieu_tinh_huong.sql`.
+1. Trước mọi ca ghi, chạy [03_P207_DoiChieu_KB01_KB07.sql](../../tests/03_P207_DoiChieu_KB01_KB07.sql): kỳ vọng 40/40 ca KB01, 3/3 lịch KB07 và phân bổ CN01/CN02/CN03 = 1/2/0 buổi. Xem [FIXTURE_HUONG_DAN.md](FIXTURE_HUONG_DAN.md) để chọn đúng dịch vụ đầu vào KB01 và hiểu ba lịch cố ý của NV007. Đây là kiểm chứng dữ liệu, chưa phải đo hiệu năng.
+2. Chạy `solutions/KB10_01_proc.sql` rồi `EXEC dbo.usp_KB10_KhoiTao '2026-11-30';`.
+3. Chạy `tests/kiem_tra_du_lieu_co_ban.sql` (mọi dòng "Đạt") và `tests/kiem_tra_du_lieu_tinh_huong.sql`.

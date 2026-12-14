@@ -50,6 +50,8 @@ Chạy lần lượt từ `01` đến `06` trên một CSDL trống. Mỗi file 
 
 CSV của 17 bảng (QUYTAC_HANG đã có sẵn trong `03_ddl_hoivien.sql`), tổng cộng 18 bảng khoảng 1,3 triệu dòng, sinh với seed 2627, mốc dữ liệu 30/11/2026. `CHECKIN.csv` nặng khoảng 60 MB nên chỉ có bản nén `CHECKIN.zip`; giải nén trước khi nạp. Thứ tự nạp và hai cách nạp (SQL Server trên Windows bằng `BULK INSERT`, hoặc SQL Server trong Docker/Linux bằng PowerShell) xem [sql/data/csv/README.md](sql/data/csv/README.md).
 
+Tham số fixture và giải thích hai ca KB01/KB07 sau review nằm ở [FIXTURE_HUONG_DAN.md](sql/data/csv/FIXTURE_HUONG_DAN.md). KB01 kiểm tra đúng dịch vụ yêu cầu tại chi nhánh (CN12/DV03 bị từ chối, CN12/DV01 hoặc DV02 có thể hợp lệ). Ba lịch NV007 khác nơi công tác là ca cố ý; KB07 phân bổ theo lịch sử công tác tại giờ bắt đầu, riêng ba lịch cho CN01/CN02/CN03 là 1/2/0 buổi.
+
 ### sql/solutions: giải pháp theo kịch bản
 
 Mỗi kịch bản có hai file:
@@ -65,6 +67,7 @@ Hiện có KB08 (cô lập SNAPSHOT chống phantom read khi báo cáo doanh thu
 |---|---|---|
 | `kiem_tra_ddl_rang_buoc.sql` | Thử vi phạm khóa, CHECK, UNIQUE xem có bị chặn đúng không | Sau `ddl/` (bảng còn trống) |
 | `kiem_tra_du_lieu_co_ban.sql` | Số dòng từng bảng, ràng buộc không bị tắt, các quy tắc nghiệp vụ trong dữ liệu | Sau khi nạp CSV |
+| [`03_P207_DoiChieu_KB01_KB07.sql`](sql/tests/03_P207_DoiChieu_KB01_KB07.sql) | Kiểm chứng 40 ca điều kiện KB01 và 3 lịch cố ý KB07; sai kỳ vọng thì `THROW`. Chỉ đọc dữ liệu, chưa phải benchmark hoặc kiểm thử procedure | Ngay sau khi nạp CSV, trước mọi ca ghi |
 | `kiem_tra_du_lieu_tinh_huong.sql` | Dữ liệu có đủ các tình huống cố ý cho KB01, KB02, KB05, KB07, KB10 không | Sau khi nạp CSV và chạy `usp_KB10_KhoiTao` |
 | `KB10_doi_chieu.sql` | Điểm và chi tiêu đang lưu phải khớp cách tính lại từ hóa đơn (kết quả đúng: 0 hội viên lệch). Dùng ngày hiện tại; với dữ liệu mốc 30/11/2026 hãy đặt `@D` thành `'2026-11-30'` | Sau khi tạo thủ tục KB10 và khởi tạo điểm |
 | `KB08_phien_A_baocao.sql`, `KB08_phien_B_thanhtoan.sql` | Hai phiên SSMS chạy tay để thấy phantom read: mở phiên A, trong 15 giây chạy phiên B ở tab khác | Khi thử mức cô lập KB08 |
@@ -77,6 +80,7 @@ Có `mau_do_hieu_nang.sql` (mẫu cách đo, xóa bộ đệm, bật thống kê
 
 1. Chạy `sql/ddl/01_...` đến `06_...` theo thứ tự. File 01 tự tạo CSDL `CSDLNC_FITLIFE_HUB` nếu chưa có, và mỗi file DDL tự chuyển sang CSDL đó bằng `USE`, nên không bao giờ tạo nhầm vào `master`.
 2. Giải nén `sql/data/csv/CHECKIN.zip`, nạp 17 file CSV theo `sql/data/csv/README.md`.
+   Chạy `sql/tests/03_P207_DoiChieu_KB01_KB07.sql` trên dữ liệu vừa nạp trước mọi ca ghi; kỳ vọng KB01 đạt 40/40, KB07 đạt 3/3 và phân bổ 1/2/0 buổi.
 3. Tạo thủ tục của kịch bản (ví dụ `solutions/KB10_01_proc.sql`), rồi `EXEC dbo.usp_KB10_KhoiTao '2026-11-30'`.
 4. Chạy `tests/kiem_tra_du_lieu_co_ban.sql` và `tests/kiem_tra_du_lieu_tinh_huong.sql`.
 5. Đo Base theo "Quy trình đo chung", sau đó mới chạy `solutions/KBxx_02_index.sql`, kiểm lại bằng các file đối chiếu trong `tests/`, rồi đo Opt.
