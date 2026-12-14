@@ -1,0 +1,62 @@
+﻿-- KB10_01_01.rpt: Thanh toan 1 hoa don cua hoi vien IT hoa don (MaHoiVien=1, 1 hoa don thanh cong); hoa don 43, ThoiDiem 2026-11-30 12:00:00
+-- Thu tuc: dbo.usp_KB10_Opt | Lan do: 1 | STT: 01 | Giai doan: Opt
+-- Moi truong: 16.0.4305.5 | 3 | CPU logic=12 | RAM MB=6249
+-- Lenh do: EXEC dbo.usp_KB10_Opt @MaHoaDon = 43, @PhuongThuc = N'VNPay', @ThamChieuNguon = 'DO-Opt', @ThoiDiem = '2026-11-30 12:00:00';
+
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 3 ms, elapsed time = 12 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HOADON'. Scan count 0, logical reads 22, physical reads 8, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 20 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 5 ms,  elapsed time = 14 ms.
+SQL Server parse and compile time: 
+   CPU time = 15 ms, elapsed time = 103 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HOIVIEN'. Scan count 0, logical reads 3, physical reads 3, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 3 ms,  elapsed time = 5 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HOIVIEN'. Scan count 0, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 1 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 19 ms,  elapsed time = 109 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 31 ms,  elapsed time = 157 ms.

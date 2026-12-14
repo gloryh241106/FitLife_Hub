@@ -30,6 +30,7 @@ sql/
   tests/       Kiểm tra DDL, kiểm tra dữ liệu, đối chiếu kết quả, kịch bản chạy đồng thời
 app/           Ứng dụng demo (Node/Express + React); chưa có mã
 docs/evidence/ Ảnh minh chứng tiến độ, ảnh chụp kết quả đưa vào báo cáo; chưa có file
+docs/ket_qua_do/ Kết quả đo hiệu năng theo từng KB (KBxx_AVR.md, thư mục Base và Opt chứa .rpt, .sqlplan); hiện có KB08, KB10
 ```
 
 ### sql/ddl: tạo bảng
@@ -70,7 +71,7 @@ Hiện có KB08 (cô lập SNAPSHOT chống phantom read khi báo cáo doanh thu
 
 ### sql/baseline
 
-Hiện chỉ có `mau_do_hieu_nang.sql`: mẫu cách đo (xóa bộ đệm, bật thống kê) trên CSDL `TEST`, không thuộc lược đồ thật. Thủ tục `usp_KBxx_Base` của KB08 và KB10 hiện nằm chung với `usp_KBxx_Opt` trong `sql/solutions/KBxx_01_proc.sql`.
+Có `mau_do_hieu_nang.sql` (mẫu cách đo, xóa bộ đệm, bật thống kê, trên CSDL `TEST`, không thuộc lược đồ thật) và `KB08_KB10_do_baseline.sql` (lệnh đo KB08 và KB10 trên CSDL thật; kết quả đo nằm ở `docs/ket_qua_do/`). Thủ tục `usp_KBxx_Base` của KB08 và KB10 hiện nằm chung với `usp_KBxx_Opt` trong `sql/solutions/KBxx_01_proc.sql`.
 
 ## Chạy từ đầu trên máy mình
 
