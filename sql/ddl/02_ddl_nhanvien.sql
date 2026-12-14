@@ -2,6 +2,8 @@
    Chạy sau 01 (tham chiếu CHINHANH).
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).
    Chạy lại được nhiều lần: bảng/chỉ mục đã có thì bỏ qua. */
+USE CSDLNC_FITLIFE_HUB
+
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO

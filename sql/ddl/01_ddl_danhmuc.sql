@@ -1,4 +1,7 @@
-﻿/* Danh mục dùng chung: CHINHANH, DICHVU, CUNGCAP_DICHVU, GOIDICHVU, GOI_DICHVU, SANPHAM, TONKHO
+﻿CREATE DATABASE CSDLNC_FITLIFE_HUB
+GO
+USE CSDLNC_FITLIFE_HUB
+/* Danh mục dùng chung: CHINHANH, DICHVU, CUNGCAP_DICHVU, GOIDICHVU, GOI_DICHVU, SANPHAM, TONKHO
    Chạy đầu tiên, không phụ thuộc file nào.
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).
    Chạy lại được nhiều lần: bảng/chỉ mục đã có thì bỏ qua. */

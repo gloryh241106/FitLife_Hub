@@ -1,4 +1,6 @@
-﻿/* Hóa đơn và chi tiết hóa đơn: HOADON, CHITIET_HOADON
+﻿USE CSDLNC_FITLIFE_HUB
+
+/* Hóa đơn và chi tiết hóa đơn: HOADON, CHITIET_HOADON
    Chạy sau 03. Có 3 chỉ mục UNIQUE nghiệp vụ (KB03, KB04); các chỉ mục tối ưu nằm ở sql/solutions, không tạo ở đây.
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).
    Chạy lại được nhiều lần: bảng/chỉ mục đã có thì bỏ qua. */

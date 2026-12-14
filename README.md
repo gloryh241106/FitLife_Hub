@@ -47,7 +47,7 @@ Chạy lần lượt từ `01` đến `06` trên một CSDL trống. Mỗi file 
 
 ### sql/data/csv: dữ liệu mô phỏng
 
-CSV của 17 bảng (QUYTAC_HANG đã có sẵn trong `03_ddl_hoivien.sql`), tổng cộng 18 bảng khoảng 1,3 triệu dòng, sinh với seed 2627, mốc dữ liệu 30/11/2026. `CHECKIN.csv` nặng khoảng 60 MB nên chỉ có bản nén `CHECKIN.zip`; giải nén trước khi nạp. Thứ tự nạp và lệnh `BULK INSERT` xem [sql/data/csv/README.md](sql/data/csv/README.md).
+CSV của 17 bảng (QUYTAC_HANG đã có sẵn trong `03_ddl_hoivien.sql`), tổng cộng 18 bảng khoảng 1,3 triệu dòng, sinh với seed 2627, mốc dữ liệu 30/11/2026. `CHECKIN.csv` nặng khoảng 60 MB nên chỉ có bản nén `CHECKIN.zip`; giải nén trước khi nạp. Thứ tự nạp và hai cách nạp (SQL Server trên Windows bằng `BULK INSERT`, hoặc SQL Server trong Docker/Linux bằng PowerShell) xem [sql/data/csv/README.md](sql/data/csv/README.md).
 
 ### sql/solutions: giải pháp theo kịch bản
 

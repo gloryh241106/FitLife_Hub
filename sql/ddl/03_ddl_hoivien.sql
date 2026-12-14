@@ -1,4 +1,6 @@
-﻿/* Hội viên và quy tắc xếp hạng: QUYTAC_HANG, HOIVIEN
+﻿USE CSDLNC_FITLIFE_HUB
+
+/* Hội viên và quy tắc xếp hạng: QUYTAC_HANG, HOIVIEN
    Chạy sau 02. Phải chạy trước 04 vì HOADON tham chiếu HOIVIEN.
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).
    Chạy lại được nhiều lần: bảng/chỉ mục đã có thì bỏ qua. */

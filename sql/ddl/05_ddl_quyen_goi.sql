@@ -1,4 +1,5 @@
-﻿/* Quyền sử dụng gói: DIEUKIEN_CAPGOI, SOHUU_GOI, QUYEN_DICHVU
+﻿USE CSDLNC_FITLIFE_HUB
+/* Quyền sử dụng gói: DIEUKIEN_CAPGOI, SOHUU_GOI, QUYEN_DICHVU
    Chạy sau 04 (tham chiếu CHITIET_HOADON) và 01 (tham chiếu DICHVU).
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).
    Chạy lại được nhiều lần: bảng/chỉ mục đã có thì bỏ qua. */

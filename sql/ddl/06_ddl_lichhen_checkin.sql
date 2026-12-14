@@ -1,4 +1,5 @@
-﻿/* Lịch hẹn PT và check-in: LICHHEN, CHECKIN
+﻿USE CSDLNC_FITLIFE_HUB
+/* Lịch hẹn PT và check-in: LICHHEN, CHECKIN
    Chạy cuối cùng, sau 05 (tham chiếu SOHUU_GOI). CHECKIN có khóa chính phức hợp (MaCheckIn, MaCN).
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).
    Chạy lại được nhiều lần: bảng/chỉ mục đã có thì bỏ qua. */
