@@ -1,0 +1,48 @@
+CREATE DATABASE TEST
+GO 
+
+USE TEST
+GO
+
+DROP TABLE IF EXISTS [dbo].[GIAOVIEN];
+
+CREATE TABLE [dbo].[GIAOVIEN](
+	[MAGV] [char](3) NOT NULL PRIMARY KEY,
+	[HOTEN] [nvarchar](50) NULL,
+	[LUONG] [decimal](10, 1) NULL,
+	[PHAI] [nvarchar](3) NULL,
+	[NGSINH] [date] NULL,
+	[DIACHI] [nvarchar](150) NULL,
+	[GVQLBM] [char](3) NULL,
+	[MABM] [nvarchar](10) NULL,
+)
+GO
+
+INSERT INTO [dbo].[GIAOVIEN]
+    ([MAGV], [HOTEN], [LUONG], [PHAI], [NGSINH], [DIACHI], [GVQLBM], [MABM])
+VALUES
+    ('001', N'Nguyễn Văn An', 18000.0, N'Nam', '1985-03-15', N'Quận 1, TP.HCM', NULL, N'HTTT'),
+    ('002', N'Trần Thị Bình', 20000.0, N'Nữ', '1990-07-22', N'Quận 3, TP.HCM', '001', N'HTTT'),
+    ('003', N'Lê Hoàng Nam', 22000.0, N'Nam', '1982-11-08', N'Thủ Đức, TP.HCM', '001', N'CNPM'),
+    ('004', N'Phạm Thị Lan', 19500.0, N'Nữ', '1988-05-19', N'Quận 7, TP.HCM', '003', N'CNPM'),
+    ('005', N'Đỗ Minh Tuấn', 25000.0, N'Nam', '1978-09-30', N'Bình Thạnh, TP.HCM', NULL, N'MMT');
+GO
+
+DBCC DROPCLEANBUFFERS
+
+DBCC FREEPROCCACHE
+
+SET STATISTICS IO ON;
+
+SET STATISTICS TIME ON;
+
+SELECT *
+FROM GIAOVIEN
+
+SET STATISTICS TIME OFF;
+
+SET STATISTICS IO OFF;
+
+
+
+

@@ -1,0 +1,25 @@
+MaGoi,TenGoi,Loai,GiaTriThoiHan,DonViThoiHan,SoBuoi,GiaTien
+GOI01,Gym 3 tháng - Cơ bản,Gym,3,THANG,,1200000
+GOI02,Gym 3 tháng - Nâng cao,Gym,3,THANG,,1500000
+GOI03,Gym 6 tháng - Cơ bản,Gym,6,THANG,,2300000
+GOI04,Gym 6 tháng - Nâng cao,Gym,6,THANG,,2800000
+GOI05,Gym 12 tháng - Cơ bản,Gym,12,THANG,,4200000
+GOI06,Gym 12 tháng - Nâng cao,Gym,12,THANG,,5200000
+GOI07,Yoga 3 tháng - Cơ bản,Yoga,3,THANG,,1400000
+GOI08,Yoga 3 tháng - Nâng cao,Yoga,3,THANG,,1800000
+GOI09,Yoga 6 tháng - Cơ bản,Yoga,6,THANG,,2600000
+GOI10,Yoga 6 tháng - Nâng cao,Yoga,6,THANG,,3200000
+GOI11,Yoga 12 tháng - Cơ bản,Yoga,12,THANG,,4800000
+GOI12,Yoga 12 tháng - Nâng cao,Yoga,12,THANG,,6000000
+GOI13,PT 3 tháng - Cơ bản,PT,3,THANG,12,3600000
+GOI14,PT 3 tháng - Nâng cao,PT,3,THANG,18,5400000
+GOI15,PT 6 tháng - Cơ bản,PT,6,THANG,24,7200000
+GOI16,PT 6 tháng - Nâng cao,PT,6,THANG,36,10800000
+GOI17,PT 12 tháng - Cơ bản,PT,12,THANG,48,14400000
+GOI18,PT 12 tháng - Nâng cao,PT,12,THANG,72,21600000
+GOI19,Spa 1 ngày - Cơ bản,Spa,1,NGAY,,250000
+GOI20,Spa 3 tháng - Nâng cao,Spa,3,THANG,,1500000
+GOI21,Spa 6 tháng - Cơ bản,Spa,6,THANG,,1800000
+GOI22,Spa 6 tháng - Nâng cao,Spa,6,THANG,,3000000
+GOI23,Spa 12 tháng - Cơ bản,Spa,12,THANG,,5000000
+GOI24,Spa 12 tháng - Nâng cao,Spa,12,THANG,,6500000
