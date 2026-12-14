@@ -168,3 +168,6 @@ vite.config.ts.timestamp-*
 Thumbs.db
 .vscode/
 .idea/
+
+# File CSV lớn đã giải nén từ CHECKIN.zip (không đưa lên repo, quá 50 MB)
+sql/data/csv/CHECKIN.csv

@@ -1,6 +1,7 @@
-﻿CREATE DATABASE CSDLNC_FITLIFE_HUB
+﻿IF DB_ID(N'CSDLNC_FITLIFE_HUB') IS NULL CREATE DATABASE CSDLNC_FITLIFE_HUB;
 GO
-USE CSDLNC_FITLIFE_HUB
+USE CSDLNC_FITLIFE_HUB;
+GO
 /* Danh mục dùng chung: CHINHANH, DICHVU, CUNGCAP_DICHVU, GOIDICHVU, GOI_DICHVU, SANPHAM, TONKHO
    Chạy đầu tiên, không phụ thuộc file nào.
    Chỉ có khóa, CHECK, UNIQUE nghiệp vụ; chưa có chỉ mục tối ưu (để đo mốc ban đầu).

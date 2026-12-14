@@ -4,7 +4,7 @@ Dữ liệu mô phỏng do Thùy sinh (seed 2627, mốc D = 30/11/2026), UTF-8. 
 
 - `CHECKIN.csv` nặng khoảng 60 MB nên được nén thành `CHECKIN.zip`. Giải nén ra cùng thư mục trước khi nạp.
 - `QUYTAC_HANG` không có file CSV vì đã nạp sẵn trong `ddl/03_ddl_hoivien.sql`.
-- Phải tạo bảng trước bằng `ddl/01_...` đến `ddl/06_...` (chạy theo số thứ tự) **trong CSDL của dự án**, không phải `master`. Chọn đúng CSDL ở ô thả xuống phía trên SSMS hoặc chạy `USE <tên CSDL>;`.
+- Phải tạo bảng trước bằng `ddl/01_...` đến `ddl/06_...` (chạy theo số thứ tự). File 01 tự tạo CSDL `CSDLNC_FITLIFE_HUB` nếu chưa có, mỗi file DDL tự chạy `USE CSDLNC_FITLIFE_HUB`. Khi nạp CSV, nhớ chọn đúng CSDL này (ô thả xuống phía trên SSMS hoặc `USE CSDLNC_FITLIFE_HUB;`), không phải `master`.
 - Thứ tự nạp (theo khóa ngoại), cả hai cách đều dùng thứ tự này:
   CHINHANH, DICHVU, CUNGCAP_DICHVU, GOIDICHVU, GOI_DICHVU, SANPHAM, TONKHO, NHANVIEN, LICHSU_CONGTAC, HOIVIEN, HOADON, CHITIET_HOADON, DIEUKIEN_CAPGOI, SOHUU_GOI, QUYEN_DICHVU, LICHHEN, CHECKIN.
 
@@ -45,12 +45,12 @@ END;
 
 SQL Server trên Linux **không hỗ trợ** `CODEPAGE`. Bỏ tùy chọn này thì chữ tiếng Việt bị đọc sai, các bảng có `CHECK` bằng chữ có dấu (`ChucVu`, `PhuongThucThanhToan`, `TrangThai`) sẽ báo lỗi `Msg 547`. Container cũng không thấy ổ đĩa Windows. Vì vậy nạp từ máy Windows qua cổng 1433 bằng `SqlBulkCopy` trong PowerShell, không cần copy file vào container.
 
-Điều kiện: container đang chạy và mở cổng `1433`, đã tạo CSDL và chạy xong 6 file DDL, đã giải nén `CHECKIN.zip`. Sửa `$thuMuc`, `Database=` cho đúng, rồi chạy trong PowerShell (không phải SSMS). Script hỏi mật khẩu `sa`, không lưu lại.
+Điều kiện: container đang chạy và mở cổng `1433`, đã tạo CSDL và chạy xong 6 file DDL, đã giải nén `CHECKIN.zip`. Sửa `$thuMuc` và `$tenCSDL` cho đúng (mặc định `CSDLNC_FITLIFE_HUB`), rồi chạy trong PowerShell (không phải SSMS). Script hỏi mật khẩu `sa`, không lưu lại.
 
 ```powershell
 Add-Type -AssemblyName Microsoft.VisualBasic
 $thuMuc = 'D:\...\FitLife_Hub\sql\data\csv'      # SỬA dòng này
-$tenCSDL = 'TEN_CSDL_CUA_BAN'                    # SỬA dòng này
+$tenCSDL = 'CSDLNC_FITLIFE_HUB'
 $mk = Read-Host 'Mat khau sa' -AsSecureString
 $mkText = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($mk))
 $cs = "Server=localhost,1433;Database=$tenCSDL;User Id=sa;Password=$mkText;TrustServerCertificate=True"

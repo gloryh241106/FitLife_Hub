@@ -74,7 +74,7 @@ Hiện chỉ có `mau_do_hieu_nang.sql`: mẫu cách đo (xóa bộ đệm, bậ
 
 ## Chạy từ đầu trên máy mình
 
-1. Tạo CSDL trống, chạy `sql/ddl/01_...` đến `06_...` theo thứ tự.
+1. Chạy `sql/ddl/01_...` đến `06_...` theo thứ tự. File 01 tự tạo CSDL `CSDLNC_FITLIFE_HUB` nếu chưa có, và mỗi file DDL tự chuyển sang CSDL đó bằng `USE`, nên không bao giờ tạo nhầm vào `master`.
 2. Giải nén `sql/data/csv/CHECKIN.zip`, nạp 17 file CSV theo `sql/data/csv/README.md`.
 3. Tạo thủ tục của kịch bản (ví dụ `solutions/KB10_01_proc.sql`), rồi `EXEC dbo.usp_KB10_KhoiTao '2026-11-30'`.
 4. Chạy `tests/kiem_tra_du_lieu_co_ban.sql` và `tests/kiem_tra_du_lieu_tinh_huong.sql`.
