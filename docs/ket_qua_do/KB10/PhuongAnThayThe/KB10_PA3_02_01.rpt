@@ -1,0 +1,52 @@
+﻿-- KB10_PA3_02_01.rpt: Tinh lai 12 thang (Base) + chi muc dao thu tu cot (ThoiDiemThanhToan, MaHoiVien); HV 1, HD 43, T 2026-11-30 12:00:00; chi muc: IX_T_HOADON_ThoiDiem_MaHV=268 trang; IX_CHITIET_HOADON_MaHoaDon=823 trang
+-- Thu tuc: dbo.usp_KB10_Base | Phuong an: PA3 | Lan do: 2 | STT: 01
+-- Moi truong: 16.0.4305.5 | CPU logic=12 | RAM MB=6249
+-- Lenh do: EXEC dbo.usp_KB10_Base @MaHoaDon = 43, @PhuongThuc = N'VNPay', @ThamChieuNguon = 'DO-PA3', @ThoiDiem = '2026-11-30 12:00:00';
+
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 5 ms, elapsed time = 11 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'HOADON'. Scan count 0, logical reads 12, physical reads 8, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 5 ms,  elapsed time = 6 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 4 ms,  elapsed time = 4 ms.
+Table 'CHITIET_HOADON'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HOADON'. Scan count 1, logical reads 262, physical reads 0, page server reads 0, read-ahead reads 307, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 5 ms,  elapsed time = 10 ms.
+Table 'HOIVIEN'. Scan count 0, logical reads 3, physical reads 2, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 2 ms,  elapsed time = 1 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 21 ms,  elapsed time = 34 ms.
