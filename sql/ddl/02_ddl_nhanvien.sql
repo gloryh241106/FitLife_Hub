@@ -38,3 +38,39 @@ BEGIN
 END;
 GO
 
+-- P2.01 (Hoàng): LG30 (phần 2) - mỗi nhân viên tối đa một khoảng công tác đang mở. UNIQUE có lọc: là ràng buộc nghiệp vụ, không phải chỉ mục tối ưu.
+-- (Cần QUOTED_IDENTIFIER ON: đã SET ở đầu file; chạy bằng sqlcmd thì thêm -I.)
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_LICHSU_CONGTAC_MaNhanVien_DangMo' AND object_id = OBJECT_ID(N'dbo.LICHSU_CONGTAC'))
+    CREATE UNIQUE INDEX UX_LICHSU_CONGTAC_MaNhanVien_DangMo
+        ON dbo.LICHSU_CONGTAC (MaNhanVien)
+        WHERE ThoiDiemKetThuc IS NULL;
+GO
+
+/* P2.01 (Hoàng): LG30 (phần 3) - các khoảng công tác của cùng nhân viên không giao nhau (khoảng nửa mở [bắt đầu, kết thúc), NULL = đang mở).
+   Dùng trigger AFTER INSERT, UPDATE (CHECK + hàm chậm và không thấy dòng khác). Chỉ xét nhân viên trong inserted.
+   Vi phạm: ROLLBACK rồi THROW 50030.
+   LƯU Ý: BULK INSERT/bcp mặc định không chạy trigger (không dùng FIRE_TRIGGERS); khi đó chỉ còn index UNIQUE có lọc ở trên chặn "quá 1 khoảng mở",
+   còn chồng lấn phải kiểm bằng truy vấn sau khi nạp (LICHSU_CONGTAC.csv đã kiểm sạch). */
+CREATE OR ALTER TRIGGER dbo.trg_LICHSU_CONGTAC_KhongChongLan
+ON dbo.LICHSU_CONGTAC
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF EXISTS (
+        SELECT 1
+        FROM dbo.LICHSU_CONGTAC AS a
+        JOIN dbo.LICHSU_CONGTAC AS b
+          ON  b.MaNhanVien = a.MaNhanVien
+          AND b.ThoiDiemBatDau <> a.ThoiDiemBatDau
+        WHERE a.MaNhanVien IN (SELECT MaNhanVien FROM inserted)
+          AND a.ThoiDiemBatDau < ISNULL(b.ThoiDiemKetThuc, '9999-12-31')
+          AND b.ThoiDiemBatDau < ISNULL(a.ThoiDiemKetThuc, '9999-12-31')
+    )
+    BEGIN
+        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        THROW 50030, N'LG30: khoảng công tác của nhân viên bị chồng lấn.', 1;
+    END
+END;
+GO

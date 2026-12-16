@@ -26,6 +26,12 @@ BEGIN
 END;
 GO
 
+-- P2.01 (Hoàng): CK_CHINHANH_GioMoDong - giờ mở cửa trước giờ đóng cửa (giả định: không có chi nhánh mở qua nửa đêm; GĐ1 không nêu).
+-- CHINHANH.csv thỏa (12/12 dòng). Bảng đã có từ lần chạy trước thì thêm CHECK ở đây.
+IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = N'CK_CHINHANH_GioMoDong' AND parent_object_id = OBJECT_ID(N'dbo.CHINHANH'))
+    ALTER TABLE dbo.CHINHANH ADD CONSTRAINT CK_CHINHANH_GioMoDong CHECK (GioMoCua < GioDongCua);
+GO
+
 IF OBJECT_ID(N'dbo.DICHVU', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.DICHVU (
