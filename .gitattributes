@@ -1,0 +1,2 @@
+# CSV luôn LF để BULK INSERT ROWTERMINATOR=0x0a chạy đúng trên Windows (core.autocrlf=true)
+*.csv text eol=lf

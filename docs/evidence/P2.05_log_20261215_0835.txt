@@ -1,0 +1,124 @@
+﻿P2.05 run_all  2026-12-15 08:35:31  Server=localhost  DbName=FitLife_Test_P205
+
+##### 01 Danh mục (CHINHANH, DICHVU, GOI, SANPHAM, TONKHO)  <-  01_ddl_danhmuc.sql
+Changed database context to 'FitLife_Test_P205'.
+
+##### 02 NHANVIEN, LICHSU_CONGTAC (+LG30)  <-  02_ddl_nhanvien.sql
+Changed database context to 'FitLife_Test_P205'.
+
+##### 03 QUYTAC_HANG, HOIVIEN  <-  03_ddl_hoivien.sql
+Changed database context to 'FitLife_Test_P205'.
+
+(3 rows affected)
+
+##### 04 HOADON, CHITIET_HOADON  <-  04_ddl_hoadon.sql
+Changed database context to 'FitLife_Test_P205'.
+
+##### 05 DIEUKIEN_CAPGOI, SOHUU_GOI, QUYEN_DICHVU  <-  05_ddl_quyen_goi.sql
+Changed database context to 'FitLife_Test_P205'.
+
+##### 06 LICHHEN, CHECKIN  <-  06_ddl_lichhen_checkin.sql
+Changed database context to 'FitLife_Test_P205'.
+
+##### Kiểm thử ràng buộc DDL (nhóm)  <-  kiem_tra_ddl_rang_buoc.sql
+id Ten KetQua ChiTiet
+-- --- ------ -------
+0 Dữ liệu hợp lệ, nhiều dòng bán, nguồn NULL và DEFAULT giảm giá 0 PASS Tạo dữ liệu nền thành công
+1 PK: GOIDICHVU PASS Mong đợi: 2627 PK_GOIDICHVU; thực tế: 2627 - Violation of PRIMARY KEY constraint 'PK_GOIDICHVU'. Cannot insert duplicate key in object 'dbo.GOIDICHVU'. The duplicate key value is (P203_TEST_G).
+2 PK: GOI_DICHVU PASS Mong đợi: 2627 PK_GOI_DICHVU; thực tế: 2627 - Violation of PRIMARY KEY constraint 'PK_GOI_DICHVU'. Cannot insert duplicate key in object 'dbo.GOI_DICHVU'. The duplicate key value is (P203_TEST_G, P203_TEST_DV).
+3 PK: SANPHAM PASS Mong đợi: 2627 PK_SANPHAM; thực tế: 2627 - Violation of PRIMARY KEY constraint 'PK_SANPHAM'. Cannot insert duplicate key in object 'dbo.SANPHAM'. The duplicate key value is (P203_TEST_S).
+4 PK: TONKHO PASS Mong đợi: 2627 PK_TONKHO; thực tế: 2627 - Violation of PRIMARY KEY constraint 'PK_TONKHO'. Cannot insert duplicate key in object 'dbo.TONKHO'. The duplicate key value is (P203_TEST_CN, P203_TEST_S).
+5 PK: HOADON PASS Mong đợi: 2627 PK_HOADON; thực tế: 2627 - Violation of PRIMARY KEY constraint 'PK_HOADON'. Cannot insert duplicate key in object 'dbo.HOADON'. The duplicate key value is (920300001).
+6 PK: CHITIET_HOADON PASS Mong đợi: 2627 PK_CHITIET_HOADON; thực tế: 2627 - Violation of PRIMARY KEY constraint 'PK_CHITIET_HOADON'. Cannot insert duplicate key in object 'dbo.CHITIET_HOADON'. The duplicate key value is (920300001).
+7 FK: GOI_DICHVU: mã gói không tồn tại PASS Mong đợi: 547 FK_GOI_DICHVU_GOIDICHVU; thực tế: 547 - The INSERT statement conflicted with the FOREIGN KEY constraint "FK_GOI_DICHVU_GOIDICHVU". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'MaGoi'.
+8 FK: GOI_DICHVU: mã DV không tồn tại PASS Mong đợi: 547 FK_GOI_DICHVU_DICHVU; thực tế: 547 - The INSERT statement conflicted with the FOREIGN KEY constraint "FK_GOI_DICHVU_DICHVU". The conflict occurred in database "FitLife_Test_P205", table "dbo.DICHVU", column 'MaDV'.
+9 FK: TONKHO: mã CN không tồn tại PASS Mong đợi: 547 FK_TONKHO_CHINHANH; thực tế: 547 - The INSERT statement conflicted with the FOREIGN KEY constraint "FK_TONKHO_CHINHANH". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHINHANH", column 'MaCN'.
+10 FK: TONKHO: mã SP không tồn tại PASS Mong đợi: 547 FK_TONKHO_SANPHAM; thực tế: 547 - The INSERT statement conflicted with the FOREIGN KEY constraint "FK_TONKHO_SANPHAM". The conflict occurred in database "FitLife_Test_P205", table "dbo.SANPHAM", column 'MaSP'.
+11 FK: HOADON: mã NV không tồn tại PASS Mong đợi: 547 FK_HOADON_NHANVIEN; thực tế: 547 - The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_HOADON_NHANVIEN". The conflict occurred in database "FitLife_Test_P205", table "dbo.NHANVIEN", column 'MaNhanVien'.
+12 FK: HOADON: mã HV không tồn tại PASS Mong đợi: 547 FK_HOADON_HOIVIEN; thực tế: 547 - The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_HOADON_HOIVIEN". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOIVIEN", column 'MaHoiVien'.
+13 FK: HOADON: mã CN không tồn tại PASS Mong đợi: 547 FK_HOADON_CHINHANH; thực tế: 547 - The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_HOADON_CHINHANH". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHINHANH", column 'MaCN'.
+14 FK: CHITIET: mã HD không tồn tại PASS Mong đợi: 547 FK_CHITIET_HOADON_HOADON; thực tế: 547 - The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_CHITIET_HOADON_HOADON". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON", column 'MaHoaDon'.
+15 FK: CHITIET: mã gói không tồn tại PASS Mong đợi: 547 FK_CHITIET_HOADON_GOIDICHVU; thực tế: 547 - The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_CHITIET_HOADON_GOIDICHVU". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'MaGoi'.
+16 FK: CHITIET: mã SP không tồn tại PASS Mong đợi: 547 FK_CHITIET_HOADON_SANPHAM; thực tế: 547 - The UPDATE statement conflicted with the FOREIGN KEY constraint "FK_CHITIET_HOADON_SANPHAM". The conflict occurred in database "FitLife_Test_P205", table "dbo.SANPHAM", column 'MaSP'.
+17 Loại gói sai PASS Mong đợi: 547 CK_GOIDICHVU_Loai; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_GOIDICHVU_Loai". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'Loai'.
+18 Thời hạn 0 PASS Mong đợi: 547 CK_GOIDICHVU_GiaTriThoiHan; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_GOIDICHVU_GiaTriThoiHan". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'GiaTriThoiHan'.
+19 Đơn vị thời hạn sai PASS Mong đợi: 547 CK_GOIDICHVU_DonViThoiHan; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_GOIDICHVU_DonViThoiHan". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'DonViThoiHan'.
+20 Số buổi 0 PASS Mong đợi: 547 CK_GOIDICHVU_SoBuoi; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_GOIDICHVU_SoBuoi". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'SoBuoi'.
+21 Số buổi âm PASS Mong đợi: 547 CK_GOIDICHVU_SoBuoi; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_GOIDICHVU_SoBuoi". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'SoBuoi'.
+22 Giá gói âm PASS Mong đợi: 547 CK_GOIDICHVU_GiaTien; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_GOIDICHVU_GiaTien". The conflict occurred in database "FitLife_Test_P205", table "dbo.GOIDICHVU", column 'GiaTien'.
+23 Giá SP âm PASS Mong đợi: 547 CK_SANPHAM_GiaTien; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_SANPHAM_GiaTien". The conflict occurred in database "FitLife_Test_P205", table "dbo.SANPHAM", column 'GiaTien'.
+24 LG35: tồn âm PASS Mong đợi: 547 CK_TONKHO_SoLuong; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_TONKHO_SoLuong". The conflict occurred in database "FitLife_Test_P205", table "dbo.TONKHO", column 'SoLuongHienCo'.
+25 Phương thức sai PASS Mong đợi: 547 CK_HOADON_PhuongThuc; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_HOADON_PhuongThuc". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON", column 'PhuongThucThanhToan'.
+26 Kết quả sai PASS Mong đợi: 547 CK_HOADON_KetQua; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_HOADON_KetQua". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON", column 'KetQuaThanhToan'.
+27 LG11: thiếu phương thức PASS Mong đợi: 547 CK_HOADON_ThanhCong; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_HOADON_ThanhCong". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON".
+28 LG11: thiếu thời điểm PASS Mong đợi: 547 CK_HOADON_ThanhCong; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_HOADON_ThanhCong". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON".
+29 LG11: thiếu nguồn PASS Mong đợi: 547 CK_HOADON_ThanhCong; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_HOADON_ThanhCong". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON".
+30 LG11: thời điểm trước lập PASS Mong đợi: 547 CK_HOADON_ThoiDiem; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_HOADON_ThoiDiem". The conflict occurred in database "FitLife_Test_P205", table "dbo.HOADON".
+31 Số lượng 0 PASS Mong đợi: 547 CK_CHITIET_HOADON_SoLuong; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_CHITIET_HOADON_SoLuong". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHITIET_HOADON", column 'SoLuong'.
+32 Đơn giá âm PASS Mong đợi: 547 CK_CHITIET_HOADON_DonGia; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_CHITIET_HOADON_DonGia". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHITIET_HOADON", column 'DonGia'.
+33 Giảm giá âm PASS Mong đợi: 547 CK_CHITIET_HOADON_TyLe; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_CHITIET_HOADON_TyLe". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHITIET_HOADON", column 'TyLeGiamGia'.
+34 Giảm giá >100 PASS Mong đợi: 547 CK_CHITIET_HOADON_TyLe; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_CHITIET_HOADON_TyLe". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHITIET_HOADON", column 'TyLeGiamGia'.
+35 LG07: cả hai mã PASS Mong đợi: 547 CK_CHITIET_HOADON_GoiHoacSP; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_CHITIET_HOADON_GoiHoacSP". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHITIET_HOADON".
+36 LG07: thiếu cả hai mã PASS Mong đợi: 547 CK_CHITIET_HOADON_GoiHoacSP; thực tế: 547 - The UPDATE statement conflicted with the CHECK constraint "CK_CHITIET_HOADON_GoiHoacSP". The conflict occurred in database "FitLife_Test_P205", table "dbo.CHITIET_HOADON".
+37 LG08: trùng gói PASS Mong đợi: 2601 UX_CHITIET_HOADON_MaHoaDon_MaGoi; thực tế: 2601 - Cannot insert duplicate key row in object 'dbo.CHITIET_HOADON' with unique index 'UX_CHITIET_HOADON_MaHoaDon_MaGoi'. The duplicate key value is (920300001, P203_TEST_G).
+38 LG08: trùng SP PASS Mong đợi: 2601 UX_CHITIET_HOADON_MaHoaDon_MaSP; thực tế: 2601 - Cannot insert duplicate key row in object 'dbo.CHITIET_HOADON' with unique index 'UX_CHITIET_HOADON_MaHoaDon_MaSP'. The duplicate key value is (920300001, P203_TEST_S).
+39 LG12: trùng cặp phương thức/nguồn PASS Mong đợi: 2601 UX_HOADON_NguonThanhToan; thực tế: 2601 - Cannot insert duplicate key row in object 'dbo.HOADON' with unique index 'UX_HOADON_NguonThanhToan'. The duplicate key value is (VNPay, P203_TEST_REF_USED).
+40 Biên: giá gói 0 PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+41 Biên: giá SP 0 PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+42 Biên: tồn 0 PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+43 Biên: giảm giá 100% PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+44 Biên: đơn giá 0 PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+45 Gói PT có số buổi dương PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+46 LG08: cùng gói ở hóa đơn khác PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+47 LG08: cùng SP ở hóa đơn khác PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+48 LG11: thanh toán thường hợp lệ PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+49 LG12: cùng tham chiếu, khác phương thức PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+50 LG37: miền dữ liệu thanh toán nội bộ 0 đồng PASS Mong đợi: chấp nhận ; thực tế: không lỗi - Chấp nhận đúng 1 dòng
+TongSo SoPass SoFail
+------ ------ ------
+51 51 0
+
+##### 99 Kiểm tra schema  <-  99_kiem_tra_schema.sql
+=== 99_kiem_tra_schema: CSDL FitLife_Test_P205 ===
+Số bảng dbo hiện có: 18 (kỳ vọng 18); khớp danh sách GĐ1: 18/18.
+--- Bảng có / thiếu (18 quan hệ GĐ1) ---
+Thu TenBang TrangThai
+--- ------- ---------
+1 CHINHANH có
+2 DICHVU có
+3 CUNGCAP_DICHVU có
+4 GOIDICHVU có
+5 GOI_DICHVU có
+6 SANPHAM có
+7 TONKHO có
+8 NHANVIEN có
+9 LICHSU_CONGTAC có
+10 QUYTAC_HANG có
+11 HOIVIEN có
+12 HOADON có
+13 CHITIET_HOADON có
+14 DIEUKIEN_CAPGOI có
+15 SOHUU_GOI có
+16 QUYEN_DICHVU có
+17 LICHHEN có
+18 CHECKIN có
+--- Bảng dbo ngoài 18 quan hệ GĐ1 (nếu có) ---
+BangNgoaiDanhSach
+-----------------
+--- Đếm ràng buộc ---
+SoPK SoFK SoCK SoUQ SoTrigger
+---- ---- ---- ---- ---------
+18 25 39 1 1
+--- Index không phải PK/UNIQUE constraint (index unique = ràng buộc nghiệp vụ, được duyệt; index không unique = vi phạm baseline) ---
+Bang TenIndex type_desc KetLuan
+---- -------- --------- -------
+CHITIET_HOADON UX_CHITIET_HOADON_MaHoaDon_MaGoi NONCLUSTERED được duyệt (ràng buộc nghiệp vụ, unique)
+CHITIET_HOADON UX_CHITIET_HOADON_MaHoaDon_MaSP NONCLUSTERED được duyệt (ràng buộc nghiệp vụ, unique)
+HOADON UX_HOADON_NguonThanhToan NONCLUSTERED được duyệt (ràng buộc nghiệp vụ, unique)
+HOIVIEN UQ_HOIVIEN_CCCD NONCLUSTERED được duyệt (ràng buộc nghiệp vụ, unique)
+LICHSU_CONGTAC UX_LICHSU_CONGTAC_MaNhanVien_DangMo NONCLUSTERED được duyệt (ràng buộc nghiệp vụ, unique)
+Số index vi phạm luật baseline: 0 (kỳ vọng 0).
+Đủ 18 bảng GĐ1.
+=== 99_kiem_tra_schema: HOÀN TẤT ===
+
+Mã thoát: 0
