@@ -1,7 +1,7 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
 /* P2.09 - Kiểm tay usp_KB05_Base, usp_KB06_Base, usp_KB06_BanChay_Base, usp_KB07_*, fn_NoiCongTacTaiThoiDiem. Người làm: Hoang.
-   Chạy SAU run_all và 3 file proc Base. Toàn bộ trong BEGIN TRAN ... ROLLBACK, dữ liệu mẫu năm 2030 (mã 'T'/9xxx), in PASS/FAIL và tổng kết.
+   Chạy SAU DDL (sql/ddl/00_chay_tat_ca.sql) và 3 file proc Base. Toàn bộ trong BEGIN TRAN ... ROLLBACK, dữ liệu mẫu năm 2030 (mã 'T'/9xxx), in PASS/FAIL và tổng kết.
    GIẢ ĐỊNH: cột/ràng buộc của các bảng khác đúng GĐ1 mục 4.3; nếu DDL thật khác thì sửa các câu INSERT.
    Dữ liệu: TCN1 (sức chứa 10) và TCN2 (20), mở 05:00-22:00.
      KB05 (05/11/2030, TCN1): A 16:30-17:30, B 17:15-17:45, C 17:50-19:10, D Đang mở vào 17:20 -> 17h: 4.200 s = 11,67% (thiếu giờ ra 1);
