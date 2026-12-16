@@ -1,0 +1,36 @@
+﻿-- KB06_PA3_02_01.rpt: KB06 Base proc, thang 11/2026, cau hinh PA3 (partition theo quy (6 filegroup) + index)
+-- Thu tuc: usp_KB06_Base | Lan do: 2 | STT: 01 | Giai doan: PA3 (P3.18)
+-- Moi truong: 17.0.1165.4 | CPU logic=18 | RAM MB=15800 | SQL Server 2025 tren Windows 11, may ca nhan, cold cache (CHECKPOINT, DROPCLEANBUFFERS, FREEPROCCACHE)
+-- Lenh do: EXEC dbo.usp_KB06_Base @TuNgay = '2026-11-01', @DenNgay = '2026-12-01', @MaCN = NULL, @MucGom = 'M';
+-- So dong tra ve: result set 1 = 13 dong (5 cot) | Thoi gian ngoai may khach (Stopwatch): 146 ms
+
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 15 ms, elapsed time = 17 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'CHITIET_HOADON'. Scan count 1, logical reads 799, physical reads 3, page server reads 0, read-ahead reads 795, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'HOADON'. Scan count 18, logical reads 136, physical reads 6, page server reads 0, read-ahead reads 122, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'CHINHANH'. Scan count 1, logical reads 2, physical reads 1, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 110 ms,  elapsed time = 127 ms.
+
+ SQL Server Execution Times:
+   CPU time = 125 ms,  elapsed time = 145 ms.

@@ -1,0 +1,14 @@
+﻿-- KB05_PA5_02_03.rpt: Doc luot vao theo gio thang 11/2026 tu indexed view
+-- Thu tuc: vw_KB05_LuotVaoTheoGio | Lan do: 2 | STT: 03 | Giai doan: PA5 (P3.18)
+-- Moi truong: 17.0.1165.4 | CPU logic=18 | RAM MB=15800 | SQL Server 2025 tren Windows 11, may ca nhan, cold cache (CHECKPOINT, DROPCLEANBUFFERS, FREEPROCCACHE)
+-- Lenh do: SELECT MaCN, Ngay, Gio, SoLuotVao FROM dbo.vw_KB05_LuotVaoTheoGio WITH (NOEXPAND) WHERE Ngay >= '2026-11-01' AND Ngay < '2026-12-01';
+-- So dong tra ve: result set 1 = 5760 dong (4 cot) | Thoi gian ngoai may khach (Stopwatch): 7 ms
+
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 2 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Table 'vw_KB05_LuotVaoTheoGio'. Scan count 1, logical reads 25, physical reads 1, page server reads 0, read-ahead reads 23, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 4 ms.

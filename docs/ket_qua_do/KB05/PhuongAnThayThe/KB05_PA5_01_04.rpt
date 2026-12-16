@@ -1,0 +1,14 @@
+﻿-- KB05_PA5_01_04.rpt: Dem luot vao theo gio thang 11/2026 truc tiep tu CHECKIN (khong dung view)
+-- Thu tuc: CHECKIN (truy van truc tiep) | Lan do: 1 | STT: 04 | Giai doan: PA5 (P3.18)
+-- Moi truong: 17.0.1165.4 | CPU logic=18 | RAM MB=15800 | SQL Server 2025 tren Windows 11, may ca nhan, cold cache (CHECKPOINT, DROPCLEANBUFFERS, FREEPROCCACHE)
+-- Lenh do: SELECT MaCN, CAST(ThoiGianVao AS DATE) AS Ngay, DATEPART(HOUR, ThoiGianVao) AS Gio, COUNT_BIG(*) AS SoLuotVao FROM dbo.CHECKIN WHERE ThoiGianVao >= '2026-11-01' AND ThoiGianVao < '2026-12-01' GROUP BY MaCN, CAST(ThoiGianVao AS DATE), DATEPART(HOUR, ThoiGianVao) OPTION (EXPAND VIEWS);
+-- So dong tra ve: result set 1 = 5760 dong (4 cot) | Thoi gian ngoai may khach (Stopwatch): 186 ms
+
+SQL Server parse and compile time: 
+   CPU time = 6 ms, elapsed time = 6 ms.
+Table 'CHECKIN'. Scan count 10, logical reads 5303, physical reads 3, page server reads 0, read-ahead reads 5025, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 888 ms,  elapsed time = 178 ms.

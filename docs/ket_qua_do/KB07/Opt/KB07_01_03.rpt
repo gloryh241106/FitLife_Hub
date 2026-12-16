@@ -1,0 +1,12 @@
+﻿-- KB07_01_03.rpt: Tra noi cong tac NV007 tai 15/11/2026 10:00
+-- Thu tuc: fn_NoiCongTacTaiThoiDiem | Lan do: 1 | STT: 03 | Giai doan: Opt
+-- Moi truong: 17.0.1165.4 | CPU logic=18 | RAM MB=15800 | SQL Server 2025 tren Windows 11, may ca nhan, cold cache (CHECKPOINT, DROPCLEANBUFFERS, FREEPROCCACHE)
+-- Lenh do: SELECT * FROM dbo.fn_NoiCongTacTaiThoiDiem('NV007', '2026-11-15 10:00:00');
+-- So dong tra ve: result set 1 = 1 dong (3 cot) | Thoi gian ngoai may khach (Stopwatch): 5 ms
+
+SQL Server parse and compile time: 
+   CPU time = 4 ms, elapsed time = 4 ms.
+Table 'LICHSU_CONGTAC'. Scan count 1, logical reads 2, physical reads 2, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.

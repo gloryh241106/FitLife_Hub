@@ -1,0 +1,132 @@
+﻿USE CSDLNC_FITLIFE_HUB;
+GO
+/* P3.15 - Đo Opt KB05, KB06, KB07 theo "Quy định đo chung", đối xứng với sql/baseline/KB05_07_do_baseline.sql. Người làm: Hoang.
+   Chạy SAU khi đã cài giải pháp (KB06_01..03, KB05_01..02, KB07_01..02) và làm mới bảng tổng hợp cho 08-11/2026:
+     EXEC dbo.usp_KB06_CapNhatTongHop @TuNgay = '2026-08-01', @DenNgay = '2026-12-01';
+     EXEC dbo.usp_KB05_CapNhatTongHop @TuNgay = '2026-08-01', @DenNgay = '2026-12-01';   -- nên gọi theo từng tháng
+     EXEC dbo.usp_KB07_TinhThang @Thang = '2026-08-01';  ... đến '2026-11-01' (cùng đơn giá mặc định 100.000)
+   Mỗi khối là một lần đo cold (CHECKPOINT + DROPCLEANBUFFERS + FREEPROCCACHE; bỏ hai lệnh DBCC để đo warm), 2 lần, lưu:
+     docs/ket_qua_do/<KB>/Opt/<KB>_<lần>_<STT>.rpt và .sqlplan (bật Actual Execution Plan, Ctrl+M).
+   Cùng tham số và cùng STT với Base. STT chỉ có ở Opt: KB06 STT 04 (chỉ partition + index), KB07 STT 04 (không dùng bảng kết quả)
+   và STT 05 (OUTER APPLY), dùng cho P3.18. KB07 STT 02 (cách tính SAI) không có bản Opt: đo lại để thấy ảnh hưởng của chỉ mục mới. */
+
+-- KB05 STT 01: toàn hệ thống, 1 tháng
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB05_Opt @TuNgay = '2026-11-01', @DenNgay = '2026-12-01', @MaCN = NULL;
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB05 STT 02: một chi nhánh, 1 tháng
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB05_Opt @TuNgay = '2026-11-01', @DenNgay = '2026-12-01', @MaCN = 'CN01';
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB06 STT 01: doanh thu theo tháng, toàn công ty, tháng 11/2026
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB06_Opt @TuNgay = '2026-11-01', @DenNgay = '2026-12-01', @MaCN = NULL, @MucGom = 'M';
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB06 STT 02: bản 4 tháng (08-11/2026)
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB06_Opt @TuNgay = '2026-08-01', @DenNgay = '2026-12-01', @MaCN = NULL, @MucGom = 'M';
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB06 STT 03: bán chạy tháng 11/2026 (Q05)
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB06_BanChay_Opt @TuNgay = '2026-11-01', @DenNgay = '2026-12-01', @MaCN = NULL, @Top = 10;
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB06 STT 04 (P3.18): chỉ partition + index, không dùng bảng tổng hợp, tháng 11/2026
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB06_Opt @TuNgay = '2026-11-01', @DenNgay = '2026-12-01', @MaCN = NULL, @MucGom = 'M', @DungBangTongHop = 0;
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB07 STT 01: hoa hồng PT tháng 11/2026, đọc TH_HOAHONG_THANG
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB07_Opt @TuThoiDiem = '2026-11-01', @DenThoiDiem = '2026-12-01';
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB07 STT 02: đối chứng cách tính SAI (không có bản Opt; đo lại khi đã có chỉ mục mới)
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB07_SaiChiNhanhHienTai @TuThoiDiem = '2026-11-01', @DenThoiDiem = '2026-12-01';
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB07 STT 03: tra nơi công tác tại thời điểm t (cùng tham số Base: NV007, 15/11/2026 10:00)
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+SELECT * FROM dbo.fn_NoiCongTacTaiThoiDiem('NV007', '2026-11-15 10:00:00');
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB07 STT 04 (P3.18): tính trực tiếp với chỉ mục, không đọc bảng kết quả
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB07_Opt @TuThoiDiem = '2026-11-01', @DenThoiDiem = '2026-12-01', @DungBangTongHop = 0;
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
+
+-- KB07 STT 05 (P3.18): OUTER APPLY TOP 1
+CHECKPOINT;
+DBCC DROPCLEANBUFFERS;
+DBCC FREEPROCCACHE;
+SET STATISTICS IO ON;
+SET STATISTICS TIME ON;
+EXEC dbo.usp_KB07_Opt_Apply @TuThoiDiem = '2026-11-01', @DenThoiDiem = '2026-12-01';
+SET STATISTICS IO OFF;
+SET STATISTICS TIME OFF;
+GO
