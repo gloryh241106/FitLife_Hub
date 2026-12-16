@@ -1,0 +1,64 @@
+{
+  "task": "P3.04",
+  "scenario": "KB04",
+  "supplied_by": "Mai Phương Thùy",
+  "date_received": "2026-12-15",
+  "evidence_images_unmodified": true,
+  "report": "docs/ket_qua_do/KB04/KB04_AVR.md",
+  "images": [
+    {
+      "figure": 1,
+      "file": "P304_01_DuLieuBanDau.png",
+      "width": 934,
+      "height": 558,
+      "bytes": 22173,
+      "sha256": "d29fe4064ecfaa88b6c5a1e02606bfc81847018dca0c9abb570ee2cb563d0190",
+      "caption": "Hình 1. Dữ liệu ban đầu: hai yêu cầu, tồn kho bằng 1"
+    },
+    {
+      "figure": 2,
+      "file": "P304_02_Base_PhienA.png",
+      "width": 554,
+      "height": 194,
+      "bytes": 11978,
+      "sha256": "019f4ef86b687fb05692e86a78acbf80153ec3e7228d935c43f98cf0c2d09862",
+      "caption": "Hình 2. Base phiên A trả THANH_CONG"
+    },
+    {
+      "figure": 3,
+      "file": "P304_04_Base_DoiChieu.png",
+      "width": 2380,
+      "height": 1442,
+      "bytes": 294542,
+      "sha256": "29cb921084133a6cc5e95e5cf9d1cf54ed8db232a00ce2026d886bcc82063ccc",
+      "caption": "Hình 3. Đối chiếu Base: hai đơn thành công, chênh lệch âm một, FAIL"
+    },
+    {
+      "figure": 4,
+      "file": "P304_05_Opt_PhienA.png",
+      "width": 2880,
+      "height": 1648,
+      "bytes": 279220,
+      "sha256": "6cd355c5246bc42c45d9021364d4a5acf295f5f26f05fb8ce6708fe77297a309",
+      "caption": "Hình 4. Opt phiên A thanh toán thành công"
+    },
+    {
+      "figure": 5,
+      "file": "P304_05_Opt_PhienB.png",
+      "width": 2880,
+      "height": 1692,
+      "bytes": 283415,
+      "sha256": "d91e4749b5908a75c2c2968c0a968f0a2186a84f738d199f38f341a1948d7f15",
+      "caption": "Hình 5. Opt phiên B trả HET_HANG"
+    },
+    {
+      "figure": 6,
+      "file": "P304_07_Opt_DoiChieu.png",
+      "width": 2388,
+      "height": 1452,
+      "bytes": 295865,
+      "sha256": "818025fdc452160e5bd46ee9fa071b94855188c83c7a9fcdac2a72c9248e21f5",
+      "caption": "Hình 6. Đối chiếu Opt: tồn và Loyalty khớp, PASS"
+    }
+  ]
+}
