@@ -1,0 +1,2 @@
+﻿"KB","Version","Sessions","ProductPairs","Cache","Runs","DelayMs","Success","SoldOut","Errors","ElapsedMs","SuccessPerSecond","RequestsPerSecond","P50Ms","P95Ms","Deadlocks","Retries","LockWaitMs"
+"KB03","Base","10","1","Warm","2","0","30","10","0","222.48","135.756","181.008","37.701","68.42","0","0","278.5"
