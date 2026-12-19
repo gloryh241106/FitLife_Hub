@@ -1,0 +1,118 @@
+{
+  "task": "P3.05",
+  "scenario": "KB03",
+  "version": "Base",
+  "date": "2026-12-19",
+  "result": "PASS",
+  "measured_runs": 9,
+  "warm_measured_runs": 8,
+  "trial_as_is_runs": 1,
+  "request_records_verified": 360,
+  "source_files_verified": 16,
+  "notes": [
+    "Read-only verification of existing CSV and supplied terminal text; no SQL was executed.",
+    "Database totals, lock waits and Check values are recorded by the existing run; no database query was repeated.",
+    "Four Warm warmups appear in terminal but are excluded from measured CSV records."
+  ],
+  "runs": [
+    {
+      "batch_id": "6f3b96284a204935a1ec4f9bce51de10",
+      "run": 1,
+      "sessions": 10,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "6f3b96284a204935a1ec4f9bce51de10",
+      "run": 2,
+      "sessions": 10,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "454bf9d3c4b8473bb5f2dac69d9464f3",
+      "run": 1,
+      "sessions": 20,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "454bf9d3c4b8473bb5f2dac69d9464f3",
+      "run": 2,
+      "sessions": 20,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "0618d17648764f30933f0b09f69ad9b0",
+      "run": 1,
+      "sessions": 2,
+      "cache": "AsIs",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "a3f274f5bfb24b70b53525868cba0f07",
+      "run": 1,
+      "sessions": 2,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "a3f274f5bfb24b70b53525868cba0f07",
+      "run": 2,
+      "sessions": 2,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "8d12e04fbe80438dbba4d69c33cf296f",
+      "run": 1,
+      "sessions": 40,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    },
+    {
+      "batch_id": "8d12e04fbe80438dbba4d69c33cf296f",
+      "run": 2,
+      "sessions": 40,
+      "cache": "Warm",
+      "requests_verified": 40,
+      "terminal_matches_summary": true,
+      "statuses_and_counts": "PASS",
+      "timings_and_percentiles": "PASS",
+      "summary_check": "PASS"
+    }
+  ]
+}

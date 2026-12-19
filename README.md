@@ -28,9 +28,9 @@ sql/
   baseline/    Mẫu đo hiệu năng; nơi đặt phiên bản chưa tối ưu của từng KB (nếu tách riêng)
   solutions/   Giải pháp tối ưu của từng KB: thủ tục và chỉ mục
   tests/       Kiểm tra DDL, kiểm tra dữ liệu, đối chiếu kết quả, kịch bản chạy đồng thời
-app/           Ứng dụng demo (Node/Express + React); chưa có mã
-docs/evidence/ Ảnh minh chứng tiến độ, ảnh chụp kết quả đưa vào báo cáo; chưa có file
-docs/ket_qua_do/ Kết quả đo hiệu năng theo từng KB (KBxx_AVR.md, thư mục Base và Opt chứa .rpt, .sqlplan); hiện có KB08, KB10
+app/           Khung Express + React, API/registry Base–Opt, danh mục và component dùng chung; xem app/README.md
+docs/evidence/ Bằng chứng KB03/KB04 (TXT/CSV/Markdown/ảnh) và kiểm thử giao diện P4.01
+docs/ket_qua_do/ Kết quả KB05–KB10, ảnh đối chiếu KB04 và TXT/CSV/Markdown Base KB03; Opt KB03 chờ đo
 ```
 
 ### sql/ddl: tạo bảng
@@ -59,7 +59,21 @@ Mỗi kịch bản có hai file:
 - `KBxx_01_proc.sql`: hai thủ tục cùng tham số, `usp_KBxx_Base` (không giải pháp) và `usp_KBxx_Opt` (có giải pháp). Chưa tạo chỉ mục.
 - `KBxx_02_index.sql`: chỉ mục (và cấu hình khác nếu có) của giải pháp. **Chỉ chạy sau khi đã đo xong Base.**
 
-Hiện có KB08 (cô lập SNAPSHOT chống phantom read khi báo cáo doanh thu) và KB10 (cộng gia tăng điểm Loyalty thay vì tính lại 12 tháng). Các kịch bản khác thêm vào cùng thư mục theo cùng mẫu tên.
+Hiện có giải pháp KB03/KB04 (thanh toán sản phẩm/tồn kho), KB05–KB07 (báo cáo), KB08 (SNAPSHOT chống phantom read khi báo cáo doanh thu) và KB10 (cộng gia tăng Loyalty). Các kịch bản khác thêm vào cùng thư mục theo quy ước nhóm.
+
+P3.05–KB03 có procedure Base/Opt, index phủ dùng chung KB08/KB10 và driver tải 2/10/20/40 phiên. Xem [hướng dẫn KB03](docs/ket_qua_do/KB03/README.md) để cài procedure, đo Base trước index, chạy Opt, tổng hợp CSV thành Markdown và thu bằng chứng. KB03 dùng lại core thanh toán và helper fixture của P3.04; Base đã có log thực tế ngày 19/12/2026, Opt chờ đo. [KB04](docs/ket_qua_do/KB04/README.md) đã có báo cáo và 6 ảnh kiểm chứng Base/Opt.
+
+### app: khung dùng chung P4.01
+
+Chạy từ thư mục dự án trong CMD:
+
+```bat
+cd app
+npm ci
+npm run dev
+```
+
+Mở `http://127.0.0.1:5173`. Mặc định chạy dữ liệu minh họa, không kết nối SQL Server. Khung có menu 10 kịch bản, Base/Opt, form/thông báo lỗi/bảng nhiều tập kết quả dùng chung, xuất JSON và trang sản phẩm/tồn kho. Có bốn theme hồng/vàng nâu/xanh lam/xanh lục, chuyển lựa chọn mượt, mây/sao chuyển động nhẹ và giao diện mobile. Xem [app/README.md](app/README.md) để cấu hình SQL thật hoặc build; [P4.01](docs/app/P4.01_khung_ung_dung.md) chỉ chỗ thành viên tích hợp, [bảng KB03/KB04](docs/app/P4.02_KB03_KB04.md) và [các bước còn lại của Thùy](docs/app/THUY_TIEN_DO_VA_BUOC_TIEP.md). Các ca SQL và số đo benchmark được nghiệm thu riêng với phần UI mock.
 
 ### sql/tests: kiểm tra
 
@@ -71,6 +85,9 @@ Hiện có KB08 (cô lập SNAPSHOT chống phantom read khi báo cáo doanh thu
 | `kiem_tra_du_lieu_tinh_huong.sql` | Dữ liệu có đủ các tình huống cố ý cho KB01, KB02, KB05, KB07, KB10 không | Sau khi nạp CSV và chạy `usp_KB10_KhoiTao` |
 | `KB10_doi_chieu.sql` | Điểm và chi tiêu đang lưu phải khớp cách tính lại từ hóa đơn (kết quả đúng: 0 hội viên lệch). Dùng ngày hiện tại; với dữ liệu mốc 30/11/2026 hãy đặt `@D` thành `'2026-11-30'` | Sau khi tạo thủ tục KB10 và khởi tạo điểm |
 | `KB08_phien_A_baocao.sql`, `KB08_phien_B_thanhtoan.sql` | Hai phiên SSMS chạy tay để thấy phantom read: mở phiên A, trong 15 giây chạy phiên B ở tab khác | Khi thử mức cô lập KB08 |
+| `KB03_truoc_khi_do.sql`, `KB03_doi_chieu.sql` | Đọc cấu hình/index và kiểm tồn, số đơn, doanh thu, Loyalty | Trước và sau từng cấu hình tải KB03 |
+| `KB03_chay_tai.ps1`, `KB03_tong_hop.ps1` | Phát tải nhiều kết nối, ghi CSV từng lượt/trung bình và tổng hợp Markdown | Sau khi cài procedure KB03; Base trước index tùy chọn |
+| `KB03_kiem_thu.sql`, `KB03_deadlock.ps1`, `KB03_do_IO_TIME.sql` | Ca chức năng/rollback, deadlock chủ động và đo IO/TIME/Actual Plan | Chạy riêng ngoài đợt đo tải |
 
 ### sql/baseline
 

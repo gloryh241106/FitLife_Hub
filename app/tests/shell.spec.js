@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const evidence = fileURLToPath(new URL('../../docs/evidence/P4.01/', import.meta.url));
+
+test('desktop: Base/Opt form, export, multiple result sets, pending integration and catalog', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Flash sale');
+  await expect(page.getByText('Khung đang dùng dữ liệu minh họa')).toBeVisible();
+  await page.getByRole('button', { name: 'Chạy KB03 · Base' }).click();
+  await expect(page.getByText('THANH_CONG', { exact: true })).toBeVisible();
+  await expect(page.getByText('Kết quả minh họa cấu trúc giao diện, không phải bằng chứng SQL hoặc benchmark.')).toBeVisible();
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Tải JSON' }).click();
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toContain('KB03_Base_mock_');
+  await mkdir(evidence, { recursive: true });
+  await page.screenshot({ path: `${evidence}/P401_Khung_KB03_MinhHoa.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Opt', exact: false }).filter({ hasText: /^Opt/ }).click();
+  await expect(page.getByRole('button', { name: 'Chạy KB03 · Opt' })).toBeVisible();
+  await expect(page.getByText('THANH_CONG', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Chạy KB03 · Opt' }).click();
+  await expect(page.getByText('THANH_CONG', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: '07 Hoa hồng PT' }).click();
+  await page.getByRole('button', { name: 'Chạy KB07 · Opt' }).click();
+  await expect(page.getByRole('region', { name: 'Tập kết quả 2', exact: true })).toBeVisible();
+  await expect(page.getByText('Không có dòng dữ liệu trong tập kết quả này.')).toBeVisible();
+  await page.getByRole('link', { name: '01 Check-in hội viên' }).click();
+  await expect(page.getByRole('heading', { name: 'Không gian tích hợp đã sẵn sàng' })).toBeVisible();
+  await page.getByRole('link', { name: 'Sản phẩm & tồn kho' }).click();
+  await page.getByRole('button', { name: 'Tồn kho', exact: true }).click();
+  await expect(page.getByRole('cell', { name: 'SP03', exact: true })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Tìm mã hoặc tên' }).fill('SP03');
+  await page.getByRole('button', { name: 'Tìm', exact: true }).click();
+  await expect(page.getByText('1 dòng · trang 1')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('mobile: menu navigation, form and result fit viewport without horizontal page overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#KB04');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mua sản phẩm còn 1');
+  await page.getByRole('button', { name: 'Chạy KB04 · Base' }).click();
+  await expect(page.getByText('THANH_CONG', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await mkdir(evidence, { recursive: true });
+  await page.screenshot({ path: `${evidence}/P401_Mobile_MinhHoa.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Mở danh sách kịch bản' }).click();
+  await page.getByRole('link', { name: '05 Lấp đầy phòng tập' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lấp đầy phòng tập');
+  await expect(page.getByRole('button', { name: 'Chạy KB05 · Base' })).toBeVisible();
+});

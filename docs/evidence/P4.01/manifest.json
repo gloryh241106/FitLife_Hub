@@ -1,0 +1,84 @@
+{
+  "task": "P4.01",
+  "mode": "mock",
+  "sql_connection_used": false,
+  "api_tests_passed": 8,
+  "browser_tests_passed": 15,
+  "files": [
+    {
+      "file": "P401_Khung_KB03_MinhHoa.png",
+      "bytes": 949988,
+      "sha256": "9594394cacfcec3febd89fa18ff40e58c35bdedfd3c12fa65b105a2f5027567b"
+    },
+    {
+      "file": "P401_KiemThu.txt",
+      "bytes": 3743,
+      "sha256": "eed9bf5f1a887f4389d8e1b3120929a313889c7c945e08dd573ccfb060cce5e6"
+    },
+    {
+      "file": "P401_Mobile_MinhHoa.png",
+      "bytes": 459292,
+      "sha256": "b612704180e83245262b220ef1335a930e5657697de7da832abc0fbe1c2a2c05"
+    },
+    {
+      "file": "Themes/Pink_Desktop.png",
+      "bytes": 1082938,
+      "sha256": "40bab1e688302c5584d6eab79c45c2b0008c5c4cde91fa7ed45cc556156763ce"
+    },
+    {
+      "file": "Themes/Pink_Mobile.png",
+      "bytes": 457880,
+      "sha256": "77436d59b4fa2f71948cf08d562b4195f78957732a71c0c3e96311ee7123aeb1"
+    },
+    {
+      "file": "Themes/Pink_Catalog.png",
+      "bytes": 1063323,
+      "sha256": "627ea2200c130fe9f1a8525c9d88d7ca72dd20583220c5821b2df7e2006e0b5a"
+    },
+    {
+      "file": "Themes/Honey_Desktop.png",
+      "bytes": 1093201,
+      "sha256": "9cf9fea9fbaafe9fa0dc364e7e8bbadc9767b335f798b714c8eedfa9fbb9a4e8"
+    },
+    {
+      "file": "Themes/Honey_Mobile.png",
+      "bytes": 466506,
+      "sha256": "0c52fa5337ddfda97a632b8e0d29acf9f67deb7453d247935d710cbd3a885959"
+    },
+    {
+      "file": "Themes/Honey_Catalog.png",
+      "bytes": 1052496,
+      "sha256": "b794aa6a63134cc754a4291cc53a188e733c90138f5201f2032a352ac9e96534"
+    },
+    {
+      "file": "Themes/Blue_Desktop.png",
+      "bytes": 1097308,
+      "sha256": "9a557c0641c3105fb01c6c43b13f2c835e2c862b65dfe3b25c349000156e374d"
+    },
+    {
+      "file": "Themes/Blue_Mobile.png",
+      "bytes": 464081,
+      "sha256": "f50404f2462229f76a886a54c2eec32690047647fd727bb56413dae17c0ff7af"
+    },
+    {
+      "file": "Themes/Blue_Catalog.png",
+      "bytes": 1071491,
+      "sha256": "bb7e33c71ab60e160a99ab191af9abac6939efeeaa48ace69eed3da86019227c"
+    },
+    {
+      "file": "Themes/Green_Desktop.png",
+      "bytes": 1108739,
+      "sha256": "791e4912b50bd2223b7d62ecc6c3db7295dfe9e7ba433935969ab376c0ed494b"
+    },
+    {
+      "file": "Themes/Green_Mobile.png",
+      "bytes": 471127,
+      "sha256": "4ba778afbe891fe7118106fae82b17561a53346aa472beb40efefd0bd871bed9"
+    },
+    {
+      "file": "Themes/Green_Catalog.png",
+      "bytes": 1092508,
+      "sha256": "cc5dd995d7689a18114370db1df2cc86d9bac37b346e5d4960cd91da4db98f71"
+    }
+  ]
+}

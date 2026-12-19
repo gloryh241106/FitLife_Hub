@@ -1,0 +1,133 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../app.js';
+import { readConfig } from '../config.js';
+import { createMockAdapter } from '../adapters/mock.js';
+import { findScenario } from '../scenarios.js';
+import { validateRun } from '../validation.js';
+
+const runBody = (id = 'KB03', mode = 'Base') => ({ mode, params: Object.fromEntries(findScenario(id).fields.map(f => [f.name, f.default])) });
+
+async function withApi(config, adapter, action) {
+  const server = createApp({ config, adapter }).listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  const address = `http://127.0.0.1:${server.address().port}`;
+  const request = async (path, body, extra = {}) => {
+    const response = await fetch(`${address}/api${path}`, body === undefined ? extra : { method: 'POST', headers: { 'Content-Type': 'application/json', ...extra.headers }, body: JSON.stringify(body) });
+    return { status: response.status, body: await response.json() };
+  };
+  try { await action(request); }
+  finally { await new Promise(resolve => server.close(resolve)); }
+}
+
+test('default config uses mock and disables real database writes', () => {
+  const config = readConfig({});
+  assert.equal(config.mode, 'mock'); assert.equal(config.allowWrites, false);
+  assert.equal(config.host, '127.0.0.1');
+  assert.throws(() => readConfig({ DATA_MODE: 'production' }));
+});
+
+test('mock API lists all ten integration points and runs Base/Opt with identical columns', async () => {
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const health = await request('/health');
+    assert.equal(health.body.data.connected, false);
+    const list = await request('/scenarios');
+    assert.equal(list.body.data.length, 10);
+    for (const mode of ['Base', 'Opt']) {
+      const result = await request('/scenarios/KB03/run', runBody('KB03', mode));
+      assert.equal(result.status, 200);
+      assert.equal(result.body.meta.dataMode, 'mock');
+      assert.equal(result.body.meta.procedure, `dbo.usp_KB03_${mode}`);
+      assert.deepEqual(result.body.data.tables[0].columns, ['DaApDung', 'TrangThai', 'SoLanThuLai']);
+    }
+    const pending = await request('/scenarios/KB01/run', runBody());
+    assert.equal(pending.status, 409);
+    const absent = await request('/scenarios/ARBITRARY_PROC/run', runBody());
+    assert.equal(absent.status, 404);
+  });
+});
+
+test('API rejects unknown parameters, invalid money, bigint rounding and invalid dates', async () => {
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const variants = [
+      { ...runBody(), mode: 'Opt;DROP TABLE' },
+      { ...runBody(), procedure: 'dbo.HOADON' },
+      { ...runBody(), params: { ...runBody().params, Query: 'DROP TABLE dbo.HOADON' } },
+      { ...runBody(), params: { ...runBody().params, SoTienThanhToan: -1 } },
+      { ...runBody(), params: { ...runBody().params, SoTienThanhToan: true } },
+      { ...runBody(), params: { ...runBody().params, MaHoaDon: 930030001 } },
+      { ...runBody(), params: { ...runBody().params, MaHoaDon: '9223372036854775808' } },
+      { ...runBody(), params: { ...runBody().params, ThoiDiem: '2026-02-30T10:00:00' } },
+    ];
+    for (const body of variants) assert.equal((await request('/scenarios/KB03/run', body)).status, 400);
+    const period = runBody('KB05'); period.params.DenNgay = period.params.TuNgay;
+    assert.equal((await request('/scenarios/KB05/run', period)).status, 400);
+    assert.equal((await request('/catalog?kind=HOADON')).status, 400);
+  });
+});
+
+test('BIGINT string is preserved and optional parameters become null', () => {
+  const body = runBody(); body.params.MaHoaDon = '9223372036854775807';
+  assert.equal(validateRun(findScenario('KB03'), body).params.MaHoaDon, body.params.MaHoaDon);
+  const report = runBody('KB05'); report.params.MaCN = '';
+  assert.equal(validateRun(findScenario('KB05'), report).params.MaCN, null);
+});
+
+test('real write requires both server opt-in and request confirmation', async () => {
+  let calls = 0;
+  const adapter = { ...createMockAdapter(), async execute() { calls++; return []; } };
+  const config = readConfig({ DATA_MODE: 'sql' });
+  await withApi(config, adapter, async request => {
+    assert.equal((await request('/scenarios/KB03/run', { ...runBody(), confirmWrite: true })).status, 403);
+    assert.equal(calls, 0);
+  });
+  await withApi({ ...config, allowWrites: true }, adapter, async request => {
+    assert.equal((await request('/scenarios/KB03/run', runBody())).status, 403);
+    assert.equal((await request('/scenarios/KB03/run', { ...runBody(), confirmWrite: true })).status, 200);
+    assert.equal(calls, 1);
+    assert.equal((await request('/scenarios/KB05/run', runBody('KB05'))).status, 200);
+    assert.equal(calls, 2);
+  });
+});
+
+test('same in-flight invoice is not executed twice and cross-origin browser request is rejected', async () => {
+  let started;
+  const startedPromise = new Promise(resolve => { started = resolve; });
+  let release;
+  const adapter = { ...createMockAdapter(), async execute() { started(); await new Promise(resolve => { release = resolve; }); return []; } };
+  await withApi({ ...readConfig({ DATA_MODE: 'sql' }), allowWrites: true }, adapter, async request => {
+    const body = { ...runBody(), confirmWrite: true };
+    assert.equal((await request('/scenarios/KB03/run', body, { headers: { Origin: 'https://example.com' } })).status, 403);
+    const first = request('/scenarios/KB03/run', body);
+    await startedPromise;
+    const second = await request('/scenarios/KB03/run', body);
+    assert.equal(second.status, 409);
+    release(); assert.equal((await first).status, 200);
+  });
+});
+
+test('multiple recordsets, empty table columns, and business errors survive API boundary', async () => {
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const result = await request('/scenarios/KB07/run', runBody('KB07'));
+    assert.equal(result.body.data.tables.length, 2);
+    assert.equal(result.body.data.tables[1].rows.length, 0);
+    assert.ok(result.body.data.tables[1].columns.includes('SoKhoangKhop'));
+  });
+  await withApi(readConfig({}), { async execute() { throw Object.assign(new Error('Số tiền không khớp hóa đơn.'), { number: 51007 }); } }, async request => {
+    const result = await request('/scenarios/KB03/run', runBody());
+    assert.equal(result.status, 422); assert.equal(result.body.error.sqlNumber, 51007);
+  });
+});
+
+test('catalog paging and search are read-only, errors never return a connection string', async () => {
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const result = await request('/catalog?kind=stock&search=SP03&page=1');
+    assert.equal(result.body.data.totalRows, 1);
+    assert.equal(result.body.data.rows[0].SoLuongHienCo, 1);
+    assert.equal((await request('/catalog?page=0')).status, 400);
+  });
+  await withApi(readConfig({}), { async health() { throw new Error('Password=DO_NOT_EXPOSE'); } }, async request => {
+    const result = await request('/health');
+    assert.equal(result.status, 503); assert.ok(!JSON.stringify(result).includes('DO_NOT_EXPOSE'));
+  });
+});
