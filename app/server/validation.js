@@ -12,16 +12,12 @@ function dateValue(value, datetime) {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 19) === normalized ? value : null;
 }
 
-export function validateRun(scenario, body) {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) invalid('Nội dung yêu cầu phải là một object.');
-  if (Object.keys(body).some(k => !['mode', 'params', 'confirmWrite'].includes(k))) invalid('Có trường không được hỗ trợ.');
-  if (!['Base', 'Opt'].includes(body.mode)) invalid('Chọn chế độ Base hoặc Opt.');
-  const input = body.params;
+function validateFields(fields, input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) invalid('Thiếu bộ tham số.');
-  const names = scenario.fields.map(f => f.name);
-  if (Object.keys(input).some(k => !names.includes(k))) invalid('Có tham số ngoài danh sách của kịch bản.');
+  const names = fields.map(f => f.name);
+  if (Object.keys(input).some(k => !names.includes(k))) invalid('Có tham số ngoài danh sách cho phép.');
   const params = {};
-  for (const field of scenario.fields) {
+  for (const field of fields) {
     let value = input[field.name] ?? field.default;
     if (value === '' || value === null || value === undefined) {
       if (field.nullable) { params[field.name] = null; continue; }
@@ -39,9 +35,23 @@ export function validateRun(scenario, body) {
         if (!dateValue(value, field.type === 'datetime')) invalid(`${field.label} không phải ngày/giờ hợp lệ.`);
       } else if (value !== value.trim() || value.length > field.length || /[\u0000-\u001f\u007f]/.test(value)) invalid(`${field.label} vượt độ dài hoặc chứa khoảng trắng/ký tự điều khiển không hợp lệ.`);
     }
+    if (field.pattern && !new RegExp(`^(?:${field.pattern})$`).test(value)) invalid(`${field.label} ${field.hint}.`);
     if (field.options && !field.options.includes(value)) invalid(`${field.label} không thuộc danh sách cho phép.`);
     params[field.name] = value;
   }
+  return params;
+}
+
+// Mã (khóa chính) lấy từ body khi thêm, từ URL khi sửa; sửa thì không nhận trường createOnly.
+export function validateCatalogRow(catalog, body, creating) {
+  return validateFields(catalog.fields.filter(f => creating || !f.createOnly), body);
+}
+
+export function validateRun(scenario, body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) invalid('Nội dung yêu cầu phải là một object.');
+  if (Object.keys(body).some(k => !['mode', 'params', 'confirmWrite'].includes(k))) invalid('Có trường không được hỗ trợ.');
+  if (!['Base', 'Opt'].includes(body.mode)) invalid('Chọn chế độ Base hoặc Opt.');
+  const params = validateFields(scenario.fields, body.params);
   const start = params.TuNgay || params.TuThoiDiem;
   const end = params.DenNgay || params.DenThoiDiem;
   if (start && end && start >= end) invalid('Mốc bắt đầu phải trước mốc kết thúc.');
@@ -50,7 +60,7 @@ export function validateRun(scenario, body) {
 
 export function catalogQuery(query) {
   const kind = query.kind || 'products';
-  if (!['products', 'stock', 'branches'].includes(kind)) invalid('Danh mục không được hỗ trợ.');
+  if (!['products', 'stock', 'branches', 'employees'].includes(kind)) invalid('Danh mục không được hỗ trợ.');
   const page = query.page === undefined ? 1 : Number(query.page);
   if (!Number.isInteger(page) || page < 1 || page > 10000) invalid('Số trang không hợp lệ.');
   const search = query.search || '';

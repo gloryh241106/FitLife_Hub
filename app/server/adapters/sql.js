@@ -17,7 +17,11 @@ export function createSqlAdapter(config) {
           server: config.server, database: config.database, requestTimeout: config.requestTimeout,
           connectionTimeout: 8000, pool: { max: 5, min: 0, idleTimeoutMillis: 30000 }, options,
         };
-        if (config.driver === 'windows') { dbConfig.driver = config.odbcDriver; options.trustedConnection = true; }
+        if (config.driver === 'windows') {
+          // Tự ghép chuỗi kết nối: mssql luôn thêm ",1433" (lỗi khi SQL Server tắt TCP) và bỏ qua trustServerCertificate.
+          const yes = value => value ? 'yes' : 'no';
+          dbConfig.connectionString = `Driver={${config.odbcDriver}};Server=${config.server};Database=${config.database};Trusted_Connection=yes;Encrypt=${yes(config.encrypt)};TrustServerCertificate=${yes(config.trustServerCertificate)};`;
+        }
         else {
           if (!config.user || !config.password) throw new AppError(503, 'DB_CONFIG', 'Cần SQL_USER và SQL_PASSWORD khi dùng SQL_DRIVER=tedious.');
           dbConfig.user = config.user; dbConfig.password = config.password;
@@ -58,13 +62,41 @@ export function createSqlAdapter(config) {
       const sources = {
         products: { from: 'dbo.SANPHAM p', columns: 'p.MaSP,p.TenSP,p.Loai,p.GiaTien', filter: 'p.MaSP LIKE @search OR p.TenSP LIKE @search', order: 'p.MaSP' },
         stock: { from: 'dbo.TONKHO t JOIN dbo.SANPHAM p ON p.MaSP=t.MaSP', columns: 't.MaCN,t.MaSP,p.TenSP,t.SoLuongHienCo', filter: 't.MaCN LIKE @search OR p.MaSP LIKE @search OR p.TenSP LIKE @search', order: 't.MaCN,t.MaSP' },
-        branches: { from: 'dbo.CHINHANH', columns: 'MaCN,TenCN,DiaChi', filter: 'MaCN LIKE @search OR TenCN LIKE @search', order: 'MaCN' },
+        branches: { from: 'dbo.CHINHANH', columns: 'MaCN,TenCN,DiaChi,SDT,CONVERT(char(5),GioMoCua,108) AS GioMoCua,CONVERT(char(5),GioDongCua,108) AS GioDongCua,SucChuaToiDa', filter: 'MaCN LIKE @search OR TenCN LIKE @search', order: 'MaCN' },
+        employees: { from: 'dbo.NHANVIEN n LEFT JOIN dbo.LICHSU_CONGTAC l ON l.MaNhanVien=n.MaNhanVien AND l.ThoiDiemKetThuc IS NULL', columns: 'n.MaNhanVien,n.HoTen,n.SDT,n.ChucVu,n.LuongCoBan,l.MaCN', filter: 'n.MaNhanVien LIKE @search OR n.HoTen LIKE @search OR n.ChucVu LIKE @search OR l.MaCN LIKE @search', order: 'n.MaNhanVien' },
       };
       const source = sources[kind];
       const literal = search.replace(/[\[\]%_]/g, c => `[${c}]`);
       request.input('search', sql.NVarChar(500), `%${literal}%`).input('offset', sql.Int, (page - 1) * pageSize).input('limit', sql.Int, pageSize);
       const result = await request.query(`SELECT ${source.columns} FROM ${source.from} WHERE (${source.filter}) ORDER BY ${source.order} OFFSET @offset ROWS FETCH NEXT @limit ROWS ONLY; SELECT COUNT_BIG(*) AS Total FROM ${source.from} WHERE (${source.filter});`);
       return { ...toTable(result.recordsets[0]), totalRows: Number(result.recordsets[1][0].Total), page, pageSize };
+    },
+    // action: insert | update | delete. values đã qua validateCatalogRow; tên bảng/cột nằm cố định ở đây.
+    async writeCatalog({ kind, action, fields, values }) {
+      const statement = {
+        branches: {
+          insert: 'INSERT dbo.CHINHANH (MaCN,TenCN,DiaChi,SDT,GioMoCua,GioDongCua,SucChuaToiDa) VALUES (@MaCN,@TenCN,@DiaChi,@SDT,@GioMoCua,@GioDongCua,@SucChuaToiDa);',
+          update: 'UPDATE dbo.CHINHANH SET TenCN=@TenCN,DiaChi=@DiaChi,SDT=@SDT,GioMoCua=@GioMoCua,GioDongCua=@GioDongCua,SucChuaToiDa=@SucChuaToiDa WHERE MaCN=@MaCN;',
+          delete: 'DELETE dbo.CHINHANH WHERE MaCN=@MaCN;',
+        },
+        employees: {
+          insert: `INSERT dbo.NHANVIEN (MaNhanVien,HoTen,SDT,ChucVu,LuongCoBan) VALUES (@MaNhanVien,@HoTen,@SDT,@ChucVu,@LuongCoBan);
+            INSERT dbo.LICHSU_CONGTAC (MaNhanVien,ThoiDiemBatDau,MaCN) VALUES (@MaNhanVien,SYSDATETIME(),@MaCN);`,
+          update: 'UPDATE dbo.NHANVIEN SET HoTen=@HoTen,SDT=@SDT,ChucVu=@ChucVu,LuongCoBan=@LuongCoBan WHERE MaNhanVien=@MaNhanVien;',
+          // Chỉ xóa được người nhập nhầm: đã điều chuyển thì giữ lịch sử, đã có giao dịch thì khóa ngoại chặn.
+          delete: `IF (SELECT COUNT(*) FROM dbo.LICHSU_CONGTAC WITH (UPDLOCK,HOLDLOCK) WHERE MaNhanVien=@MaNhanVien) > 1
+              THROW 50091, N'Nhân viên đã từng điều chuyển, không xóa để giữ lịch sử công tác.', 1;
+            DELETE dbo.LICHSU_CONGTAC WHERE MaNhanVien=@MaNhanVien;
+            DELETE dbo.NHANVIEN WHERE MaNhanVien=@MaNhanVien;`,
+        },
+      }[kind][action];
+      const connection = await pool();
+      const request = connection.request();
+      for (const field of fields) if (field.name in values) input(request, field, values[field.name]);
+      await request.query(`SET NOCOUNT ON; SET XACT_ABORT ON; BEGIN TRANSACTION;
+        ${statement}
+        IF @@ROWCOUNT = 0 THROW 50090, N'Không tìm thấy mã cần sửa hoặc xóa.', 1;
+        COMMIT TRANSACTION;`);
     },
     async close() { if (poolPromise) { const connection = await poolPromise; await connection.close(); } },
   };

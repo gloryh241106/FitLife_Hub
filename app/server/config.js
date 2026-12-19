@@ -8,7 +8,7 @@ export function readConfig(env = process.env) {
   if (!['mock', 'sql'].includes(mode)) throw new Error('DATA_MODE phải là mock hoặc sql.');
   const port = Number(env.PORT || 3001);
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT không hợp lệ.');
-  const timeout = Number(env.SQL_REQUEST_TIMEOUT_MS || 30000);
+  const timeout = Number(env.SQL_REQUEST_TIMEOUT_MS || 90000);
   if (!Number.isInteger(timeout) || timeout < 1000 || timeout > 120000) throw new Error('SQL_REQUEST_TIMEOUT_MS phải trong 1000..120000.');
   return {
     mode, port, host: env.HOST || '127.0.0.1',
