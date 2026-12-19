@@ -1,4 +1,6 @@
-const labels = { MaSP: 'Mã sản phẩm', TenSP: 'Tên sản phẩm', Loai: 'Loại', GiaTien: 'Giá (đồng)', MaCN: 'Chi nhánh', TenCN: 'Tên chi nhánh', SoLuongHienCo: 'Tồn hiện có', DaApDung: 'Đã áp dụng', TrangThai: 'Trạng thái', SoLanThuLai: 'Số lần thử lại', DiaChi: 'Địa chỉ', SDT: 'Số điện thoại', GioMoCua: 'Giờ mở cửa', GioDongCua: 'Giờ đóng cửa', SucChuaToiDa: 'Sức chứa', MaNhanVien: 'Mã nhân viên', HoTen: 'Họ tên', ChucVu: 'Chức vụ', LuongCoBan: 'Lương cơ bản (đồng)' };
+const labels = { MaSP: 'Mã sản phẩm', TenSP: 'Tên sản phẩm', Loai: 'Loại', GiaTien: 'Giá (đồng)', MaCN: 'Chi nhánh', TenCN: 'Tên chi nhánh', SoLuongHienCo: 'Tồn hiện có', DaApDung: 'Đã áp dụng', TrangThai: 'Trạng thái', SoLanThuLai: 'Số lần thử lại', DiaChi: 'Địa chỉ', SDT: 'Số điện thoại', GioMoCua: 'Giờ mở cửa', GioDongCua: 'Giờ đóng cửa', SucChuaToiDa: 'Sức chứa', MaNhanVien: 'Mã nhân viên', HoTen: 'Họ tên', ChucVu: 'Chức vụ', LuongCoBan: 'Lương cơ bản (đồng)',
+  Ngay: 'Ngày', Gio: 'Giờ', TongGiayCoMat: 'Tổng giây có mặt', TyLeLapDay: 'Tỷ lệ lấp đầy (%)', SoLuotThieuGioRa: 'Lượt thiếu giờ ra', Ky: 'Kỳ', DoanhThu: 'Doanh thu (đồng)', SoHoaDon: 'Số hóa đơn',
+  MaPT: 'Mã PT', MaCNCongTac: 'Nơi công tác', SoBuoi: 'Số buổi', SoBuoiDayNoiKhac: 'Buổi dạy nơi khác', TienHoaHong: 'Hoa hồng (đồng)', MaLichHen: 'Mã lịch hẹn', MaCNDay: 'Nơi dạy', ThoiGianBatDau: 'Bắt đầu', SoKhoangKhop: 'Số khoảng khớp' };
 function valueCell(value, column) {
   if (value === null || value === undefined) return <span className="null-value">NULL</span>;
   if (typeof value === 'boolean') return value ? 'Có' : 'Không';
