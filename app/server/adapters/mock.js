@@ -5,9 +5,13 @@ const products = [
   { MaSP: 'SP03', TenSP: 'Sản phẩm minh họa 03', Loai: 'Phụ kiện', GiaTien: 200000 },
   { MaSP: 'SP12', TenSP: 'Sản phẩm minh họa 12', Loai: 'Đồ uống', GiaTien: 140000 },
 ];
-const branches = [{ MaCN: 'CN01', TenCN: 'Chi nhánh minh họa 01' }, { MaCN: 'CN02', TenCN: 'Chi nhánh minh họa 02' }];
+
 
 export function createMockAdapter() {
+  const rowsOf = {
+    branches: ['01', '02'].map(n => ({ MaCN: `CN${n}`, TenCN: `Chi nhánh minh họa ${n}`, DiaChi: 'Địa chỉ minh họa', SDT: `02000000${n}`, GioMoCua: '06:00', GioDongCua: '23:00', SucChuaToiDa: 100 })),
+    employees: [{ MaNhanVien: 'NV007', HoTen: 'PT minh họa', SDT: '0201000007', ChucVu: 'PT', LuongCoBan: 9000000, MaCN: 'CN01' }],
+  };
   return {
     async health() { return { connected: false, source: 'mock', message: 'Dữ liệu minh họa, chưa kết nối SQL Server.' }; },
     async execute(scenario, mode, params) {
@@ -25,9 +29,20 @@ export function createMockAdapter() {
       return [table([{ DaApDung: 1 }])];
     },
     async catalog({ kind, page, pageSize, search }) {
-      const source = kind === 'branches' ? branches : kind === 'stock' ? products.map((p, i) => ({ MaCN: 'CN01', MaSP: p.MaSP, TenSP: p.TenSP, SoLuongHienCo: [30, 1, 109][i] })) : products;
+      const source = rowsOf[kind] ? rowsOf[kind] : kind === 'stock' ? products.map((p, i) => ({ MaCN: 'CN01', MaSP: p.MaSP, TenSP: p.TenSP, SoLuongHienCo: [30, 1, 109][i] })) : products;
       const filtered = source.filter(row => Object.values(row).join(' ').toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi')));
       return { ...table(filtered.slice((page - 1) * pageSize, page * pageSize)), totalRows: filtered.length, page, pageSize };
+    },
+    async writeCatalog({ kind, action, key, values }) {
+      const rows = rowsOf[kind];
+      const index = rows.findIndex(row => row[key] === values[key]);
+      if (action === 'insert') {
+        if (index >= 0) throw Object.assign(new Error('Trùng khóa chính.'), { number: 2627 });
+        rows.push(values);
+      } else {
+        if (index < 0) throw Object.assign(new Error('Không tìm thấy mã cần sửa hoặc xóa.'), { number: 50090 });
+        if (action === 'update') Object.assign(rows[index], values); else rows.splice(index, 1);
+      }
     },
     async close() {},
   };

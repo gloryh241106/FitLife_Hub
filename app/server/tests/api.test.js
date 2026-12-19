@@ -131,3 +131,27 @@ test('catalog paging and search are read-only, errors never return a connection 
     assert.equal(result.status, 503); assert.ok(!JSON.stringify(result).includes('DO_NOT_EXPOSE'));
   });
 });
+
+test('branch and employee catalogs support insert, update, delete with validation', async () => {
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const send = (method, path, body) => request(path, undefined, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const branch = { MaCN: 'CN99', TenCN: 'Chi nhánh thử', DiaChi: 'Địa chỉ', SDT: '0200000099', GioMoCua: '06:00', GioDongCua: '22:00', SucChuaToiDa: 50 };
+    const { MaCN, ...changes } = branch;
+    assert.equal((await send('POST', '/catalog/branches', branch)).status, 201);
+    assert.equal((await send('POST', '/catalog/branches', branch)).status, 409);
+    assert.equal((await send('PUT', `/catalog/branches/${MaCN}`, { ...changes, SucChuaToiDa: 60 })).status, 200);
+    assert.equal((await request(`/catalog?kind=branches&search=${MaCN}`)).body.data.rows[0].SucChuaToiDa, 60);
+    assert.equal((await send('PUT', `/catalog/branches/${MaCN}`, branch)).status, 400); // không đổi khóa chính
+    assert.equal((await send('DELETE', `/catalog/branches/${MaCN}`)).status, 200);
+    assert.equal((await send('DELETE', `/catalog/branches/${MaCN}`)).status, 422);
+    for (const bad of [{ MaCN: "A';--" }, { SDT: 'abc' }, { GioMoCua: '25:00' }, { SucChuaToiDa: 0 }, { Khac: 1 }]) assert.equal((await send('POST', '/catalog/branches', { ...branch, ...bad })).status, 400);
+    for (const kind of ['products', 'stock', 'constructor']) assert.equal((await send('POST', `/catalog/${kind}`, {})).status, 404);
+  });
+});
+
+test('catalog writes are locked in SQL mode by default', async () => {
+  const adapter = { ...createMockAdapter(), async writeCatalog() { assert.fail('must not write'); } };
+  await withApi(readConfig({ DATA_MODE: 'sql' }), adapter, async request => {
+    assert.equal((await request('/catalog/branches/CN01', undefined, { method: 'DELETE' })).status, 403);
+  });
+});

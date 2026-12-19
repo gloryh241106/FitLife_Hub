@@ -1,6 +1,6 @@
 # FitLife Hub – khung Express + React (P4.01)
 
-Khung chạy chung cho nhóm: thanh điều hướng 10 kịch bản, Base/Opt, form tham số theo cấu hình, nhiều tập kết quả, lỗi nghiệp vụ và xuất JSON. Có trang danh mục sản phẩm/tồn kho/chi nhánh chỉ đọc. Không cần database để tích hợp giao diện.
+Khung chạy chung cho nhóm: thanh điều hướng 10 kịch bản, Base/Opt, form tham số theo cấu hình, nhiều tập kết quả, lỗi nghiệp vụ và xuất JSON. Có trang sản phẩm/tồn kho chỉ đọc và trang chi nhánh/nhân sự thêm, sửa, xóa được. Không cần database để tích hợp giao diện.
 
 ## Chạy nhanh
 
@@ -42,6 +42,7 @@ Nền chọn của bảng màu và Base/Opt trượt trong 420ms, tự đo lại
 ```text
 server/
   scenarios.js          Danh sách kịch bản, proc Base/Opt, trường nhập, kiểu SQL
+  catalog.js            Trường nhập của danh mục sửa được (chi nhánh, nhân viên)
   validation.js         Kiểm kiểu/giới hạn/ngày; từ chối tham số lạ
   app.js                API Express và định dạng lỗi/kết quả dùng chung
   config.js             Đọc cấu hình môi trường
@@ -51,7 +52,7 @@ src/
   App.jsx               Bố cục, menu và công tắc Base/Opt
   api.js                Fetch và tải file dùng chung
   components/           ScenarioRunner, DataTable
-  pages/Catalog.jsx     Danh mục chỉ đọc
+  pages/Catalog.jsx     Danh mục; chi nhánh/nhân sự thêm, sửa, xóa qua CatalogForm
 tests/                  Kiểm thử browser
 server/tests/           Kiểm thử API/validation không cần SQL
 ```
@@ -67,7 +68,8 @@ KB03/04/05/06/07/08/10 đã có ánh xạ theo chữ ký trong repository; `read
 | GET /api/health | Nguồn mock/SQL và trạng thái kết nối; chưa chạy scenario |
 | GET /api/scenarios | Danh sách màn hình, trạng thái, field/default và ánh xạ Base/Opt |
 | POST /api/scenarios/:id/run | Gọi đúng procedure whitelist của kịch bản |
-| GET /api/catalog?kind=products\|stock\|branches&page=1&search= | Danh mục chỉ đọc, 20 dòng/trang |
+| GET /api/catalog?kind=products\|stock\|branches\|employees&page=1&search= | Đọc danh mục, 20 dòng/trang |
+| POST /api/catalog/:kind; PUT, DELETE /api/catalog/:kind/:id | Thêm, sửa, xóa `branches` và `employees`; SQL thật cần ALLOW_DB_WRITES=true |
 
 Ví dụ một yêu cầu KB03:
 
@@ -99,7 +101,7 @@ Response thành công:
 
 Ví dụ trên chỉ mô tả cấu trúc, không phải số đo. API giữ riêng các result set, kể cả bảng không có dòng. Tối đa 200 dòng mỗi result set trả về giao diện, có `truncated/totalRows`; đây là giới hạn phản hồi, không giảm số dòng SQL phải xử lý. Dùng bộ lọc phù hợp cho báo cáo.
 
-Lỗi: `{ "error": { "code": "...", "message": "...", "sqlNumber": 51007 } }`. HTTP 400 cho tham số sai, 403 khi chưa cho ghi hoặc origin sai, 409 khi pending/đang xử lý, 422 cho lỗi nghiệp vụ SQL, 503 khi SQL/driver/chữ ký chưa sẵn sàng. Không trả stack trace, mật khẩu hay connection string.
+Lỗi: `{ "error": { "code": "...", "message": "...", "sqlNumber": 51007 } }`. HTTP 400 cho tham số sai, 403 khi chưa cho ghi hoặc origin sai, 409 khi pending/đang xử lý, trùng mã hoặc vi phạm ràng buộc CHECK/FK, 422 cho lỗi nghiệp vụ SQL, 503 khi SQL/driver/chữ ký chưa sẵn sàng. Không trả stack trace, mật khẩu hay connection string.
 
 `elapsedMs` đo đoạn xử lý adapter phía server (kết nối/pool, procedure và ánh xạ kết quả), không phải toàn HTTP round trip hoặc STATISTICS IO/TIME. Xuất JSON có nhãn `mock`/`sql` và tham số. Chỉ phép đo thực tế bằng SSMS/driver tải được dùng cho kết quả benchmark tương ứng.
 
@@ -127,7 +129,9 @@ ALLOW_DB_WRITES=false
 
 Khởi động lại `npm run dev`. Windows Authentication dùng tài khoản chạy tiến trình Node, không phải tự lấy session SSMS. Máy cần ODBC Driver tương ứng, driver native msnodesqlv8 và quyền truy cập CSDL. Driver Windows là phần cài thêm có chủ đích; nếu thiếu API báo hướng dẫn, không tự rơi về mock. Khung cũng có adapter `SQL_DRIVER=tedious` cho SQL Authentication (`SQL_USER`/`SQL_PASSWORD`), mật khẩu chỉ trong .env.
 
-Mặc định SQL thật chỉ cho báo cáo/danh mục. Để thanh toán thật, người chạy phải đặt `ALLOW_DB_WRITES=true`, khởi động lại API và tick xác nhận trên form. Thanh toán có thể sửa tồn, hóa đơn, Loyalty. Đổi Base/Opt không reset dữ liệu và không tạo hóa đơn mới. Hai phiên đồng thời/flash sale vẫn dùng các script riêng của P3.04/P3.05; nút trên khung chạy một lời gọi. Không chạy lại KB10 trên hóa đơn đã được xử lý bởi KB03/KB04 để tránh hiểu sai luồng thanh toán.
+Kết nối Windows dùng chuỗi ODBC nên chạy được cả khi SQL Server tắt TCP. KB05 Base cho mọi chi nhánh có thể mất trên 30 giây, vì vậy `SQL_REQUEST_TIMEOUT_MS` mặc định 90000.
+
+Mặc định SQL thật chỉ cho đọc báo cáo/danh mục. Để thanh toán thật, người chạy phải đặt `ALLOW_DB_WRITES=true`, khởi động lại API và tick xác nhận trên form. Thanh toán có thể sửa tồn, hóa đơn, Loyalty. Đổi Base/Opt không reset dữ liệu và không tạo hóa đơn mới. Hai phiên đồng thời/flash sale vẫn dùng các script riêng của P3.04/P3.05; nút trên khung chạy một lời gọi. Không chạy lại KB10 trên hóa đơn đã được xử lý bởi KB03/KB04 để tránh hiểu sai luồng thanh toán.
 
 Đây là khung demo cục bộ, bind 127.0.0.1; chưa có đăng nhập/phân quyền người dùng. Muốn triển khai dùng chung qua mạng cần bổ sung xác thực/phân quyền và cấu hình kết nối phù hợp trước khi mở host.
 
@@ -139,6 +143,6 @@ npm run build
 npm run test:ui
 ```
 
-8 ca API: whitelist/validation, BIGINT, ngày/kỳ sai, chặn ghi thật, chống gửi trùng đang chạy, nhiều result set, lỗi nghiệp vụ và dữ liệu lỗi không lộ connection string. Các ca SQL dùng adapter giả trong test, không có kết nối database. Browser test dùng server mock cổng 3099 riêng, kiểm desktop/mobile, Base/Opt, tải JSON, nhiều result set, trang pending và tra danh mục. Trên Windows dùng Edge headless có sẵn; Linux cần `npx playwright install chromium`.
+10 ca API: thêm/sửa/xóa danh mục và khóa ghi, whitelist/validation, BIGINT, ngày/kỳ sai, chặn ghi thật, chống gửi trùng đang chạy, nhiều result set, lỗi nghiệp vụ và dữ liệu lỗi không lộ connection string. Các ca SQL dùng adapter giả trong test, không có kết nối database. Browser test dùng server mock cổng 3099 riêng, kiểm desktop/mobile, Base/Opt, tải JSON, nhiều result set, trang pending và tra danh mục. Trên Windows dùng Edge headless có sẵn; Linux cần `npx playwright install chromium`.
 
 [Biên bản và ảnh giao diện minh họa](../docs/evidence/P4.01/README.md) · [Bảng tích hợp KB03/KB04](../docs/app/P4.02_KB03_KB04.md) · [Kế hoạch phần còn thiếu](../docs/app/THUY_TIEN_DO_VA_BUOC_TIEP.md).

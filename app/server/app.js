@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import { randomUUID } from 'node:crypto';
 import { findScenario, publicScenarios } from './scenarios.js';
-import { AppError, validateRun, catalogQuery } from './validation.js';
+import { editableCatalogs } from './catalog.js';
+import { AppError, validateRun, validateCatalogRow, catalogQuery } from './validation.js';
 
 export function createApp({ config, adapter }) {
   const app = express();
@@ -25,7 +26,24 @@ export function createApp({ config, adapter }) {
   const meta = () => ({ dataMode: config.mode, writesEnabled: config.mode === 'mock' || config.allowWrites });
   app.get('/api/health', async (_req, res) => res.json({ data: { ...meta(), ...await adapter.health() } }));
   app.get('/api/scenarios', (_req, res) => res.json({ data: publicScenarios(), meta: meta() }));
-  app.get('/api/catalog', async (req, res) => res.json({ data: await adapter.catalog(catalogQuery(req.query)), meta: meta() }));
+  app.get('/api/catalog', async (req, res) => {
+    const query = catalogQuery(req.query);
+    res.json({ data: { ...await adapter.catalog(query), edit: editableCatalogs[query.kind] || null }, meta: meta() });
+  });
+  const writeCatalog = action => async (req, res) => {
+    const { kind, id } = req.params;
+    const catalog = Object.hasOwn(editableCatalogs, kind) && editableCatalogs[kind];
+    if (!catalog) throw new AppError(404, 'NOT_FOUND', 'Danh mục này chỉ đọc hoặc không tồn tại.');
+    if (config.mode === 'sql' && !config.allowWrites) throw new AppError(403, 'WRITE_DISABLED', 'Ghi dữ liệu đang khóa. Đặt ALLOW_DB_WRITES=true trong .env rồi khởi động lại API.');
+    const { key, fields } = catalog;
+    const values = action === 'delete' ? {} : validateCatalogRow(catalog, req.body, action === 'insert');
+    if (action !== 'insert') Object.assign(values, validateCatalogRow({ fields: fields.filter(f => f.name === key) }, { [key]: id }, true));
+    await adapter.writeCatalog({ kind, action, key, fields, values });
+    res.status(action === 'insert' ? 201 : 200).json({ data: { [key]: values[key] }, meta: meta() });
+  };
+  app.post('/api/catalog/:kind', writeCatalog('insert'));
+  app.put('/api/catalog/:kind/:id', writeCatalog('update'));
+  app.delete('/api/catalog/:kind/:id', writeCatalog('delete'));
   const inFlight = new Set();
   app.post('/api/scenarios/:id/run', async (req, res) => {
     const scenario = findScenario(req.params.id);
@@ -53,6 +71,12 @@ export function createApp({ config, adapter }) {
     if (error.type === 'entity.parse.failed') return res.status(400).json({ error: { code: 'INVALID_JSON', message: 'Nội dung JSON không hợp lệ.' } });
     if (error.type === 'entity.too.large') return res.status(413).json({ error: { code: 'BODY_TOO_LARGE', message: 'Nội dung yêu cầu quá lớn.' } });
     const sqlNumber = error.number || error.originalError?.info?.number;
+    if (sqlNumber === 2627 || sqlNumber === 2601) return res.status(409).json({ error: { code: 'DUPLICATE', message: 'Mã đã tồn tại.', sqlNumber } });
+    if (sqlNumber === 547) {
+      const constraint = error.message.match(/\b(?:CK|FK)_\w+/)?.[0];
+      const message = error.message.includes('REFERENCE') ? 'Không xóa được vì dữ liệu khác đang tham chiếu' : constraint?.startsWith('FK_') ? 'Mã tham chiếu không tồn tại' : 'Dữ liệu vi phạm ràng buộc';
+      return res.status(409).json({ error: { code: 'CONSTRAINT', message: `${message}${constraint ? ` (${constraint})` : ''}.`, sqlNumber } });
+    }
     const business = sqlNumber >= 50000;
     const missing = sqlNumber === 2812 || sqlNumber === 208;
     return res.status(business ? 422 : 503).json({ error: { code: missing ? 'DB_NOT_READY' : business ? 'BUSINESS_RULE' : 'DB_UNAVAILABLE', message: business ? error.message : missing ? 'Thiếu bảng hoặc thủ tục. Cài SQL của kịch bản đang chọn trước khi chạy.' : 'Chưa kết nối được SQL Server. Kiểm tra cấu hình .env, driver và quyền Windows của tiến trình Node.', ...(sqlNumber ? { sqlNumber } : {}) } });
