@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const evidence = fileURLToPath(new URL('../../docs/evidence/P4.01/', import.meta.url));
 
-test('desktop: Base/Opt form, export, multiple result sets, pending integration and catalog', async ({ page }) => {
+test('desktop: Base/Opt form, export, multiple result sets, check-in and catalog', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -29,7 +29,8 @@ test('desktop: Base/Opt form, export, multiple result sets, pending integration 
   await expect(page.getByRole('region', { name: 'Tập kết quả 2', exact: true })).toBeVisible();
   await expect(page.getByText('Không có dòng dữ liệu trong tập kết quả này.')).toBeVisible();
   await page.getByRole('link', { name: '01 Check-in hội viên' }).click();
-  await expect(page.getByRole('heading', { name: 'Không gian tích hợp đã sẵn sàng' })).toBeVisible();
+  await page.getByRole('button', { name: 'Chạy KB01 · Opt' }).click();
+  await expect(page.getByText('Đã ghi nhận', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Sản phẩm & tồn kho' }).click();
   await page.getByRole('button', { name: 'Tồn kho', exact: true }).click();
   await expect(page.getByRole('cell', { name: 'SP03', exact: true })).toBeVisible();

@@ -59,7 +59,7 @@ server/tests/           Kiểm thử API/validation không cần SQL
 
 **Chỗ các bạn bắt đầu:** đăng ký procedure/trường của kịch bản mình trong `server/scenarios.js`; form chung sẽ xuất hiện. Nếu cần màn hình chuyên biệt, tạo `src/pages/<TenManHinh>.jsx`, dùng `api()` và `DataTable`, sau đó thêm route vào `src/App.jsx`. Không thêm một Express server, pool SQL hoặc công tắc Base/Opt riêng cho từng thành viên.
 
-KB03/04/05/06/07/08/10 đã có ánh xạ theo chữ ký trong repository; `ready` ở đây nghĩa là đã đăng ký API, chưa đảm bảo thủ tục đã được cài trên database máy chạy. KB01/02/09 đang `pending`, không có API gọi proc giả định; Trung bổ sung chữ ký đã chốt rồi đổi trạng thái. Các job làm mới/chốt kỳ của Hoàng chưa được đưa thành nút chạy. Chốt kỳ hoặc điều chuyển là thao tác ghi và cần endpoint/validation riêng khi thống nhất với người phụ trách.
+Cả mười kịch bản đã có ánh xạ theo chữ ký trong repository; `ready` ở đây nghĩa là đã đăng ký API, chưa đảm bảo thủ tục đã được cài trên database máy chạy. Với kịch bản ghi, trường đầu tiên là mã yêu cầu, dùng để chống gửi trùng. Các job làm mới/chốt kỳ của Hoàng chưa được đưa thành nút chạy. Chốt kỳ hoặc điều chuyển là thao tác ghi và cần endpoint/validation riêng khi thống nhất với người phụ trách.
 
 ## Hợp đồng API đã chốt trong khung
 
@@ -143,6 +143,6 @@ npm run build
 npm run test:ui
 ```
 
-10 ca API: thêm/sửa/xóa danh mục và khóa ghi, whitelist/validation, BIGINT, ngày/kỳ sai, chặn ghi thật, chống gửi trùng đang chạy, nhiều result set, lỗi nghiệp vụ và dữ liệu lỗi không lộ connection string. Các ca SQL dùng adapter giả trong test, không có kết nối database. Browser test dùng server mock cổng 3099 riêng, kiểm desktop/mobile, Base/Opt, tải JSON, nhiều result set, trang pending và tra danh mục. Trên Windows dùng Edge headless có sẵn; Linux cần `npx playwright install chromium`.
+13 ca API: thêm/sửa/xóa danh mục và khóa ghi, whitelist/validation, BIGINT, ngày/kỳ sai, chặn ghi thật, chống gửi trùng đang chạy, nhiều result set, lỗi nghiệp vụ và dữ liệu lỗi không lộ connection string. Các ca SQL dùng adapter giả trong test, không có kết nối database. Browser test dùng server mock cổng 3099 riêng, kiểm desktop/mobile, Base/Opt, tải JSON, nhiều result set, trang pending và tra danh mục. Trên Windows dùng Edge headless có sẵn; Linux cần `npx playwright install chromium`.
 
 [Biên bản và ảnh giao diện minh họa](../docs/evidence/P4.01/README.md) · [Bảng tích hợp KB03/KB04](../docs/app/P4.02_KB03_KB04.md) · [Kế hoạch phần còn thiếu](../docs/app/THUY_TIEN_DO_VA_BUOC_TIEP.md).

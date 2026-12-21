@@ -20,6 +20,8 @@ export function createMockAdapter() {
   return {
     async health() { return { connected: false, source: 'mock', message: 'Dữ liệu minh họa, chưa kết nối SQL Server.' }; },
     async execute(scenario, mode, params) {
+      if (['KB01', 'KB09'].includes(scenario.id)) return [table([{ MaCheckIn: params.MaCheckIn, MaCN: params.MaCN, KetQua: 'Đã ghi nhận' }])];
+      if (scenario.id === 'KB02') return [table([{ MaLichHen: params.MaLichHen, KetQua: 'Đã đặt lịch' }])];
       if (['KB03', 'KB04'].includes(scenario.id)) return [table([{ DaApDung: 1, TrangThai: 'THANH_CONG', SoLanThuLai: 0 }])];
       if (scenario.id === 'KB05') return [table([
         { MaCN: params.MaCN || 'CN01', TenCN: 'Chi nhánh minh họa', Ngay: params.TuNgay, Gio: 17, TongGiayCoMat: 126000, SucChuaToiDa: 100, TyLeLapDay: 35, SoLuotThieuGioRa: 1 },

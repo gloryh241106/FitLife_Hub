@@ -40,8 +40,11 @@ test('mock API lists all ten integration points and runs Base/Opt with identical
       assert.equal(result.body.meta.procedure, `dbo.usp_KB03_${mode}`);
       assert.deepEqual(result.body.data.tables[0].columns, ['DaApDung', 'TrangThai', 'SoLanThuLai']);
     }
-    const pending = await request('/scenarios/KB01/run', runBody());
-    assert.equal(pending.status, 409);
+    for (const [id, columns] of [['KB01', ['MaCheckIn', 'MaCN', 'KetQua']], ['KB02', ['MaLichHen', 'KetQua']], ['KB09', ['MaCheckIn', 'MaCN', 'KetQua']]]) {
+      const result = await request(`/scenarios/${id}/run`, runBody(id));
+      assert.equal(result.status, 200);
+      assert.deepEqual(result.body.data.tables[0].columns, columns);
+    }
     const absent = await request('/scenarios/ARBITRARY_PROC/run', runBody());
     assert.equal(absent.status, 404);
   });
@@ -103,6 +106,16 @@ test('same in-flight invoice is not executed twice and cross-origin browser requ
     const second = await request('/scenarios/KB03/run', body);
     assert.equal(second.status, 409);
     release(); assert.equal((await first).status, 200);
+  });
+});
+
+test('check-ins with different ids run at the same time (KB09 needs two sessions)', async () => {
+  let running = 0, open;
+  const both = new Promise(resolve => { open = resolve; });
+  const adapter = { ...createMockAdapter(), async execute() { if (++running === 2) open(); await both; return []; } };
+  await withApi({ ...readConfig({ DATA_MODE: 'sql' }), allowWrites: true }, adapter, async request => {
+    const send = MaCheckIn => request('/scenarios/KB09/run', { ...runBody('KB09'), params: { ...runBody('KB09').params, MaCheckIn }, confirmWrite: true });
+    assert.deepEqual((await Promise.all([send('750001'), send('750002')])).map(r => r.status), [200, 200]);
   });
 });
 

@@ -1,0 +1,1112 @@
+<ShowPlanXML xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan" Version="1.599" Build="17.0.1165.4">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementText="IF NOT EXISTS (SELECT 1 FROM dbo.HOIVIEN WHERE MaHoiVien = @MaHoiVien)" StatementId="1" StatementCompId="12" StatementType="COND WITH QUERY" StatementSqlHandle="0x090026D3190DDDFEC6FE62F7973EEF83924F0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.00328854" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x1498FFB5D6242D5D" QueryPlanHash="0x898483DDD126E60D" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false">
+          </StatementSetOptions>
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="24" CompileTime="2" CompileCPU="1" CompileMemory="744">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0">
+            </MemoryGrantInfo>
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664">
+            </OptimizerHardwareDependentProperties>
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:24.21" ModificationCount="0" SamplingPercent="89.4629" Statistics="[PK_HOIVIEN]" Table="[HOIVIEN]" Schema="[dbo]" Database="[FitLife_Test_KB01]">
+              </StatisticsInfo>
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="0" CpuTime="0">
+            </QueryTimeStats>
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1" EstimateIO="0" EstimateCPU="1e-07" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00328854" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Column="Expr1003">
+                </ColumnReference>
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1003">
+                    </ColumnReference>
+                    <ScalarOperator ScalarString="CASE WHEN [Expr1004] IS NULL THEN (1) ELSE (0) END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Compare CompareOp="IS">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Column="Expr1004">
+                                  </ColumnReference>
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="NULL">
+                                </Const>
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="(1)">
+                            </Const>
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <Const ConstValue="(0)">
+                            </Const>
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="0.00328844" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Column="Expr1004">
+                    </ColumnReference>
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row">
+                    </RunTimeCountersPerThread>
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1004">
+                        </ColumnReference>
+                      </DefinedValue>
+                    </DefinedValues>
+                    <ProbeColumn>
+                      <ColumnReference Column="Expr1004">
+                      </ColumnReference>
+                    </ProbeColumn>
+                    <RelOp NodeId="2" PhysicalOp="Constant Scan" LogicalOp="Constant Scan" EstimateRows="1" EstimateIO="0" EstimateCPU="1.157e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="1.157e-06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row">
+                        </RunTimeCountersPerThread>
+                      </RunTimeInformation>
+                      <ConstantScan>
+                      </ConstantScan>
+                    </RelOp>
+                    <RelOp NodeId="3" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="9" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="70000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList>
+                      </OutputList>
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="3" ActualPhysicalReads="3" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row">
+                        </RunTimeCountersPerThread>
+                      </RunTimeInformation>
+                      <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues>
+                        </DefinedValues>
+                        <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOIVIEN]" Index="[PK_HOIVIEN]" IndexKind="Clustered" Storage="RowStore">
+                        </Object>
+                        <SeekPredicates>
+                          <SeekPredicateNew>
+                            <SeekKeys>
+                              <Prefix ScanType="EQ">
+                                <RangeColumns>
+                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOIVIEN]" Column="MaHoiVien">
+                                  </ColumnReference>
+                                </RangeColumns>
+                                <RangeExpressions>
+                                  <ScalarOperator ScalarString="[@MaHoiVien]">
+                                    <Identifier>
+                                      <ColumnReference Column="@MaHoiVien">
+                                      </ColumnReference>
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </RangeExpressions>
+                              </Prefix>
+                            </SeekKeys>
+                          </SeekPredicateNew>
+                        </SeekPredicates>
+                      </IndexScan>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@MaHoiVien" ParameterDataType="bigint" ParameterCompiledValue="(42006)" ParameterRuntimeValue="(42006)">
+              </ColumnReference>
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="IF NOT EXISTS (SELECT 1 FROM dbo.CHINHANH WHERE MaCN = @MaCN)" StatementId="2" StatementCompId="15" StatementType="COND WITH QUERY" StatementSqlHandle="0x0900D69DA5FA04D41850726750E603CCA6F10000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.00328854" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x7AE0302B60E79ABD" QueryPlanHash="0xA3782C420069359D" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="24" CompileTime="1" CompileCPU="0" CompileMemory="744">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:24.06" ModificationCount="0" SamplingPercent="100" Statistics="[PK_CHINHANH]" Table="[CHINHANH]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="0" CpuTime="0" />
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1" EstimateIO="0" EstimateCPU="1e-07" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00328854" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Column="Expr1003" />
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1003" />
+                    <ScalarOperator ScalarString="CASE WHEN [Expr1004] IS NULL THEN (1) ELSE (0) END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Compare CompareOp="IS">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Column="Expr1004" />
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="NULL" />
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="(1)" />
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <Const ConstValue="(0)" />
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="0.00328844" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Column="Expr1004" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1004" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <ProbeColumn>
+                      <ColumnReference Column="Expr1004" />
+                    </ProbeColumn>
+                    <RelOp NodeId="2" PhysicalOp="Constant Scan" LogicalOp="Constant Scan" EstimateRows="1" EstimateIO="0" EstimateCPU="1.157e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="1.157e-06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <ConstantScan />
+                    </RelOp>
+                    <RelOp NodeId="3" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="9" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="12" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="1" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues />
+                        <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHINHANH]" Index="[PK_CHINHANH]" IndexKind="Clustered" Storage="RowStore" />
+                        <SeekPredicates>
+                          <SeekPredicateNew>
+                            <SeekKeys>
+                              <Prefix ScanType="EQ">
+                                <RangeColumns>
+                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHINHANH]" Column="MaCN" />
+                                </RangeColumns>
+                                <RangeExpressions>
+                                  <ScalarOperator ScalarString="[@MaCN]">
+                                    <Identifier>
+                                      <ColumnReference Column="@MaCN" />
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </RangeExpressions>
+                              </Prefix>
+                            </SeekKeys>
+                          </SeekPredicateNew>
+                        </SeekPredicates>
+                      </IndexScan>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@MaCN" ParameterDataType="varchar(20)" ParameterCompiledValue="'CN01'" ParameterRuntimeValue="'CN01'" />
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT @TenDV = TenDV FROM dbo.DICHVU WHERE MaDV = @MaDV" StatementId="3" StatementCompId="18" StatementType="SELECT" StatementSqlHandle="0x09005435D7C208CD8DD9D5FF83E670D9B00C0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.0032831" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="TRIVIAL" QueryHash="0x7A3206FCD35E03B5" QueryPlanHash="0x7F5E83CC9BD14249" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="16" CompileTime="0" CompileCPU="0" CompileMemory="696">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-16T21:33:22.17" ModificationCount="0" SamplingPercent="100" Statistics="[PK_DICHVU]" Table="[DICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="0" CpuTime="0" />
+            <RelOp NodeId="0" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="161" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="10" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DICHVU]" Column="TenDV" />
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="1" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DICHVU]" Column="TenDV" />
+                  </DefinedValue>
+                </DefinedValues>
+                <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DICHVU]" Index="[PK_DICHVU]" IndexKind="Clustered" Storage="RowStore" />
+                <SeekPredicates>
+                  <SeekPredicateNew>
+                    <SeekKeys>
+                      <Prefix ScanType="EQ">
+                        <RangeColumns>
+                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DICHVU]" Column="MaDV" />
+                        </RangeColumns>
+                        <RangeExpressions>
+                          <ScalarOperator ScalarString="[@MaDV]">
+                            <Identifier>
+                              <ColumnReference Column="@MaDV" />
+                            </Identifier>
+                          </ScalarOperator>
+                        </RangeExpressions>
+                      </Prefix>
+                    </SeekKeys>
+                  </SeekPredicateNew>
+                </SeekPredicates>
+              </IndexScan>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@TenDV" ParameterDataType="nvarchar(150)" ParameterRuntimeValue="N'Gym'" />
+              <ColumnReference Column="@MaDV" ParameterDataType="varchar(20)" ParameterCompiledValue="'DV01'" ParameterRuntimeValue="'DV01'" />
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="IF NOT EXISTS (SELECT 1 FROM dbo.CUNGCAP_DICHVU WHERE MaCN = @MaCN AND MaDV = @MaDV)" StatementId="4" StatementCompId="22" StatementType="COND WITH QUERY" StatementSqlHandle="0x0900C7D3F3646647D89E49E19391C77D1C2E0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.00328854" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x5BD0DD3A12BDDC6B" QueryPlanHash="0x0CA3864948043202" StatementOptmEarlyAbortReason="GoodEnoughPlanFound" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="24" CompileTime="1" CompileCPU="1" CompileMemory="760">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:25.94" ModificationCount="0" SamplingPercent="100" Statistics="[PK_CUNGCAP_DICHVU]" Table="[CUNGCAP_DICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:25.95" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_4D94879B]" Table="[CUNGCAP_DICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="0" CpuTime="0" />
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1" EstimateIO="0" EstimateCPU="1e-07" AvgRowSize="11" EstimatedTotalSubtreeCost="0.00328854" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Column="Expr1003" />
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1003" />
+                    <ScalarOperator ScalarString="CASE WHEN [Expr1004] IS NULL THEN (1) ELSE (0) END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Compare CompareOp="IS">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Column="Expr1004" />
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="NULL" />
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="(1)" />
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <Const ConstValue="(0)" />
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="0.00328844" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Column="Expr1004" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1004" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <ProbeColumn>
+                      <ColumnReference Column="Expr1004" />
+                    </ProbeColumn>
+                    <RelOp NodeId="2" PhysicalOp="Constant Scan" LogicalOp="Constant Scan" EstimateRows="1" EstimateIO="0" EstimateCPU="1.157e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="1.157e-06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <ConstantScan />
+                    </RelOp>
+                    <RelOp NodeId="3" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="9" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="100" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="1" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                        <DefinedValues />
+                        <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CUNGCAP_DICHVU]" Index="[PK_CUNGCAP_DICHVU]" IndexKind="Clustered" Storage="RowStore" />
+                        <SeekPredicates>
+                          <SeekPredicateNew>
+                            <SeekKeys>
+                              <Prefix ScanType="EQ">
+                                <RangeColumns>
+                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CUNGCAP_DICHVU]" Column="MaCN" />
+                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CUNGCAP_DICHVU]" Column="MaDV" />
+                                </RangeColumns>
+                                <RangeExpressions>
+                                  <ScalarOperator ScalarString="[@MaCN]">
+                                    <Identifier>
+                                      <ColumnReference Column="@MaCN" />
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator ScalarString="[@MaDV]">
+                                    <Identifier>
+                                      <ColumnReference Column="@MaDV" />
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </RangeExpressions>
+                              </Prefix>
+                            </SeekKeys>
+                          </SeekPredicateNew>
+                        </SeekPredicates>
+                      </IndexScan>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@MaDV" ParameterDataType="varchar(20)" ParameterCompiledValue="'DV01'" ParameterRuntimeValue="'DV01'" />
+              <ColumnReference Column="@MaCN" ParameterDataType="varchar(20)" ParameterCompiledValue="'CN01'" ParameterRuntimeValue="'CN01'" />
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="SELECT @MaHoiVienCu = MaHoiVien&#xA;    FROM dbo.CHECKIN&#xA;    WHERE MaCheckIn = @MaCheckIn AND MaCN = @MaCN" StatementId="5" StatementCompId="25" StatementType="SELECT" StatementSqlHandle="0x0900C7D7DBD476AC12A9800D0F4455C991D80000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="0.0032831" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="TRIVIAL" QueryHash="0x47D2137B4884BE94" QueryPlanHash="0x000221E283F5F979" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" CachedPlanSize="16" CompileTime="1" CompileCPU="0" CompileMemory="744">
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" GrantedMemory="0" MaxUsedMemory="0" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:23.39" ModificationCount="2980" SamplingPercent="16.6656" Statistics="[PK_CHECKIN]" Table="[CHECKIN]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:23.72" ModificationCount="2980" SamplingPercent="16.6656" Statistics="[_WA_Sys_00000003_208CD6FA]" Table="[CHECKIN]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+            </OptimizerStatsUsage>
+            <QueryTimeStats ElapsedTime="0" CpuTime="0" />
+            <RelOp NodeId="0" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="15" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="750000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Column="MaHoiVien" />
+              </OutputList>
+              <RunTimeInformation>
+                <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="3" ActualPhysicalReads="3" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+              </RunTimeInformation>
+              <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Column="MaHoiVien" />
+                  </DefinedValue>
+                </DefinedValues>
+                <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Index="[PK_CHECKIN]" IndexKind="Clustered" Storage="RowStore" />
+                <SeekPredicates>
+                  <SeekPredicateNew>
+                    <SeekKeys>
+                      <Prefix ScanType="EQ">
+                        <RangeColumns>
+                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Column="MaCheckIn" />
+                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Column="MaCN" />
+                        </RangeColumns>
+                        <RangeExpressions>
+                          <ScalarOperator ScalarString="[@MaCheckIn]">
+                            <Identifier>
+                              <ColumnReference Column="@MaCheckIn" />
+                            </Identifier>
+                          </ScalarOperator>
+                          <ScalarOperator ScalarString="[@MaCN]">
+                            <Identifier>
+                              <ColumnReference Column="@MaCN" />
+                            </Identifier>
+                          </ScalarOperator>
+                        </RangeExpressions>
+                      </Prefix>
+                    </SeekKeys>
+                  </SeekPredicateNew>
+                </SeekPredicates>
+              </IndexScan>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@MaHoiVienCu" ParameterDataType="bigint" ParameterRuntimeValue="NULL" />
+              <ColumnReference Column="@MaCN" ParameterDataType="varchar(20)" ParameterCompiledValue="'CN01'" ParameterRuntimeValue="'CN01'" />
+              <ColumnReference Column="@MaCheckIn" ParameterDataType="bigint" ParameterCompiledValue="(750002)" ParameterRuntimeValue="(750002)" />
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="IF EXISTS (SELECT 1 FROM dbo.CHECKIN WHERE MaHoiVien = @MaHoiVien AND TrangThaiLuot = N'Đang mở')" StatementId="6" StatementCompId="33" StatementType="COND WITH QUERY" StatementSqlHandle="0x0900B2A6FA7AEB92F97AC2245D4C404FD53E0000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="5.98332" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0x4A70B82FD7543761" QueryPlanHash="0x71F1AF1572294635" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="9" MemoryGrant="152" CachedPlanSize="24" CompileTime="2" CompileCPU="1" CompileMemory="800">
+            <ThreadStat Branches="1" UsedThreads="9">
+              <ThreadReservation NodeId="1" ReservedThreads="9" />
+            </ThreadStat>
+            <MissingIndexes>
+              <MissingIndexGroup Impact="99.459">
+                <MissingIndex Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]">
+                  <ColumnGroup Usage="EQUALITY">
+                    <Column Name="[MaHoiVien]" ColumnId="2" />
+                    <Column Name="[TrangThaiLuot]" ColumnId="7" />
+                  </ColumnGroup>
+                </MissingIndex>
+              </MissingIndexGroup>
+            </MissingIndexes>
+            <MemoryGrantInfo SerialRequiredMemory="0" SerialDesiredMemory="0" RequiredMemory="152" DesiredMemory="152" RequestedMemory="152" GrantWaitTime="0" MaxQueryMemory="825304" GrantedMemory="152" MaxUsedMemory="152" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:23.56" ModificationCount="2980" SamplingPercent="16.6656" Statistics="[_WA_Sys_00000007_208CD6FA]" Table="[CHECKIN]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:23.39" ModificationCount="2980" SamplingPercent="16.6656" Statistics="[PK_CHECKIN]" Table="[CHECKIN]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:23.72" ModificationCount="2980" SamplingPercent="16.6656" Statistics="[_WA_Sys_00000003_208CD6FA]" Table="[CHECKIN]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:23.62" ModificationCount="2980" SamplingPercent="16.6656" Statistics="[_WA_Sys_00000002_208CD6FA]" Table="[CHECKIN]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="LATCH_EX" WaitTimeMs="220" WaitCount="128" />
+              <Wait WaitType="PAGEIOLATCH_SH" WaitTimeMs="4" WaitCount="16" />
+              <Wait WaitType="MEMORY_ALLOCATION_EXT" WaitTimeMs="3" WaitCount="7888" />
+              <Wait WaitType="CXSYNC_PORT" WaitTimeMs="2" WaitCount="10" />
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="32" CpuTime="66" />
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1" EstimateIO="0" EstimateCPU="1e-07" AvgRowSize="11" EstimatedTotalSubtreeCost="5.98332" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Column="Expr1003" />
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1003" />
+                    <ScalarOperator ScalarString="CASE WHEN [Expr1004] THEN (1) ELSE (0) END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Column="Expr1004" />
+                            </Identifier>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="(1)" />
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <Const ConstValue="(0)" />
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="5.98332" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Column="Expr1004" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="32" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1004" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <ProbeColumn>
+                      <ColumnReference Column="Expr1004" />
+                    </ProbeColumn>
+                    <RelOp NodeId="2" PhysicalOp="Constant Scan" LogicalOp="Constant Scan" EstimateRows="1" EstimateIO="0" EstimateCPU="1.157e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="1.157e-06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <ConstantScan />
+                    </RelOp>
+                    <RelOp NodeId="3" PhysicalOp="Parallelism" LogicalOp="Gather Streams" EstimateRows="1" EstimateIO="0" EstimateCPU="0.0285013" AvgRowSize="9" EstimatedTotalSubtreeCost="5.98331" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="32" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <Parallelism>
+                        <RelOp NodeId="4" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1" EstimatedRowsRead="750000" EstimateIO="5.78979" EstimateCPU="0.0916841" AvgRowSize="33" EstimatedTotalSubtreeCost="5.88148" TableCardinality="750000" Parallel="1" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList />
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="9" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="8" ActualScans="1" ActualLogicalReads="938" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="86016" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="8" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="5" ActualScans="1" ActualLogicalReads="938" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="86016" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="7" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="8" ActualScans="1" ActualLogicalReads="938" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="86016" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="6" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="4" ActualScans="1" ActualLogicalReads="871" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="79872" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="5" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="7" ActualScans="1" ActualLogicalReads="871" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="79872" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="4" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="8" ActualScans="1" ActualLogicalReads="871" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="79872" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="3" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="7" ActualScans="1" ActualLogicalReads="938" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="86016" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="2" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="6" ActualScans="1" ActualLogicalReads="879" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="80399" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="1" ActualRows="0" Batches="0" ActualElapsedms="31" ActualCPUms="8" ActualScans="1" ActualLogicalReads="937" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="85921" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                            <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="1" ActualLogicalReads="51" ActualPhysicalReads="2" ActualReadAheads="7834" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="0" ActualExecutions="0" ActualExecutionMode="Row" />
+                          </RunTimeInformation>
+                          <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues />
+                            <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Index="[PK_CHECKIN]" IndexKind="Clustered" Storage="RowStore" />
+                            <Predicate>
+                              <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[CHECKIN].[MaHoiVien]=[@MaHoiVien] AND [FitLife_Test_KB01].[dbo].[CHECKIN].[TrangThaiLuot]=N'Đang mở'">
+                                <Logical Operation="AND">
+                                  <ScalarOperator>
+                                    <Compare CompareOp="EQ">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Column="MaHoiVien" />
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Column="@MaHoiVien" />
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Compare CompareOp="EQ">
+                                      <ScalarOperator>
+                                        <Identifier>
+                                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHECKIN]" Column="TrangThaiLuot" />
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Const ConstValue="N'Đang mở'" />
+                                      </ScalarOperator>
+                                    </Compare>
+                                  </ScalarOperator>
+                                </Logical>
+                              </ScalarOperator>
+                            </Predicate>
+                          </IndexScan>
+                        </RelOp>
+                      </Parallelism>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@MaHoiVien" ParameterDataType="bigint" ParameterCompiledValue="(42006)" ParameterRuntimeValue="(42006)" />
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+        <StmtSimple StatementText="IF NOT EXISTS (&#xA;        SELECT 1&#xA;        FROM dbo.HOADON          h&#xA;        JOIN dbo.CHITIET_HOADON  ct ON ct.MaHoaDon   = h.MaHoaDon&#xA;        JOIN dbo.DIEUKIEN_CAPGOI dk ON dk.MaChiTiet  = ct.MaChiTiet&#xA;        JOIN dbo.SOHUU_GOI       sg ON sg.MaChiTiet  = ct.MaChiTiet&#xA;        JOIN dbo.QUYEN_DICHVU    q  ON q.MaSoHuuGoi  = sg.MaSoHuuGoi AND q.MaDV = @MaDV&#xA;        JOIN dbo.GOIDICHVU       g  ON g.MaGoi       = ct.MaGoi&#xA;        WHERE h.MaHoiVien = @MaHoiVien&#xA;          AND dk.ThoiDiemBatDau &lt;= @ThoiGianVao&#xA;          AND @ThoiGianVao      &lt;  dk.ThoiDiemHetHan&#xA;          AND (@MaSoHuuGoi IS NULL OR sg.MaSoHuuGoi = @MaSoHuuGoi)&#xA;          AND (@TenDV &lt;&gt; N'Spa' OR g.Loai = N'Spa')&#xA;    )" StatementId="7" StatementCompId="48" StatementType="COND WITH QUERY" StatementSqlHandle="0x0900E76BFE9EF9F012F52DEB4D8B3B259EB00000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="1" ParentObjectId="1650104919" StatementParameterizationType="0" RetrievedFromCache="true" StatementSubTreeCost="3.10471" StatementEstRows="1" SecurityPolicyApplied="false" StatementOptmLevel="FULL" QueryHash="0xF64336D5933AC40B" QueryPlanHash="0xD70104BEF3EF460D" StatementOptmEarlyAbortReason="TimeOut" CardinalityEstimationModelVersion="170">
+          <StatementSetOptions QUOTED_IDENTIFIER="true" ARITHABORT="false" CONCAT_NULL_YIELDS_NULL="true" ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" NUMERIC_ROUNDABORT="false" />
+          <QueryPlan DegreeOfParallelism="1" MemoryGrant="2432" CachedPlanSize="104" CompileTime="25" CompileCPU="25" CompileMemory="1920">
+            <MissingIndexes>
+              <MissingIndexGroup Impact="25.3567">
+                <MissingIndex Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]">
+                  <ColumnGroup Usage="EQUALITY">
+                    <Column Name="[MaHoiVien]" ColumnId="4" />
+                  </ColumnGroup>
+                </MissingIndex>
+              </MissingIndexGroup>
+              <MissingIndexGroup Impact="21.4245">
+                <MissingIndex Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]">
+                  <ColumnGroup Usage="EQUALITY">
+                    <Column Name="[MaChiTiet]" ColumnId="2" />
+                  </ColumnGroup>
+                </MissingIndex>
+              </MissingIndexGroup>
+            </MissingIndexes>
+            <MemoryGrantInfo SerialRequiredMemory="2048" SerialDesiredMemory="2432" RequiredMemory="2048" DesiredMemory="2432" RequestedMemory="2432" GrantWaitTime="0" MaxQueryMemory="825304" GrantedMemory="2432" MaxUsedMemory="208" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="89885" EstimatedPagesCached="101121" EstimatedAvailableDegreeOfParallelism="9" MaxCompileMemory="3132664" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:21.96" ModificationCount="0" SamplingPercent="100" Statistics="[PK_CHITIET_HOADON]" Table="[CHITIET_HOADON]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-16T21:33:22.16" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_123EB7A3]" Table="[QUYEN_DICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.57" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_0A9D95DB]" Table="[DIEUKIEN_CAPGOI]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:21.18" ModificationCount="0" SamplingPercent="100" Statistics="[PK_HOADON]" Table="[HOADON]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:24.55" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000004_787EE5A0]" Table="[HOADON]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.76" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_0F624AF8]" Table="[SOHUU_GOI]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-16T21:33:22.20" ModificationCount="0" SamplingPercent="100" Statistics="[PK_QUYEN_DICHVU]" Table="[QUYEN_DICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.10" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000002_01142BA1]" Table="[CHITIET_HOADON]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:24.08" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_5165187F]" Table="[GOIDICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.26" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_01142BA1]" Table="[CHITIET_HOADON]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.47" ModificationCount="0" SamplingPercent="100" Statistics="[PK_DIEUKIEN_CAPGOI]" Table="[DIEUKIEN_CAPGOI]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.70" ModificationCount="0" SamplingPercent="100" Statistics="[PK_SOHUU_GOI]" Table="[SOHUU_GOI]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:24.08" ModificationCount="0" SamplingPercent="100" Statistics="[PK_GOIDICHVU]" Table="[GOIDICHVU]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.01" ModificationCount="0" SamplingPercent="100" Statistics="[UX_CHITIET_HOADON_MaHoaDon_MaGoi]" Table="[CHITIET_HOADON]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+              <StatisticsInfo LastUpdate="2026-12-21T22:52:22.64" ModificationCount="0" SamplingPercent="100" Statistics="[_WA_Sys_00000003_0A9D95DB]" Table="[DIEUKIEN_CAPGOI]" Schema="[dbo]" Database="[FitLife_Test_KB01]" />
+            </OptimizerStatsUsage>
+            <WaitStats>
+              <Wait WaitType="PAGEIOLATCH_SH" WaitTimeMs="2" WaitCount="16" />
+              <Wait WaitType="MEMORY_ALLOCATION_EXT" WaitTimeMs="1" WaitCount="1992" />
+            </WaitStats>
+            <QueryTimeStats ElapsedTime="46" CpuTime="44" />
+            <RelOp NodeId="0" PhysicalOp="Compute Scalar" LogicalOp="Compute Scalar" EstimateRows="1" EstimateIO="0" EstimateCPU="1e-07" AvgRowSize="11" EstimatedTotalSubtreeCost="3.10471" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+              <OutputList>
+                <ColumnReference Column="Expr1007" />
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1007" />
+                    <ScalarOperator ScalarString="CASE WHEN [Expr1008] IS NULL THEN (1) ELSE (0) END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Compare CompareOp="IS">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Column="Expr1008" />
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="NULL" />
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="(1)" />
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <Const ConstValue="(0)" />
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp NodeId="1" PhysicalOp="Nested Loops" LogicalOp="Left Semi Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="3.10471" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                  <OutputList>
+                    <ColumnReference Column="Expr1008" />
+                  </OutputList>
+                  <RunTimeInformation>
+                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="46" ActualCPUms="44" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                  </RunTimeInformation>
+                  <NestedLoops Optimized="0">
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1008" />
+                      </DefinedValue>
+                    </DefinedValues>
+                    <ProbeColumn>
+                      <ColumnReference Column="Expr1008" />
+                    </ProbeColumn>
+                    <RelOp NodeId="2" PhysicalOp="Constant Scan" LogicalOp="Constant Scan" EstimateRows="1" EstimateIO="0" EstimateCPU="1.157e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="1.157e-06" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <ConstantScan />
+                    </RelOp>
+                    <RelOp NodeId="3" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1" EstimateIO="0" EstimateCPU="9.60643e-06" AvgRowSize="9" EstimatedTotalSubtreeCost="3.1047" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                      <OutputList />
+                      <RunTimeInformation>
+                        <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="46" ActualCPUms="44" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                      </RunTimeInformation>
+                      <NestedLoops Optimized="0">
+                        <OuterReferences>
+                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaSoHuuGoi" />
+                        </OuterReferences>
+                        <RelOp NodeId="4" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="2.29819" EstimateIO="0" EstimateCPU="0.409912" AvgRowSize="15" EstimatedTotalSubtreeCost="3.1012" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList>
+                            <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaSoHuuGoi" />
+                          </OutputList>
+                          <MemoryFractions Input="0.4375" Output="1" />
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="45" ActualCPUms="44" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1192" OutputMemoryGrant="1408" UsedMemoryGrant="104" ActualExecutionMode="Row" />
+                          </RunTimeInformation>
+                          <Hash>
+                            <DefinedValues />
+                            <HashKeysBuild>
+                              <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="MaChiTiet" />
+                            </HashKeysBuild>
+                            <HashKeysProbe>
+                              <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaChiTiet" />
+                            </HashKeysProbe>
+                            <ProbeResidual>
+                              <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[SOHUU_GOI].[MaChiTiet] as [sg].[MaChiTiet]=[FitLife_Test_KB01].[dbo].[DIEUKIEN_CAPGOI].[MaChiTiet] as [dk].[MaChiTiet]">
+                                <Compare CompareOp="EQ">
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaChiTiet" />
+                                    </Identifier>
+                                  </ScalarOperator>
+                                  <ScalarOperator>
+                                    <Identifier>
+                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="MaChiTiet" />
+                                    </Identifier>
+                                  </ScalarOperator>
+                                </Compare>
+                              </ScalarOperator>
+                            </ProbeResidual>
+                            <RelOp NodeId="5" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1" EstimateIO="0" EstimateCPU="4.18e-06" AvgRowSize="15" EstimatedTotalSubtreeCost="2.43217" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="MaChiTiet" />
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="33" ActualCPUms="32" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                              </RunTimeInformation>
+                              <NestedLoops Optimized="0">
+                                <OuterReferences>
+                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaChiTiet" />
+                                </OuterReferences>
+                                <RelOp NodeId="6" PhysicalOp="Nested Loops" LogicalOp="Inner Join" EstimateRows="1" EstimateIO="0" EstimateCPU="7.524e-06" AvgRowSize="15" EstimatedTotalSubtreeCost="2.42888" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaChiTiet" />
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="33" ActualCPUms="32" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                                  </RunTimeInformation>
+                                  <NestedLoops Optimized="0">
+                                    <OuterReferences>
+                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaGoi" />
+                                    </OuterReferences>
+                                    <RelOp NodeId="7" PhysicalOp="Hash Match" LogicalOp="Inner Join" EstimateRows="1.8" EstimateIO="0" EstimateCPU="0.864797" AvgRowSize="21" EstimatedTotalSubtreeCost="2.42546" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                      <OutputList>
+                                        <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaChiTiet" />
+                                        <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaGoi" />
+                                      </OutputList>
+                                      <MemoryFractions Input="1" Output="0.5625" />
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="2" Batches="0" ActualElapsedms="33" ActualCPUms="32" ActualScans="0" ActualLogicalReads="0" ActualPhysicalReads="0" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" InputMemoryGrant="1408" OutputMemoryGrant="1240" UsedMemoryGrant="104" ActualExecutionMode="Row" />
+                                      </RunTimeInformation>
+                                      <Hash>
+                                        <DefinedValues />
+                                        <HashKeysBuild>
+                                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]" Alias="[h]" Column="MaHoaDon" />
+                                        </HashKeysBuild>
+                                        <HashKeysProbe>
+                                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaHoaDon" />
+                                        </HashKeysProbe>
+                                        <ProbeResidual>
+                                          <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[CHITIET_HOADON].[MaHoaDon] as [ct].[MaHoaDon]=[FitLife_Test_KB01].[dbo].[HOADON].[MaHoaDon] as [h].[MaHoaDon]">
+                                            <Compare CompareOp="EQ">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaHoaDon" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]" Alias="[h]" Column="MaHoaDon" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </ProbeResidual>
+                                        <RelOp NodeId="8" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="1" EstimatedRowsRead="72000" EstimateIO="0.677199" EstimateCPU="0.079357" AvgRowSize="23" EstimatedTotalSubtreeCost="0.756556" TableCardinality="72000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]" Alias="[h]" Column="MaHoaDon" />
+                                          </OutputList>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="8" ActualCPUms="7" ActualScans="1" ActualLogicalReads="915" ActualPhysicalReads="3" ActualReadAheads="911" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="72000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                                          </RunTimeInformation>
+                                          <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                            <DefinedValues>
+                                              <DefinedValue>
+                                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]" Alias="[h]" Column="MaHoaDon" />
+                                              </DefinedValue>
+                                            </DefinedValues>
+                                            <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]" Index="[PK_HOADON]" Alias="[h]" IndexKind="Clustered" Storage="RowStore" />
+                                            <Predicate>
+                                              <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[HOADON].[MaHoiVien] as [h].[MaHoiVien]=[@MaHoiVien]">
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[HOADON]" Alias="[h]" Column="MaHoiVien" />
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Column="@MaHoiVien" />
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Predicate>
+                                          </IndexScan>
+                                        </RelOp>
+                                        <RelOp NodeId="9" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="129600" EstimatedRowsRead="129600" EstimateIO="0.626829" EstimateCPU="0.142717" AvgRowSize="29" EstimatedTotalSubtreeCost="0.769546" TableCardinality="129600" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                          <OutputList>
+                                            <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaChiTiet" />
+                                            <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaHoaDon" />
+                                            <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaGoi" />
+                                          </OutputList>
+                                          <RunTimeInformation>
+                                            <RunTimeCountersPerThread Thread="0" ActualRows="129600" Batches="0" ActualElapsedms="18" ActualCPUms="17" ActualScans="1" ActualLogicalReads="847" ActualPhysicalReads="3" ActualReadAheads="843" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="129600" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                                          </RunTimeInformation>
+                                          <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                            <DefinedValues>
+                                              <DefinedValue>
+                                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaChiTiet" />
+                                              </DefinedValue>
+                                              <DefinedValue>
+                                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaHoaDon" />
+                                              </DefinedValue>
+                                              <DefinedValue>
+                                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaGoi" />
+                                              </DefinedValue>
+                                            </DefinedValues>
+                                            <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Index="[PK_CHITIET_HOADON]" Alias="[ct]" IndexKind="Clustered" Storage="RowStore" />
+                                          </IndexScan>
+                                        </RelOp>
+                                      </Hash>
+                                    </RelOp>
+                                    <RelOp NodeId="10" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="17" EstimatedTotalSubtreeCost="0.00340958" TableCardinality="24" Parallel="0" EstimateRebinds="0.63688" EstimateRewinds="0.16312" EstimatedExecutionMode="Row">
+                                      <OutputList />
+                                      <RunTimeInformation>
+                                        <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="1" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="1" ActualExecutions="2" ActualExecutionMode="Row" />
+                                      </RunTimeInformation>
+                                      <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                        <DefinedValues />
+                                        <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[GOIDICHVU]" Index="[PK_GOIDICHVU]" Alias="[g]" IndexKind="Clustered" Storage="RowStore" />
+                                        <SeekPredicates>
+                                          <SeekPredicateNew>
+                                            <SeekKeys>
+                                              <Prefix ScanType="EQ">
+                                                <RangeColumns>
+                                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[GOIDICHVU]" Alias="[g]" Column="MaGoi" />
+                                                </RangeColumns>
+                                                <RangeExpressions>
+                                                  <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[CHITIET_HOADON].[MaGoi] as [ct].[MaGoi]">
+                                                    <Identifier>
+                                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaGoi" />
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                </RangeExpressions>
+                                              </Prefix>
+                                            </SeekKeys>
+                                          </SeekPredicateNew>
+                                        </SeekPredicates>
+                                        <Predicate>
+                                          <ScalarOperator ScalarString="[@TenDV]&lt;&gt;N'Spa' OR [FitLife_Test_KB01].[dbo].[GOIDICHVU].[Loai] as [g].[Loai]=N'Spa'">
+                                            <Logical Operation="OR">
+                                              <ScalarOperator>
+                                                <Compare CompareOp="NE">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Column="@TenDV" />
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="N'Spa'" />
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[GOIDICHVU]" Alias="[g]" Column="Loai" />
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="N'Spa'" />
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Logical>
+                                          </ScalarOperator>
+                                        </Predicate>
+                                      </IndexScan>
+                                    </RelOp>
+                                  </NestedLoops>
+                                </RelOp>
+                                <RelOp NodeId="11" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="27" EstimatedTotalSubtreeCost="0.0032831" TableCardinality="60000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                                  <OutputList>
+                                    <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="MaChiTiet" />
+                                  </OutputList>
+                                  <RunTimeInformation>
+                                    <RunTimeCountersPerThread Thread="0" ActualRows="1" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="2" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="1" ActualEndOfScans="0" ActualExecutions="1" ActualExecutionMode="Row" />
+                                  </RunTimeInformation>
+                                  <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="MaChiTiet" />
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Index="[PK_DIEUKIEN_CAPGOI]" Alias="[dk]" IndexKind="Clustered" Storage="RowStore" />
+                                    <SeekPredicates>
+                                      <SeekPredicateNew>
+                                        <SeekKeys>
+                                          <Prefix ScanType="EQ">
+                                            <RangeColumns>
+                                              <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="MaChiTiet" />
+                                            </RangeColumns>
+                                            <RangeExpressions>
+                                              <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[CHITIET_HOADON].[MaChiTiet] as [ct].[MaChiTiet]">
+                                                <Identifier>
+                                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[CHITIET_HOADON]" Alias="[ct]" Column="MaChiTiet" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </RangeExpressions>
+                                          </Prefix>
+                                        </SeekKeys>
+                                      </SeekPredicateNew>
+                                    </SeekPredicates>
+                                    <Predicate>
+                                      <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[DIEUKIEN_CAPGOI].[ThoiDiemBatDau] as [dk].[ThoiDiemBatDau]&lt;=[@ThoiGianVao] AND [@ThoiGianVao]&lt;[FitLife_Test_KB01].[dbo].[DIEUKIEN_CAPGOI].[ThoiDiemHetHan] as [dk].[ThoiDiemHetHan]">
+                                        <Logical Operation="AND">
+                                          <ScalarOperator>
+                                            <Compare CompareOp="LE">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="ThoiDiemBatDau" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Column="@ThoiGianVao" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Compare CompareOp="LT">
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Column="@ThoiGianVao" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Identifier>
+                                                  <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[DIEUKIEN_CAPGOI]" Alias="[dk]" Column="ThoiDiemHetHan" />
+                                                </Identifier>
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </Logical>
+                                      </ScalarOperator>
+                                    </Predicate>
+                                  </IndexScan>
+                                </RelOp>
+                              </NestedLoops>
+                            </RelOp>
+                            <RelOp NodeId="12" PhysicalOp="Clustered Index Scan" LogicalOp="Clustered Index Scan" EstimateRows="60000" EstimatedRowsRead="60000" EstimateIO="0.140162" EstimateCPU="0.066157" AvgRowSize="23" EstimatedTotalSubtreeCost="0.206319" TableCardinality="60000" Parallel="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                              <OutputList>
+                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaSoHuuGoi" />
+                                <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaChiTiet" />
+                              </OutputList>
+                              <RunTimeInformation>
+                                <RunTimeCountersPerThread Thread="0" ActualRows="60000" Batches="0" ActualElapsedms="8" ActualCPUms="8" ActualScans="1" ActualLogicalReads="188" ActualPhysicalReads="1" ActualReadAheads="186" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualRowsRead="60000" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                              </RunTimeInformation>
+                              <IndexScan Ordered="0" ForcedIndex="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaSoHuuGoi" />
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaChiTiet" />
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Index="[PK_SOHUU_GOI]" Alias="[sg]" IndexKind="Clustered" Storage="RowStore" />
+                                <Predicate>
+                                  <ScalarOperator ScalarString="[@MaSoHuuGoi] IS NULL OR [FitLife_Test_KB01].[dbo].[SOHUU_GOI].[MaSoHuuGoi] as [sg].[MaSoHuuGoi]=[@MaSoHuuGoi]">
+                                    <Logical Operation="OR">
+                                      <ScalarOperator>
+                                        <Compare CompareOp="IS">
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Column="@MaSoHuuGoi" />
+                                            </Identifier>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Const ConstValue="NULL" />
+                                          </ScalarOperator>
+                                        </Compare>
+                                      </ScalarOperator>
+                                      <ScalarOperator>
+                                        <Compare CompareOp="EQ">
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaSoHuuGoi" />
+                                            </Identifier>
+                                          </ScalarOperator>
+                                          <ScalarOperator>
+                                            <Identifier>
+                                              <ColumnReference Column="@MaSoHuuGoi" />
+                                            </Identifier>
+                                          </ScalarOperator>
+                                        </Compare>
+                                      </ScalarOperator>
+                                    </Logical>
+                                  </ScalarOperator>
+                                </Predicate>
+                              </IndexScan>
+                            </RelOp>
+                          </Hash>
+                        </RelOp>
+                        <RelOp NodeId="13" PhysicalOp="Clustered Index Seek" LogicalOp="Clustered Index Seek" EstimateRows="1" EstimatedRowsRead="1" EstimateIO="0.003125" EstimateCPU="0.0001581" AvgRowSize="9" EstimatedTotalSubtreeCost="0.00348834" TableCardinality="90000" Parallel="0" EstimateRebinds="1.29819" EstimateRewinds="0" EstimatedExecutionMode="Row">
+                          <OutputList />
+                          <RunTimeInformation>
+                            <RunTimeCountersPerThread Thread="0" ActualRows="0" Batches="0" ActualElapsedms="0" ActualCPUms="0" ActualScans="0" ActualLogicalReads="2" ActualPhysicalReads="2" ActualReadAheads="0" ActualLobLogicalReads="0" ActualLobPhysicalReads="0" ActualLobReadAheads="0" ActualEndOfScans="1" ActualExecutions="1" ActualExecutionMode="Row" />
+                          </RunTimeInformation>
+                          <IndexScan Ordered="1" ScanDirection="FORWARD" ForcedIndex="0" ForceSeek="0" ForceScan="0" NoExpandHint="0" Storage="RowStore">
+                            <DefinedValues />
+                            <Object Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[QUYEN_DICHVU]" Index="[PK_QUYEN_DICHVU]" Alias="[q]" IndexKind="Clustered" Storage="RowStore" />
+                            <SeekPredicates>
+                              <SeekPredicateNew>
+                                <SeekKeys>
+                                  <Prefix ScanType="EQ">
+                                    <RangeColumns>
+                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[QUYEN_DICHVU]" Alias="[q]" Column="MaSoHuuGoi" />
+                                      <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[QUYEN_DICHVU]" Alias="[q]" Column="MaDV" />
+                                    </RangeColumns>
+                                    <RangeExpressions>
+                                      <ScalarOperator ScalarString="[FitLife_Test_KB01].[dbo].[SOHUU_GOI].[MaSoHuuGoi] as [sg].[MaSoHuuGoi]">
+                                        <Identifier>
+                                          <ColumnReference Database="[FitLife_Test_KB01]" Schema="[dbo]" Table="[SOHUU_GOI]" Alias="[sg]" Column="MaSoHuuGoi" />
+                                        </Identifier>
+                                      </ScalarOperator>
+                                      <ScalarOperator ScalarString="[@MaDV]">
+                                        <Identifier>
+                                          <ColumnReference Column="@MaDV" />
+                                        </Identifier>
+                                      </ScalarOperator>
+                                    </RangeExpressions>
+                                  </Prefix>
+                                </SeekKeys>
+                              </SeekPredicateNew>
+                            </SeekPredicates>
+                          </IndexScan>
+                        </RelOp>
+                      </NestedLoops>
+                    </RelOp>
+                  </NestedLoops>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+            <ParameterList>
+              <ColumnReference Column="@TenDV" ParameterDataType="nvarchar(150)" ParameterRuntimeValue="N'Gym'" />
+              <ColumnReference Column="@MaSoHuuGoi" ParameterDataType="bigint" ParameterCompiledValue="NULL" ParameterRuntimeValue="NULL" />
+              <ColumnReference Column="@ThoiGianVao" ParameterDataType="datetime2(0)" ParameterCompiledValue="'2026-12-01 07:00:00'" ParameterRuntimeValue="'2026-12-01 07:00:00'" />
+              <ColumnReference Column="@MaHoiVien" ParameterDataType="bigint" ParameterCompiledValue="(42006)" ParameterRuntimeValue="(42006)" />
+              <ColumnReference Column="@MaDV" ParameterDataType="varchar(20)" ParameterCompiledValue="'DV01'" ParameterRuntimeValue="'DV01'" />
+            </ParameterList>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>
