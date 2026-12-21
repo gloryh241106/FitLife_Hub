@@ -60,7 +60,7 @@ export function validateRun(scenario, body) {
 
 export function catalogQuery(query) {
   const kind = query.kind || 'products';
-  if (!['products', 'stock', 'branches', 'employees'].includes(kind)) invalid('Danh mục không được hỗ trợ.');
+  if (!['products', 'stock', 'branches', 'employees', 'members'].includes(kind)) invalid('Danh mục không được hỗ trợ.');
   const page = query.page === undefined ? 1 : Number(query.page);
   if (!Number.isInteger(page) || page < 1 || page > 10000) invalid('Số trang không hợp lệ.');
   const search = query.search || '';

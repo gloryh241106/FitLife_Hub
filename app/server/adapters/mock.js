@@ -7,8 +7,13 @@ const products = [
 ];
 
 
+// Ngưỡng hạng minh họa theo QUYTAC_HANG (0 / 10.000.000 / 20.000.000); SQL thật dùng dbo.fn_XepHang.
+const rank = total => total >= 20000000 ? 'Platinum' : total >= 10000000 ? 'Gold' : 'Silver';
+const member = (id, name, total, points) => ({ MaHoiVien: String(id), HoTen: name, CCCD: String(id).padStart(12, '0'), GioiTinh: 'Nữ', NgaySinh: '1995-05-05', NgayDangKy: '2026-01-10', SDT: String(id).padStart(10, '0'), Email: `hv${id}@example.invalid`, DiemLoyalty: points, TongChiTieu12Thang: total, Hang: rank(total) });
+
 export function createMockAdapter() {
   const rowsOf = {
+    members: [member(1, 'Hội viên minh họa 01', 0, 0), member(2, 'Hội viên minh họa 02', 9800000, 98), member(3, 'Hội viên minh họa 03', 20000000, 200)],
     branches: ['01', '02'].map(n => ({ MaCN: `CN${n}`, TenCN: `Chi nhánh minh họa ${n}`, DiaChi: 'Địa chỉ minh họa', SDT: `02000000${n}`, GioMoCua: '06:00', GioDongCua: '23:00', SucChuaToiDa: 100 })),
     employees: [{ MaNhanVien: 'NV007', HoTen: 'PT minh họa', SDT: '0201000007', ChucVu: 'PT', LuongCoBan: 9000000, MaCN: 'CN01' }],
   };
@@ -38,7 +43,7 @@ export function createMockAdapter() {
       const index = rows.findIndex(row => row[key] === values[key]);
       if (action === 'insert') {
         if (index >= 0) throw Object.assign(new Error('Trùng khóa chính.'), { number: 2627 });
-        rows.push(values);
+        rows.push(kind === 'members' ? { ...values, DiemLoyalty: 0, TongChiTieu12Thang: 0, Hang: rank(0) } : values);
       } else {
         if (index < 0) throw Object.assign(new Error('Không tìm thấy mã cần sửa hoặc xóa.'), { number: 50090 });
         if (action === 'update') Object.assign(rows[index], values); else rows.splice(index, 1);

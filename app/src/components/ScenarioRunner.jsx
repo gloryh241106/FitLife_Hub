@@ -7,7 +7,7 @@ export function ParameterField({ field, value, onChange, disabled }) {
   const id = `parameter-${field.name}`;
   const props = { id, value, disabled, onChange: e => onChange(e.target.value), required: !field.nullable };
   return <div className="field"><label htmlFor={id}>{field.label}{field.nullable && <span> · tùy chọn</span>}</label>
-    {field.options ? <select {...props}>{field.options.map(v => <option value={v} key={v}>{v}</option>)}</select>
+    {field.options ? <select {...props}>{field.nullable && <option value="">(để trống)</option>}{field.options.map(v => <option value={v} key={v}>{v}</option>)}</select>
       : <input {...props} type={field.input || (field.type === 'date' ? 'date' : field.type === 'datetime' ? 'datetime-local' : ['int', 'money'].includes(field.type) ? 'number' : 'text')} pattern={field.pattern} title={field.hint}
         step={field.type === 'datetime' ? 1 : ['int', 'money'].includes(field.type) ? 1 : undefined}
         min={['int', 'money'].includes(field.type) ? field.min ?? 0 : undefined} max={field.max}
