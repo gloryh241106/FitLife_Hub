@@ -64,6 +64,8 @@ export function createSqlAdapter(config) {
         stock: { from: 'dbo.TONKHO t JOIN dbo.SANPHAM p ON p.MaSP=t.MaSP', columns: 't.MaCN,t.MaSP,p.TenSP,t.SoLuongHienCo', filter: 't.MaCN LIKE @search OR p.MaSP LIKE @search OR p.TenSP LIKE @search', order: 't.MaCN,t.MaSP' },
         branches: { from: 'dbo.CHINHANH', columns: 'MaCN,TenCN,DiaChi,SDT,CONVERT(char(5),GioMoCua,108) AS GioMoCua,CONVERT(char(5),GioDongCua,108) AS GioDongCua,SucChuaToiDa', filter: 'MaCN LIKE @search OR TenCN LIKE @search', order: 'MaCN' },
         employees: { from: 'dbo.NHANVIEN n LEFT JOIN dbo.LICHSU_CONGTAC l ON l.MaNhanVien=n.MaNhanVien AND l.ThoiDiemKetThuc IS NULL', columns: 'n.MaNhanVien,n.HoTen,n.SDT,n.ChucVu,n.LuongCoBan,l.MaCN', filter: 'n.MaNhanVien LIKE @search OR n.HoTen LIKE @search OR n.ChucVu LIKE @search OR l.MaCN LIKE @search', order: 'n.MaNhanVien' },
+        // Hạng không lưu: tính bằng fn_XepHang (KB10_01_proc.sql). Ngày đổi sang chuỗi để không lệch múi giờ.
+        members: { from: 'dbo.HOIVIEN', columns: 'MaHoiVien,HoTen,CCCD,GioiTinh,CONVERT(char(10),NgaySinh,23) AS NgaySinh,CONVERT(char(10),NgayDangKy,23) AS NgayDangKy,SDT,Email,DiemLoyalty,TongChiTieu12Thang,dbo.fn_XepHang(TongChiTieu12Thang) AS Hang', filter: 'CAST(MaHoiVien AS varchar(20)) LIKE @search OR HoTen LIKE @search OR SDT LIKE @search OR CCCD LIKE @search', order: 'MaHoiVien' },
       };
       const source = sources[kind];
       const literal = search.replace(/[\[\]%_]/g, c => `[${c}]`);
@@ -78,6 +80,12 @@ export function createSqlAdapter(config) {
           insert: 'INSERT dbo.CHINHANH (MaCN,TenCN,DiaChi,SDT,GioMoCua,GioDongCua,SucChuaToiDa) VALUES (@MaCN,@TenCN,@DiaChi,@SDT,@GioMoCua,@GioDongCua,@SucChuaToiDa);',
           update: 'UPDATE dbo.CHINHANH SET TenCN=@TenCN,DiaChi=@DiaChi,SDT=@SDT,GioMoCua=@GioMoCua,GioDongCua=@GioDongCua,SucChuaToiDa=@SucChuaToiDa WHERE MaCN=@MaCN;',
           delete: 'DELETE dbo.CHINHANH WHERE MaCN=@MaCN;',
+        },
+        members: {
+          insert: 'INSERT dbo.HOIVIEN (MaHoiVien,CCCD,HoTen,GioiTinh,NgaySinh,NgayDangKy,SDT,Email) VALUES (@MaHoiVien,@CCCD,@HoTen,@GioiTinh,@NgaySinh,@NgayDangKy,@SDT,@Email);',
+          update: 'UPDATE dbo.HOIVIEN SET CCCD=@CCCD,HoTen=@HoTen,GioiTinh=@GioiTinh,NgaySinh=@NgaySinh,NgayDangKy=@NgayDangKy,SDT=@SDT,Email=@Email WHERE MaHoiVien=@MaHoiVien;',
+          // Hội viên đã có hóa đơn, check-in, quyền... bị khóa ngoại chặn (lỗi 547), không xóa lan.
+          delete: 'DELETE dbo.HOIVIEN WHERE MaHoiVien=@MaHoiVien;',
         },
         employees: {
           insert: `INSERT dbo.NHANVIEN (MaNhanVien,HoTen,SDT,ChucVu,LuongCoBan) VALUES (@MaNhanVien,@HoTen,@SDT,@ChucVu,@LuongCoBan);

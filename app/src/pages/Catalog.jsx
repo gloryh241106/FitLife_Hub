@@ -3,10 +3,11 @@ import { api } from '../api.js';
 import DataTable from '../components/DataTable.jsx';
 import CatalogForm from '../components/CatalogForm.jsx';
 
-const TABS = { hr: [['branches', 'Chi nhánh'], ['employees', 'Nhân viên']], goods: [['products', 'Sản phẩm'], ['stock', 'Tồn kho']] };
+const TABS = { hr: [['branches', 'Chi nhánh'], ['employees', 'Nhân viên']], goods: [['products', 'Sản phẩm'], ['stock', 'Tồn kho']], members: [['members', 'Hội viên']] };
+const TITLES = { hr: 'Chi nhánh & nhân sự', goods: 'Sản phẩm & tồn kho', members: 'Hội viên & Loyalty' };
 
-export default function Catalog({ hr, writesEnabled }) {
-  const tabs = TABS[hr ? 'hr' : 'goods'];
+export default function Catalog({ group = 'goods', writesEnabled }) {
+  const tabs = TABS[group];
   const [kind, setKind] = useState(tabs[0][0]);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -35,7 +36,7 @@ export default function Catalog({ hr, writesEnabled }) {
     catch (e) { setError(e.message); }
   }
   return <section className="panel catalog-panel">
-    <div className="section-heading"><div><span className="eyebrow">DANH MỤC DÙNG CHUNG</span><h2>{hr ? 'Chi nhánh & nhân sự' : 'Sản phẩm & tồn kho'}</h2></div><span className="pill">{hr && writesEnabled ? 'Đọc và ghi' : 'Chỉ đọc'}</span></div>
+    <div className="section-heading"><div><span className="eyebrow">DANH MỤC DÙNG CHUNG</span><h2>{TITLES[group]}</h2></div><span className="pill">{group !== 'goods' && writesEnabled ? 'Đọc và ghi' : 'Chỉ đọc'}</span></div>
     <div className="catalog-toolbar"><div className="tab-list" aria-label="Loại danh mục">{tabs.map(([key, name]) => <button key={key} type="button" className={kind === key ? 'selected' : ''} aria-pressed={kind === key} onClick={() => { setKind(key); setPage(1); setEditing(null); setNotice(''); }}>{name}</button>)}</div>
       <form className="search-form" onSubmit={e => { e.preventDefault(); setPage(1); setQuery(search); }}><label htmlFor="catalog-search" className="sr-only">Tìm mã hoặc tên</label><input id="catalog-search" placeholder="Tìm mã hoặc tên…" value={search} maxLength={100} onChange={e => setSearch(e.target.value)} /><button className="secondary">Tìm</button></form>
       {edit && writesEnabled && <button type="button" className="secondary" onClick={() => { setNotice(''); setEditing({}); }}>Thêm {edit.title}</button>}</div>

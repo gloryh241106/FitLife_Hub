@@ -38,7 +38,7 @@ export const scenarios = [
   { id: 'KB09', title: 'Check-in đồng thời', owner: 'Trung', status: 'pending', description: 'Đang chờ thành viên đăng ký thủ tục và bộ tham số.', fields: [] },
   { id: 'KB10', title: 'Loyalty hội viên', owner: 'Sơn', status: 'ready', writes: true,
     description: 'Chạy luồng thanh toán của KB10 và cập nhật Loyalty.',
-    note: 'Đây là luồng thanh toán riêng của KB10. Không chạy nối tiếp trên hóa đơn đã được thanh toán bằng KB03/KB04.',
+    note: 'Đây là luồng thanh toán riêng của KB10. Không chạy nối tiếp trên hóa đơn đã được thanh toán bằng KB03/KB04. Xem điểm, chi tiêu 12 tháng và hạng của hội viên trước/sau ở màn hình Hội viên & Loyalty.',
     procedures: { Base: 'dbo.usp_KB10_Base', Opt: 'dbo.usp_KB10_Opt' }, fields: payment('KB04').filter(f => !['SoTienThanhToan', 'DoTreMs'].includes(f.name)) },
 ];
 

@@ -3,7 +3,23 @@ const code = (name, label) => ({ name, label, type: 'varchar', length: 20, patte
 const phone = { name: 'SDT', label: 'Số điện thoại', type: 'varchar', length: 20, pattern: '[0-9]{8,15}', hint: 'chỉ gồm 8–15 chữ số' };
 const time = (name, label, value) => ({ name, label, type: 'varchar', length: 5, input: 'time', default: value, pattern: '([01][0-9]|2[0-3]):[0-5][0-9]', hint: 'có dạng giờ:phút' });
 
+const optional = field => ({ ...field, nullable: true });
+
 export const editableCatalogs = {
+  // P4.04: hồ sơ hội viên. DiemLoyalty, TongChiTieu12Thang, MocCapNhatLoyalty do KB10 cập nhật, không nhập tay (DDL có DEFAULT 0 | 0 | SYSDATETIME()).
+  members: {
+    title: 'hội viên', key: 'MaHoiVien',
+    fields: [
+      { name: 'MaHoiVien', label: 'Mã hội viên', type: 'bigint', createOnly: true, pattern: '[0-9]{1,19}', hint: 'chỉ gồm chữ số' },
+      { name: 'HoTen', label: 'Họ tên', type: 'nvarchar', length: 100 },
+      optional({ name: 'CCCD', label: 'CCCD', type: 'varchar', length: 20 }),
+      optional({ name: 'GioiTinh', label: 'Giới tính', type: 'nvarchar', length: 20, options: ['Nam', 'Nữ'] }),
+      optional({ name: 'NgaySinh', label: 'Ngày sinh', type: 'date' }),
+      { name: 'NgayDangKy', label: 'Ngày đăng ký', type: 'date' },
+      phone,
+      optional({ name: 'Email', label: 'Email', type: 'nvarchar', length: 254 }),
+    ],
+  },
   branches: {
     title: 'chi nhánh', key: 'MaCN',
     fields: [

@@ -155,3 +155,34 @@ test('catalog writes are locked in SQL mode by default', async () => {
     assert.equal((await request('/catalog/branches/CN01', undefined, { method: 'DELETE' })).status, 403);
   });
 });
+
+test('P4.04: hồ sơ hội viên thêm, sửa, xóa; điểm, chi tiêu và hạng không nhận từ client', async () => {
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const send = (method, path, body) => request(path, undefined, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const member = { MaHoiVien: '990001', HoTen: 'Hội viên thử', CCCD: '', GioiTinh: '', NgaySinh: '1990-01-01', NgayDangKy: '2026-01-01', SDT: '0900000001', Email: '' };
+    const { MaHoiVien, ...changes } = member;
+    assert.equal((await send('POST', '/catalog/members', member)).status, 201);
+    assert.equal((await send('POST', '/catalog/members', member)).status, 409);
+    const listed = await request('/catalog?kind=members&search=990001');
+    assert.equal(listed.body.data.totalRows, 1);
+    assert.equal(listed.body.data.rows[0].DiemLoyalty, 0); assert.equal(listed.body.data.rows[0].Hang, 'Silver');
+    assert.equal((await send('PUT', '/catalog/members/990001', { ...changes, HoTen: 'Hội viên đã sửa' })).status, 200);
+    // không cho client ghi trực tiếp các cột do KB10 duy trì
+    assert.equal((await send('PUT', '/catalog/members/990001', { ...changes, DiemLoyalty: 999 })).status, 400);
+    assert.equal((await send('PUT', '/catalog/members/990001', { ...changes, TongChiTieu12Thang: 99999999 })).status, 400);
+    assert.equal((await send('POST', '/catalog/members', { ...member, MaHoiVien: '990002', GioiTinh: 'Khác' })).status, 400);
+    assert.equal((await send('POST', '/catalog/members', { ...member, MaHoiVien: '99-0003' })).status, 400);
+    assert.equal((await send('POST', '/catalog/members', { ...member, MaHoiVien: '990004', NgaySinh: '2026-02-30' })).status, 400);
+    assert.equal((await send('DELETE', '/catalog/members/990001')).status, 200);
+    assert.equal((await send('DELETE', '/catalog/members/990001')).status, 422);
+  });
+});
+
+test('P4.04: KB08 và KB10 đăng ký đúng thủ tục Base/Opt và tham số theo chữ ký SQL', () => {
+  const kb08 = findScenario('KB08'), kb10 = findScenario('KB10');
+  assert.deepEqual(kb08.procedures, { Base: 'dbo.usp_KB08_Base', Opt: 'dbo.usp_KB08_Opt' });
+  assert.deepEqual(kb08.fields.map(f => f.name), ['MaCN', 'TuNgay', 'DenNgay', 'ChoGiay']);
+  assert.deepEqual(kb10.procedures, { Base: 'dbo.usp_KB10_Base', Opt: 'dbo.usp_KB10_Opt' });
+  assert.deepEqual(kb10.fields.map(f => f.name), ['MaHoaDon', 'PhuongThuc', 'ThamChieuNguon', 'ThoiDiem']);
+  assert.equal(kb10.writes, true); assert.equal(kb08.writes, false);
+});
