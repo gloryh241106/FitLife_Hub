@@ -1,0 +1,31 @@
+# Log chạy 21/12/2026 08:02 — LocalDB SQL Server 17.0.1000.7 (2025 Express), dữ liệu thử nhỏ, có chỉ mục KB08/KB10 (kiểm chức năng, không đo hiệu năng)
+CSDL: CSDLNC_FITLIFE_HUB; SQL Server 17.0.1000.7
+PASS  Kết nối  API ở chế độ SQL và đã kết nối                                kỳ vọng=sql|true  thực tế=sql|true
+PASS  HOIVIEN  Hội viên 990001 ban đầu: 98 điểm, 9.800.000, Silver           kỳ vọng=98|9800000|Silver  thực tế=98|9800000|Silver
+PASS  HOIVIEN  Hội viên 990002 ban đầu giống 990001                          kỳ vọng=98|9800000|Silver  thực tế=98|9800000|Silver
+PASS  KB08     Base: tổng kỳ 3 hóa đơn, 600.000 đồng                         kỳ vọng=3|600000  thực tế=3|600000
+PASS  KB08     Opt = Base (cả hai tập kết quả)                               kỳ vọng=[[{"SoHoaDon":3,"DoanhThu":600000}],[{"PhuongThucThanhToan":"Tiền mặt","SoHoaDon":1,"DoanhThu":200000},{"PhuongThucThanhToan":"VNPay","SoHoaDon":2,"DoanhThu":400000}]]  thực tế=[[{"SoHoaDon":3,"DoanhThu":600000}],[{"PhuongThucThanhToan":"Tiền mặt","SoHoaDon":1,"DoanhThu":200000},{"PhuongThucThanhToan":"VNPay","SoHoaDon":2,"DoanhThu":400000}]]
+PASS  KB08     Tập 2 cộng lại bằng tập 1 (VNPay 400.000 + Tiền mặt 200.000)  kỳ vọng=600000  thực tế=600000
+PASS  KB10     Base thanh toán hóa đơn 930040001: DaApDung = 1               kỳ vọng=1  thực tế=1
+PASS  KB10     Opt thanh toán hóa đơn 930040002: DaApDung = 1                kỳ vọng=1  thực tế=1
+PASS  KB10     Sau Base: 102 điểm, 10.250.000, Gold                          kỳ vọng=102|10250000|Gold  thực tế=102|10250000|Gold
+PASS  KB10     Sau Opt = Base                                                kỳ vọng=102|10250000|Gold  thực tế=102|10250000|Gold
+PASS  KB10     Base: gửi lại cùng hóa đơn, DaApDung = 0                      kỳ vọng=0  thực tế=0
+PASS  KB10     Base: gửi lại không cộng thêm điểm                            kỳ vọng=102|10250000|Gold  thực tế=102|10250000|Gold
+PASS  KB10     Opt: gửi lại cùng hóa đơn, DaApDung = 0                       kỳ vọng=0  thực tế=0
+PASS  KB10     Opt: gửi lại không cộng thêm điểm                             kỳ vọng=102|10250000|Gold  thực tế=102|10250000|Gold
+PASS  KB10     Hóa đơn không tồn tại: DaApDung = 0                           kỳ vọng=0  thực tế=0
+PASS  HOIVIEN  Thêm hội viên mới: HTTP 201                                   kỳ vọng=201  thực tế=201
+PASS  HOIVIEN  Hội viên mới có điểm, chi tiêu mặc định 0, hạng Silver        kỳ vọng=0|0|Silver  thực tế=0|0|Silver
+PASS  HOIVIEN  Thêm trùng mã: 409                                            kỳ vọng=409  thực tế=409
+PASS  HOIVIEN  CCCD trùng (UQ_HOIVIEN_CCCD): 409                             kỳ vọng=409  thực tế=409
+PASS  HOIVIEN  NgaySinh sau NgayDangKy: 409, nêu CK_HOIVIEN_NgaySinh         kỳ vọng=409|true  thực tế=409|true
+PASS  HOIVIEN  Sửa họ tên: HTTP 200                                          kỳ vọng=200  thực tế=200
+PASS  HOIVIEN  Sửa hồ sơ không đổi điểm, chi tiêu                            kỳ vọng=0|0|Silver  thực tế=0|0|Silver
+PASS  HOIVIEN  Không cho ghi DiemLoyalty qua API: 400                        kỳ vọng=400  thực tế=400
+PASS  HOIVIEN  Xóa hội viên đã có hóa đơn: 409, nêu khóa ngoại               kỳ vọng=409|true  thực tế=409|true
+PASS  HOIVIEN  Hội viên có hóa đơn vẫn còn sau khi xóa bị chặn               kỳ vọng=có  thực tế=có
+PASS  HOIVIEN  Xóa hội viên vừa thêm: HTTP 200                               kỳ vọng=200  thực tế=200
+PASS  HOIVIEN  Hội viên vừa thêm đã mất                                      kỳ vọng=không có  thực tế=không có
+
+Tổng: 27/27 PASS
