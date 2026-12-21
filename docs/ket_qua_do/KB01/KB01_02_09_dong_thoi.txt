@@ -1,0 +1,60 @@
+KẾT QUẢ sql/tests/KB01_02_09_dong_thoi.ps1, ngày 21/12/2026
+SQL Server 2025 (17.0.1165.4), Windows 11, 18 CPU logic, 15.800 MB RAM, máy cá nhân của Hoàng. CSDL thử là bản sao CSDL nhóm.
+
+=== A. Chưa có chỉ mục, chưa phân vùng, bản Base
+KB01 Base, lần 1, 1 luồng: 180 lượt, 30 lượt/giây, P50 33.24 ms, P95 36.92 ms, P99 42.56 ms | 180 x Đã ghi nhận
+KB01 Base, lần 1, 4 luồng: 297 lượt, 50 lượt/giây, P50 77.09 ms, P95 119.21 ms, P99 144.79 ms | 297 x Đã ghi nhận
+KB01 Base, lần 2, 1 luồng: 178 lượt, 30 lượt/giây, P50 33.55 ms, P95 42.49 ms, P99 53.81 ms | 178 x Đã ghi nhận
+KB01 Base, lần 2, 4 luồng: 274 lượt, 46 lượt/giây, P50 88.16 ms, P95 132.47 ms, P99 154.1 ms | 274 x Đã ghi nhận
+KB09 Base, trễ 0 ms: ghi trùng 20/20 vòng | 40 x Đã ghi nhận
+KB02 Base, cùng giờ, trễ 0 ms: ghi trùng 19/20 vòng | 39 x Đã đặt lịch; 1 x Lỗi 50212
+KB02 Base, lệch 30 phút, trễ 0 ms: ghi trùng 20/20 vòng | 40 x Đã đặt lịch
+KB09 Base, trễ 200 ms: ghi trùng 20/20 vòng | 40 x Đã ghi nhận
+KB02 Base, cùng giờ, trễ 200 ms: ghi trùng 20/20 vòng | 40 x Đã đặt lịch
+KB02 Base, lệch 30 phút, trễ 200 ms: ghi trùng 20/20 vòng | 40 x Đã đặt lịch
+
+=== B. Chỉ có chỉ mục (KB01_03_index.sql, KB02_02_index.sql), bản Opt
+KB01 Opt, lần 1, 1 luồng: 11944 lượt, 2389 lượt/giây, P50 0.39 ms, P95 0.52 ms, P99 0.67 ms | 11944 x Đã ghi nhận
+KB01 Opt, lần 1, 4 luồng: 31120 lượt, 6224 lượt/giây, P50 0.57 ms, P95 0.89 ms, P99 1.25 ms | 31120 x Đã ghi nhận
+KB01 Opt, lần 2, 1 luồng: 11636 lượt, 2327 lượt/giây, P50 0.4 ms, P95 0.49 ms, P99 0.61 ms | 11636 x Đã ghi nhận
+KB01 Opt, lần 2, 4 luồng: 30697 lượt, 6139 lượt/giây, P50 0.58 ms, P95 0.91 ms, P99 1.2 ms | 30697 x Đã ghi nhận
+KB09 Opt, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã ghi nhận; 20 x Lỗi 50107
+KB02 Opt, cùng giờ, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+KB02 Opt, lệch 30 phút, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+KB09 Opt, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã ghi nhận; 20 x Lỗi 50107
+KB02 Opt, cùng giờ, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+KB02 Opt, lệch 30 phút, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+
+=== C. Như B, bản Base (chỉ phần hai phiên)
+KB09 Base, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã ghi nhận; 1 x Lỗi 50107; 19 x Lỗi 2601
+KB02 Base, cùng giờ, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 2601
+KB02 Base, lệch 30 phút, trễ 0 ms: ghi trùng 18/20 vòng | 38 x Đã đặt lịch; 2 x Lỗi 50212
+KB09 Base, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã ghi nhận; 20 x Lỗi 2601
+KB02 Base, cùng giờ, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 2601
+KB02 Base, lệch 30 phút, trễ 200 ms: ghi trùng 20/20 vòng | 40 x Đã đặt lịch
+
+=== D. Chỉ mục và phân vùng tuần (thêm KB01_02_partition.sql), bản Opt
+KB01 Opt, lần 1, 1 luồng: 10399 lượt, 2080 lượt/giây, P50 0.46 ms, P95 0.56 ms, P99 0.66 ms | 10399 x Đã ghi nhận
+KB01 Opt, lần 1, 4 luồng: 20751 lượt, 4150 lượt/giây, P50 0.8 ms, P95 1.72 ms, P99 3.27 ms | 20751 x Đã ghi nhận
+KB01 Opt, lần 2, 1 luồng: 9877 lượt, 1975 lượt/giây, P50 0.46 ms, P95 0.56 ms, P99 0.66 ms | 9877 x Đã ghi nhận
+KB01 Opt, lần 2, 4 luồng: 20371 lượt, 4074 lượt/giây, P50 0.85 ms, P95 1.75 ms, P99 3.38 ms | 20371 x Đã ghi nhận
+KB09 Opt, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã ghi nhận; 20 x Lỗi 50107
+KB02 Opt, cùng giờ, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+KB02 Opt, lệch 30 phút, trễ 0 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+KB09 Opt, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã ghi nhận; 20 x Lỗi 50107
+KB02 Opt, cùng giờ, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+KB02 Opt, lệch 30 phút, trễ 200 ms: ghi trùng 0/20 vòng | 20 x Đã đặt lịch; 20 x Lỗi 50212
+
+=== E. Mọi giải pháp của nhóm cùng cài (thêm KB05, KB06, KB07), bản Opt
+KB01 Opt, lần 1, 1 luồng: 8732 lượt, 1746 lượt/giây, P50 0.49 ms, P95 0.72 ms, P99 0.94 ms | 8732 x Đã ghi nhận
+KB01 Opt, lần 1, 4 luồng: 23194 lượt, 4639 lượt/giây, P50 0.77 ms, P95 1.15 ms, P99 2.17 ms | 23194 x Đã ghi nhận
+KB01 Opt, lần 2, 1 luồng: 8629 lượt, 1726 lượt/giây, P50 0.51 ms, P95 0.71 ms, P99 0.96 ms | 8629 x Đã ghi nhận
+KB01 Opt, lần 2, 4 luồng: 24791 lượt, 4958 lượt/giây, P50 0.7 ms, P95 1.06 ms, P99 2.25 ms | 24791 x Đã ghi nhận
+
+=== F. Gọi check-in không truyền giờ vào, lượt đầu sau khi xóa plan cache, dừng ở 15 giây
+Trạng thái A, usp_KB01_Base: hội viên 42006 (không có quyền) quá 15 giây, bị dừng; hội viên 1 (có quyền) 99,4 ms
+Trạng thái D, usp_KB01_Opt: hội viên 42006 44,1 ms (lượt đầu, gồm biên dịch); 9000: 1,9 ms; 40000: 1,7 ms; hội viên 1: 2,5 ms; hội viên 38: 0,8 ms
+
+=== G. Ảnh hưởng của phân vùng tuần (CSDL cài đủ giải pháp KB05 đến KB07), logical reads trên CHECKIN
+Truy vấn tổng hợp tuần 09/11 đến trước 16/11/2026, toàn hệ thống: 4.681 trước, 1.853 sau, cùng kết quả 175.000 lượt
+usp_KB05_Base toàn hệ thống: 9.362 trước, 9.384 sau; kết quả Base và Opt không đổi

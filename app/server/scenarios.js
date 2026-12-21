@@ -11,9 +11,27 @@ const payment = (id) => [
   field('ThoiDiem', 'Thời điểm mô phỏng', 'datetime', '2026-12-01T10:00:00'),
   field('DoTreMs', 'Độ trễ mô phỏng (ms)', 'int', 0, { min: 0, max: 10000 }),
 ];
+const delay = () => field('DoTreMs', 'Độ trễ mô phỏng (ms)', 'int', 0, { min: 0, max: 10000 });
+const checkIn = (maCheckIn) => [
+  field('MaCheckIn', 'Mã check-in (mới)', 'bigint', maCheckIn),
+  field('MaHoiVien', 'Mã hội viên', 'bigint', '1'),
+  field('MaCN', 'Mã chi nhánh', 'varchar', 'CN12', { length: 20 }),
+  field('MaDV', 'Mã dịch vụ', 'varchar', 'DV01', { length: 20 }),
+  field('MaThietBi', 'Mã thiết bị', 'varchar', 'GATE01', { length: 50 }),
+  field('MaSoHuuGoi', 'Mã quyền (bắt buộc với Spa)', 'bigint', '', { nullable: true }),
+  field('ThoiGianVao', 'Giờ vào (trống = giờ máy chủ)', 'datetime', '2026-12-01T07:00:00', { nullable: true }),
+];
 
 export const scenarios = [
-  ...['KB01', 'KB02'].map((id, i) => ({ id, title: ['Check-in hội viên', 'Đặt lịch PT'][i], owner: 'Trung', status: 'pending', description: 'Đang chờ thành viên đăng ký thủ tục và bộ tham số.', fields: [] })),
+  { id: 'KB01', title: 'Check-in hội viên', owner: 'Trung', status: 'ready', writes: true,
+    description: 'Kiểm tra quyền sử dụng dịch vụ và ghi một lượt check-in.',
+    note: 'Mỗi lượt cần một mã check-in mới. Khác biệt tốc độ của KB01 đến từ chỉ mục, nên Base cũng nhanh khi CSDL đã có chỉ mục.',
+    procedures: { Base: 'dbo.usp_KB01_Base', Opt: 'dbo.usp_KB01_Opt' }, fields: checkIn('750001') },
+  { id: 'KB02', title: 'Đặt lịch PT', owner: 'Trung', status: 'ready', writes: true,
+    description: 'Đặt một buổi tập với PT, kiểm tra quyền và lịch trùng.',
+    note: 'Để thấy lỗi của Base: mở hai cửa sổ, nhập độ trễ 5000 ms, cùng PT, hai khung giờ lệch nhau 30 phút, khác mã lịch hẹn và hội viên (42004 với quyền 63, 42005 với quyền 74), rồi chạy cùng lúc.',
+    procedures: { Base: 'dbo.usp_KB02_Base', Opt: 'dbo.usp_KB02_Opt' },
+    fields: [field('MaLichHen', 'Mã lịch hẹn (mới)', 'bigint', '72001'), field('MaHoiVien', 'Mã hội viên', 'bigint', '42004'), field('MaSoHuuGoi', 'Mã quyền', 'bigint', '63'), field('MaPT', 'Mã PT', 'varchar', 'NV007', { length: 20 }), field('MaCN', 'Mã chi nhánh', 'varchar', 'CN02', { length: 20 }), field('ThoiGianBatDau', 'Giờ bắt đầu', 'datetime', '2026-12-02T10:00:00'), field('ThoiGianKetThuc', 'Giờ kết thúc', 'datetime', '2026-12-02T11:00:00'), delay()] },
   ...['KB03', 'KB04'].map(id => ({
     id, title: id === 'KB03' ? 'Flash sale' : 'Mua sản phẩm còn 1', owner: 'Thùy', status: 'ready', writes: true,
     description: id === 'KB03' ? 'Chạy một yêu cầu thanh toán của đợt flash sale.' : 'Chạy một yêu cầu thanh toán khi tồn kho có giới hạn.',
@@ -35,7 +53,10 @@ export const scenarios = [
     description: 'Báo cáo doanh thu và phân bố theo phương thức thanh toán.',
     procedures: { Base: 'dbo.usp_KB08_Base', Opt: 'dbo.usp_KB08_Opt' },
     fields: [field('MaCN', 'Mã chi nhánh', 'varchar', 'CN01', { length: 20 }), field('TuNgay', 'Từ thời điểm', 'datetime', '2026-11-01T00:00:00'), field('DenNgay', 'Đến thời điểm', 'datetime', '2026-12-01T00:00:00'), field('ChoGiay', 'Chờ giữa hai lần đọc (giây)', 'int', 0, { min: 0, max: 15 })] },
-  { id: 'KB09', title: 'Check-in đồng thời', owner: 'Trung', status: 'pending', description: 'Đang chờ thành viên đăng ký thủ tục và bộ tham số.', fields: [] },
+  { id: 'KB09', title: 'Check-in đồng thời', owner: 'Trung', status: 'ready', writes: true,
+    description: 'Hai thiết bị gửi check-in của cùng một hội viên.',
+    note: 'Để thấy lỗi của Base: mở hai cửa sổ, nhập độ trễ 5000 ms, cùng hội viên, khác mã check-in, rồi chạy cùng lúc. Chỉ mục UX_CHECKIN_DangMo cũng chặn lỗi này, nên muốn thấy hai lượt mở thì CSDL phải chưa có chỉ mục đó.',
+    procedures: { Base: 'dbo.usp_KB09_Base', Opt: 'dbo.usp_KB09_Opt' }, fields: [...checkIn('750002'), delay()] },
   { id: 'KB10', title: 'Loyalty hội viên', owner: 'Sơn', status: 'ready', writes: true,
     description: 'Chạy luồng thanh toán của KB10 và cập nhật Loyalty.',
     note: 'Đây là luồng thanh toán riêng của KB10. Không chạy nối tiếp trên hóa đơn đã được thanh toán bằng KB03/KB04. Xem điểm, chi tiêu 12 tháng và hạng của hội viên trước/sau ở màn hình Hội viên & Loyalty.',

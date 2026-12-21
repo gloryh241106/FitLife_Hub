@@ -50,9 +50,10 @@ export function createApp({ config, adapter }) {
     if (!scenario) throw new AppError(404, 'NOT_FOUND', 'Kịch bản không tồn tại.');
     if (scenario.status !== 'ready') throw new AppError(409, 'PENDING', 'Thành viên phụ trách chưa đăng ký thủ tục cho kịch bản này.');
     const { mode, params, confirmWrite } = validateRun(scenario, req.body);
-    if (config.mode === 'sql' && scenario.writes && (!config.allowWrites || !confirmWrite)) throw new AppError(403, 'WRITE_DISABLED', 'Thanh toán thật cần ALLOW_DB_WRITES=true và xác nhận của người chạy.');
-    const key = scenario.writes && config.mode === 'sql' ? `${scenario.id}:${params.MaHoaDon}` : null;
-    if (key && inFlight.has(key)) throw new AppError(409, 'IN_PROGRESS', 'Hóa đơn đang được xử lý trong ứng dụng này.');
+    if (config.mode === 'sql' && scenario.writes && (!config.allowWrites || !confirmWrite)) throw new AppError(403, 'WRITE_DISABLED', 'Ghi dữ liệu thật cần ALLOW_DB_WRITES=true và xác nhận của người chạy.');
+    // Trường đầu tiên của kịch bản ghi là mã yêu cầu (hóa đơn, check-in, lịch hẹn).
+    const key = scenario.writes && config.mode === 'sql' ? `${scenario.id}:${params[scenario.fields[0].name]}` : null;
+    if (key && inFlight.has(key)) throw new AppError(409, 'IN_PROGRESS', 'Yêu cầu có mã này đang được xử lý trong ứng dụng.');
     if (key) inFlight.add(key);
     const started = performance.now();
     try {
