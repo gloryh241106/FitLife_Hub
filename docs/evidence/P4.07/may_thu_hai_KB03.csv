@@ -1,0 +1,11 @@
+﻿CauHinh,SoPhien,Lan,ThanhCong,HetHang,TPS,P95ms,ChoKhoaMs,KetQua
+Base chưa có chỉ mục,20,1,30,10,267.137,74.997,370,PASS
+Base chưa có chỉ mục,20,2,30,10,270.687,75.003,322,PASS
+Base chưa có chỉ mục,40,1,30,10,257.445,92.576,132,PASS
+Base chưa có chỉ mục,40,2,30,10,235.256,108.436,297,PASS
+Base có chỉ mục,20,1,30,10,973.707,7.844,169,PASS
+Base có chỉ mục,20,2,30,10,1068.844,9.32,191,PASS
+Opt có chỉ mục,20,1,30,10,719.932,11.191,152,PASS
+Opt có chỉ mục,20,2,30,10,922.146,8.954,195,PASS
+Opt có chỉ mục,40,1,30,10,980.415,16.054,316,PASS
+Opt có chỉ mục,40,2,30,10,958.862,14.268,279,PASS

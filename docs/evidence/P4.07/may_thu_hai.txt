@@ -1,0 +1,100 @@
+== P407_cai_demo.ps1 -DuGiaiPhap (CSDL đổi tên thành FitLife_Test_PR11C)
+New demo database FitLife_Test_PR11C
+ddl/01_ddl_danhmuc.sql
+ddl/02_ddl_nhanvien.sql
+ddl/03_ddl_hoivien.sql
+ddl/04_ddl_hoadon.sql
+ddl/05_ddl_quyen_goi.sql
+ddl/06_ddl_lichhen_checkin.sql
+CHINHANH 12
+DICHVU 10
+CUNGCAP_DICHVU 100
+GOIDICHVU 24
+GOI_DICHVU 40
+SANPHAM 40
+TONKHO 480
+NHANVIEN 168
+LICHSU_CONGTAC 240
+HOIVIEN 70000
+HOADON 72000
+CHITIET_HOADON 129600
+DIEUKIEN_CAPGOI 60000
+SOHUU_GOI 60000
+QUYEN_DICHVU 90000
+LICHHEN 72000
+CHECKIN 750000
+tests/03_P207_DoiChieu_KB01_KB07.sql
+solutions/KB10_01_proc.sql
+solutions/KB08_01_proc.sql
+solutions/KB03_00_lap_hoa_don.sql
+solutions/KB04_01_proc.sql
+solutions/KB03_01_proc.sql
+solutions/KB01_01_proc.sql
+solutions/KB02_01_proc.sql
+baseline/KB05_01_proc_base.sql
+baseline/KB06_01_proc_base.sql
+baseline/KB07_01_proc_base.sql
+solutions/KB05_02_proc_opt.sql
+solutions/KB06_03_proc_opt.sql
+solutions/KB07_02_proc_opt.sql
+solutions/KB03_02_index.sql
+solutions/KB01_02_partition.sql
+solutions/KB01_03_index.sql
+solutions/KB05_01_index.sql
+solutions/KB02_02_index.sql
+solutions/KB06_01_partition_hoadon.sql
+solutions/KB06_02_index.sql
+solutions/KB07_01_index.sql
+solutions/KB08_02_index.sql
+solutions/KB10_02_index.sql
+tests/KB03_KB04_fixture.sql
+READY SQL_DATABASE=FitLife_Test_PR11C
+
+== app/tests/sql-demo.mjs
+2026-12-22T12:24:02.612Z FitLife_Test_PR11C 17.0.1165.4
+products 44
+stock 484
+employees 169
+branches 13
+members 70042
+Base KB05 dbo.usp_KB05_Base [ 510 ] report
+Opt KB05 dbo.usp_KB05_Opt [ 510 ] report
+Base KB06 dbo.usp_KB06_Base [ 1 ] report
+Opt KB06 dbo.usp_KB06_Opt [ 1 ] report
+Base KB07 dbo.usp_KB07_Base [ 104, 0 ] report
+Opt KB07 dbo.usp_KB07_Opt [ 104, 0 ] report
+Base KB08 dbo.usp_KB08_Base [ 1, 3 ] report
+Opt KB08 dbo.usp_KB08_Opt [ 1, 3 ] report
+Base KB01 dbo.usp_KB01_Base [ 1 ] Đã ghi nhận
+Base KB09 dbo.usp_KB09_Base [ 1 ] Đã ghi nhận
+Base KB02 dbo.usp_KB02_Base [ 1 ] Đã đặt lịch
+Base HD dbo.usp_KB0304_LapHoaDonSanPham [ 1 ] 175500
+Base KB10 dbo.usp_KB10_Base [ 1 ] 1
+Base KB03 dbo.usp_KB03_Base [ 1 ] THANH_CONG
+Base KB03 dbo.usp_KB03_Base [ 1 ] DA_THANH_TOAN
+Base KB04 dbo.usp_KB04_Base [ 1 ] THANH_CONG
+Opt KB01 dbo.usp_KB01_Opt [ 1 ] Đã ghi nhận
+Opt KB09 dbo.usp_KB09_Opt [ 1 ] Đã ghi nhận
+Opt KB02 dbo.usp_KB02_Opt [ 1 ] Đã đặt lịch
+Opt HD dbo.usp_KB0304_LapHoaDonSanPham [ 1 ] 175500
+Opt KB10 dbo.usp_KB10_Opt [ 1 ] 1
+Opt KB03 dbo.usp_KB03_Opt [ 1 ] THANH_CONG
+Opt KB03 dbo.usp_KB03_Opt [ 1 ] DA_THANH_TOAN
+Opt KB04 dbo.usp_KB04_Opt [ 1 ] HET_HANG
+PASS API KB01..KB10 Base + Opt
+PASS UI HD -> KB03 and KB04
+
+== npm test
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+
+== playwright test
+20 passed (37.1s)
+
+== Đối chiếu Base và Opt
+TỔNG KẾT KB05 doi_chieu: 85/85 ca PASS, 0 ca FAIL.
+KB06: 32/32 ca PASS, 0 ca FAIL.
+KB07: 20/20 ca PASS, 0 ca FAIL.
+KB01, KB02, KB09: 64/64 ca PASS
+KB10: SoHoiVienLech = 0
