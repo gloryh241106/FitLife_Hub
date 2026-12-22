@@ -1,28 +1,20 @@
-# Thùy – KB03/KB04: tình trạng và thứ tự làm tiếp
+# Mai Phương Thùy · Bàn giao KB03, KB04 ngày 22/12/2026
 
-Đối chiếu danh sách thiếu do người thực hiện cung cấp ngày 19/12/2026. Trạng thái phản ánh file/bằng chứng đang có trong workspace, không tự đánh dấu đã merge hoặc nghiệm thu trên máy khác.
+**Gửi leader trước** [CSV tổng hợp P3.16](../ket_qua_do/KB03/P3.16_KB03.csv) và [chương giải pháp P5.06](../bao_cao/P5.06_giai_phap_ket_qua_KB03_04.md). Ở 2, 10, 20, 40 phiên, Opt đạt lần lượt 450,9035 / 408,189 / 451,577 / 289,5585 giao dịch thành công mỗi giây. Cả 16 lượt Warm của hai bản đều đúng 30 thành công, 10 hết hàng. Hai lượt mỗi cấu hình, khác ngày giữa Base và Opt.
 
-| Mục | Đã có | Còn cần làm |
-|---|---|---|
-| P4.01 – ưu tiên khung app | Express + React, Base/Opt, API/registry/component chung, mock và SQL adapter, npm lockfile, README, test API/browser | Review và chia sẻ code cho nhóm qua Git khi được yêu cầu; kiểm tra trên máy thành viên |
-| P4.02 – màn hình/proc/tham số | Bảng riêng KB03/KB04; giữ bảng Hoàng, chốt cơ chế Base/Opt trong tài liệu P4.01 | Nhóm gộp KB01/02/08/09/10 và các màn hình/job còn lại |
-| P3.05 – code KB03 | Base/Opt, index dùng chung, script tải, đối chiếu và tổng hợp Markdown | Chạy Opt và review số đo trước/sau; code KB03 hiện chưa commit/push trong phiên này |
-| P2.09/P3.13 – đo KB03 | Base: 8 lượt Warm ở 2/10/20/40 phiên, log + 360 request gồm lượt thử được kiểm tra | Opt cùng điều kiện; ca deadlock/rollback và giữ bằng chứng thật; không gọi Base KB03 là lỗi bán vượt tồn vì cả hai bản đã bảo vệ tồn |
-| P3.04 – đúng đắn KB04 | Base bán 2 khi tồn 1, FAIL; Opt 1 thành công/1 hết hàng, PASS, đủ 6 ảnh | Bổ sung IO/TIME và Actual Plan theo yêu cầu nhóm |
-| P3.18/P3.19 | Chưa có bộ số đo phương án thay thế của Thùy | So sánh phương án khóa thay thế; đối chiếu Base=Opt trên ca tuần tự hợp lệ, còn ca Base cố ý lỗi KB04 phải so với bất biến chuẩn, không ép Opt tái tạo kết quả sai |
-| P4.05/P4.07 | Form KB03/KB04, danh mục sản phẩm/tồn kho, hợp đồng API; báo cáo KB05–08/10 đã đăng ký | Lập hóa đơn, tải đồng thời trên UI nếu cần; kết nối SQL thật; ghép màn hình của các bạn và nghiệm thu toàn app |
-| P5.03 – cài CSDL/sinh dữ liệu | DDL/CSV và hướng dẫn nhóm có sẵn | Viết chương mô tả từ nguồn hiện có, phiên bản/seed/quy mô/thứ tự nạp và kiểm chứng; không đổi dữ liệu để làm báo cáo |
-| P3.17/P5.06 – giải pháp | Báo cáo KB04 và Base KB03 có số liệu thật | Chương giải pháp KB03/04, phần Opt/giới hạn/phương án thay thế sau khi đo |
-| Thiết kế vật lý các bảng được giao | DDL và index nghiệp vụ trong repo | Gom bảng trường/kiểu/ràng buộc/index/chi phí, đối chiếu tài liệu nhóm; không tự thêm index trước Baseline |
-| P5.12 – đóng gói/README | app/README có npm ci/dev/build/start và .env.example | Chạy trên máy khác, lưu log, hoàn thiện source + README toàn bộ; không coi local test là nghiệm thu máy khác |
+| Công việc | Bằng chứng và phạm vi |
+|---|---|
+| P3.05 | [Từng lượt KB03](../ket_qua_do/KB03/KB03_AVR.md), [CSV và terminal](../evidence/P3.05_KB03/README.md) |
+| P2.09, P3.13, P3.04 | [32 bộ IO/TIME và 186 Actual Plan](../evidence/KB0304_IO/IO_TIME.csv), [6 ảnh tranh chấp KB04](../ket_qua_do/KB04/KB04_AVR.md) |
+| P3.18, P3.19 | [Đối chứng chỉ mục, khóa và tính đúng đắn](../ket_qua_do/KB03/KB0304_PA_thay_the.md), gồm retry chủ động và rollback |
+| P2.03, P2.07 | [Kiểu dữ liệu, khóa, CHECK, chi phí chỉ mục và dữ liệu](../thiet_ke/P2.03_P2.07_san_pham_ton_kho_hoa_don.md) |
+| P4.05, P4.07 | [Ba ảnh SQL và nhật ký gọi đủ 10 kịch bản Base/Opt](../evidence/P4.07/README.md). Đây là kiểm thử tích hợp trên máy Thùy |
+| P5.03 | [Cài CSDL và sinh dữ liệu](../bao_cao/P5.03_cai_dat_sinh_du_lieu.md). Đã dựng lại từ CSV, thiếu mã sinh gốc để tái sinh từ seed |
+| P5.06 | [Giải pháp, số đo, kết luận và giới hạn](../bao_cao/P5.06_giai_phap_ket_qua_KB03_04.md) |
+| P5.12 | [Cách cài và bàn giao qua Git](../bao_cao/P5.12_cai_dat_va_ban_giao.md). Đã thử trên bản sao sạch cùng máy, chờ máy thứ hai |
 
-## Làm ngay sau khung
+## Những bước nhóm cần xác nhận
 
-1. Chạy thử UI mock bằng `cd app`, `npm ci`, `npm run dev`; các bạn có thể ghép màn hình theo [P4.01](P4.01_khung_ung_dung.md) ngay, không phụ thuộc số đo Opt.
-2. P3.05 đã lưu xong Base: trong SSMS mở `sql/solutions/KB03_02_index.sql`, chạy và giữ Messages. Chạy `KB03_truoc_khi_do.sql` để ghi cấu hình sau index. Không chạy lại Base với nhãn trước index sau bước này.
-3. Chạy bốn cấu hình Opt, lưu CSV và terminal để tổng hợp giống Base. Hướng dẫn cụ thể ở [KB03](../ket_qua_do/KB03/README.md). Không cần chụp từng bảng terminal; giữ TXT/CSV/Markdown.
-4. Sau khi có Opt, làm IO/TIME/plan, kiểm thử lỗi và phương án thay thế; cuối cùng cập nhật kết luận và tài liệu đóng gói.
-
-## Quy tắc đối chiếu P3.19
-
-Không áp dụng “Opt = Base” máy móc cho KB04 Base cố ý sai: trên hai phiên tồn 1, Base bán vượt tồn phải FAIL, Opt phải đúng theo LG35. Đối chiếu bằng nhau áp dụng ca chạy tuần tự, đủ tồn và cùng tham số khi cả hai bản thực hiện nghiệp vụ hợp lệ, sau khi khôi phục cùng điều kiện đầu. Trường hợp cạnh tranh so sánh số giao dịch chấp nhận, bất biến tồn và ảnh hưởng doanh thu/Loyalty với kỳ vọng chuẩn.
+1. Nhờ một thành viên lấy đúng commit qua Git và chạy theo P5.12 trên máy khác, lưu log và xác nhận chéo. Nếu cần ảnh sơ đồ SSMS, mở bốn file .sqlplan chỉ rõ trong P5.12 rồi chụp. Không đo lại Base trên CSDL đã có chỉ mục.
+2. Đối chiếu số liệu với báo cáo tổng. KB04 Base cố ý sai ở hai phiên nên so theo LG35. Khi tuần tự, cả hai bản phải khớp.
+3. Chuyển bằng chứng lên Drive của nhóm và gửi mã qua quy trình review khi sẵn sàng. Tài liệu này ghi kết quả cục bộ, chưa xác nhận merge, cập nhật sheet hay nộp bài.

@@ -1,0 +1,113 @@
+﻿
+KB   DonThanhCong TonCuoi DoanhThu DiemDaLuu KetQua
+--   ------------ ------- -------- --------- ------
+KB03           30       0  4800000        30 PASS  
+
+
+Warmup hoàn tất; dữ liệu sẽ được reset, lượt này không tính vào kết quả.
+
+KB   DonThanhCong TonCuoi DoanhThu DiemDaLuu KetQua
+--   ------------ ------- -------- --------- ------
+KB03           30       0  4800000        30 PASS  
+
+
+
+
+BatchId           : 7bb47ce08be445f185866053e51fbc14
+RecordedAtUtc     : 2026-12-22T09:33:19.0868218Z
+KB                : KB03
+Version           : Opt
+Run               : 1
+Sessions          : 20
+Requests          : 40
+InitialStock      : 30
+ProductPairs      : 1
+Cache             : Warm
+DelayMs           : 0
+Success           : 30
+SoldOut           : 10
+Errors            : 0
+ElapsedMs         : 77.046
+SuccessPerSecond  : 389.377
+RequestsPerSecond : 519.169
+P50Ms             : 20.559
+P95Ms             : 29.452
+LockWaitMs        : 629
+Deadlocks         : 0
+Retries           : 0
+FinalStock        : 0
+Revenue           : 4800000
+Loyalty           : 30
+Check             : PASS
+Server            : LAPTOP-M27287RA
+Database          : CSDLNC_FITLIFE_HUB
+SqlVersion        : 17.0.1000.7
+SnapshotIsolation : ON
+RCSI              : False
+CoveringIndex     : 1
+InvoiceRows       : 72042
+DetailRows        : 129642
+IndexNames        : CHITIET_HOADON.PK_CHITIET_HOADON; CHITIET_HOADON.UX_CHITIET_HOADON_MaHoaDon_MaGoi; 
+                    CHITIET_HOADON.UX_CHITIET_HOADON_MaHoaDon_MaSP; CHITIET_HOADON.IX_CHITIET_HOADON_MaHoaDon; 
+                    TONKHO.PK_TONKHO; HOIVIEN.PK_HOIVIEN; HOIVIEN.UQ_HOIVIEN_CCCD; HOADON.PK_HOADON; 
+                    HOADON.UX_HOADON_NguonThanhToan
+
+
+
+
+KB   DonThanhCong TonCuoi DoanhThu DiemDaLuu KetQua
+--   ------------ ------- -------- --------- ------
+KB03           30       0  4800000        30 PASS  
+
+
+
+
+BatchId           : 7bb47ce08be445f185866053e51fbc14
+RecordedAtUtc     : 2026-12-22T09:33:19.9775649Z
+KB                : KB03
+Version           : Opt
+Run               : 2
+Sessions          : 20
+Requests          : 40
+InitialStock      : 30
+ProductPairs      : 1
+Cache             : Warm
+DelayMs           : 0
+Success           : 30
+SoldOut           : 10
+Errors            : 0
+ElapsedMs         : 58.391
+SuccessPerSecond  : 513.777
+RequestsPerSecond : 685.036
+P50Ms             : 14.561
+P95Ms             : 19.058
+LockWaitMs        : 438
+Deadlocks         : 0
+Retries           : 0
+FinalStock        : 0
+Revenue           : 4800000
+Loyalty           : 30
+Check             : PASS
+Server            : LAPTOP-M27287RA
+Database          : CSDLNC_FITLIFE_HUB
+SqlVersion        : 17.0.1000.7
+SnapshotIsolation : ON
+RCSI              : False
+CoveringIndex     : 1
+InvoiceRows       : 72042
+DetailRows        : 129642
+IndexNames        : CHITIET_HOADON.PK_CHITIET_HOADON; CHITIET_HOADON.UX_CHITIET_HOADON_MaHoaDon_MaGoi; 
+                    CHITIET_HOADON.UX_CHITIET_HOADON_MaHoaDon_MaSP; CHITIET_HOADON.IX_CHITIET_HOADON_MaHoaDon; 
+                    TONKHO.PK_TONKHO; HOIVIEN.PK_HOIVIEN; HOIVIEN.UQ_HOIVIEN_CCCD; HOADON.PK_HOADON; 
+                    HOADON.UX_HOADON_NguonThanhToan
+
+
+
+
+Run Success SoldOut Errors SuccessPerSecond  P50Ms  P95Ms LockWaitMs Deadlocks Retries
+--- ------- ------- ------ ----------------  -----  ----- ---------- --------- -------
+  1      30      10      0          389.377 20.559 29.452        629         0       0
+  2      30      10      0          513.777 14.561 19.058        438         0       0
+
+
+Đã lưu docs\evidence\P3.05_KB03\Opt\CSV\KB03_Opt_20sessions_1pairs_Warm_20261222_163320_229_summary.csv, _requests.csv và _average.csv (trung bình các lượt).

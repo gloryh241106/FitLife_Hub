@@ -35,7 +35,7 @@ export function createSqlAdapter(config) {
     return poolPromise;
   }
   function input(request, field, value) {
-    const types = { bigint: () => sql.BigInt, int: () => sql.Int, money: () => sql.Decimal(19, 0), date: () => sql.Date, datetime: () => sql.DateTime2(0), varchar: () => sql.VarChar(field.length), nvarchar: () => sql.NVarChar(field.length) };
+    const types = { bigint: () => sql.BigInt, int: () => sql.Int, money: () => sql.Decimal(19, 0), percent: () => sql.Decimal(5, 2), date: () => sql.Date, datetime: () => sql.DateTime2(0), varchar: () => sql.VarChar(field.length), nvarchar: () => sql.NVarChar(field.length) };
     return request.input(field.name, types[field.type](), value !== null && ['date', 'datetime'].includes(field.type) ? sqlDate(value) : value);
   }
   function toTable(recordset) {
@@ -52,6 +52,13 @@ export function createSqlAdapter(config) {
       const connection = await pool();
       const request = connection.request();
       for (const field of scenario.fields) input(request, field, params[field.name]);
+      if (scenario.id === 'HD') {
+        const result = await request.query(`EXEC dbo.usp_KB0304_LapHoaDonSanPham
+          @MaHoaDon,@MaChiTiet,@MaHoiVien,@MaNhanVienLap,@MaCN,@MaSP,@SoLuong,@DonGia,@TyLeGiamGia,@NgayLap;
+          SELECT CONVERT(varchar(20),MaHoaDon) AS MaHoaDon, KetQuaThanhToan,
+            dbo.fn_ThanhTienHoaDon(MaHoaDon) AS ThanhTien FROM dbo.HOADON WHERE MaHoaDon=@MaHoaDon;`);
+        return result.recordsets.map(toTable);
+      }
       const result = await request.execute(scenario.procedures[mode]);
       return (result.recordsets || []).map(toTable);
     },

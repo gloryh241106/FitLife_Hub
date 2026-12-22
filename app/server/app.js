@@ -25,7 +25,7 @@ export function createApp({ config, adapter }) {
   app.use(express.json({ limit: '32kb' }));
   const meta = () => ({ dataMode: config.mode, writesEnabled: config.mode === 'mock' || config.allowWrites });
   app.get('/api/health', async (_req, res) => res.json({ data: { ...meta(), ...await adapter.health() } }));
-  app.get('/api/scenarios', (_req, res) => res.json({ data: publicScenarios(), meta: meta() }));
+  app.get('/api/scenarios', (_req, res) => res.json({ data: publicScenarios(), invoice: findScenario('HD'), meta: meta() }));
   app.get('/api/catalog', async (req, res) => {
     const query = catalogQuery(req.query);
     res.json({ data: { ...await adapter.catalog(query), edit: editableCatalogs[query.kind] || null }, meta: meta() });

@@ -10,6 +10,12 @@ Giai đoạn 2: thiết kế mức vật lý (index, partition, stored procedure
 - **Kết quả đo** (`.sqlplan`, `.rpt`, `_AVR.md`): nộp vào Drive `CSDLNC/PHASE 2/Measurement_Result` theo file "Quy trình đo chung"
 - **Quy ước đặt tên và quy tắc Git:** xem [CONVENTION.md](CONVENTION.md) trước khi bắt đầu làm
 
+## Bàn giao ngày 22/12/2026
+
+- [Mở demo SQL, cài trên máy khác và bàn giao qua Git](docs/bao_cao/P5.12_cai_dat_va_ban_giao.md)
+- [CSV so sánh KB03 cho P3.16](docs/ket_qua_do/KB03/P3.16_KB03.csv) và [báo cáo KB03/KB04](docs/bao_cao/P5.06_giai_phap_ket_qua_KB03_04.md)
+- [Thiết kế vật lý](docs/thiet_ke/P2.03_P2.07_san_pham_ton_kho_hoa_don.md), [cài và nạp dữ liệu](docs/bao_cao/P5.03_cai_dat_sinh_du_lieu.md), [ảnh ứng dụng và kiểm thử SQL](docs/evidence/P4.07/README.md)
+
 ## Thành viên
 
 | Thành viên | MSSV | Kịch bản |
@@ -30,7 +36,7 @@ sql/
   tests/       Kiểm tra DDL, kiểm tra dữ liệu, đối chiếu kết quả, kịch bản chạy đồng thời
 app/           Khung Express + React, API/registry Base–Opt, danh mục và component dùng chung; xem app/README.md
 docs/evidence/ Bằng chứng KB03/KB04 (TXT/CSV/Markdown/ảnh) và kiểm thử giao diện P4.01
-docs/ket_qua_do/ Kết quả KB05–KB10, ảnh đối chiếu KB04 và TXT/CSV/Markdown Base KB03; Opt KB03 chờ đo
+docs/ket_qua_do/ Kết quả KB01–KB10, gồm bảng đối chiếu Base và Opt KB03, KB04
 ```
 
 ### sql/ddl: tạo bảng
@@ -59,9 +65,9 @@ Mỗi kịch bản có hai file:
 - `KBxx_01_proc.sql`: hai thủ tục cùng tham số, `usp_KBxx_Base` (không giải pháp) và `usp_KBxx_Opt` (có giải pháp). Chưa tạo chỉ mục.
 - `KBxx_02_index.sql`: chỉ mục (và cấu hình khác nếu có) của giải pháp. **Chỉ chạy sau khi đã đo xong Base.**
 
-Hiện có giải pháp KB03/KB04 (thanh toán sản phẩm/tồn kho), KB05–KB07 (báo cáo), KB08 (SNAPSHOT chống phantom read khi báo cáo doanh thu) và KB10 (cộng gia tăng Loyalty). Các kịch bản khác thêm vào cùng thư mục theo quy ước nhóm.
+Hiện có giải pháp KB01/02/09 (check-in và lịch PT), KB03/KB04 (thanh toán sản phẩm/tồn kho), KB05–KB07 (báo cáo), KB08 (SNAPSHOT chống phantom read khi báo cáo doanh thu) và KB10 (cộng gia tăng Loyalty). Các kịch bản khác thêm vào cùng thư mục theo quy ước nhóm.
 
-P3.05–KB03 có procedure Base/Opt, index phủ dùng chung KB08/KB10 và driver tải 2/10/20/40 phiên. Xem [hướng dẫn KB03](docs/ket_qua_do/KB03/README.md) để cài procedure, đo Base trước index, chạy Opt, tổng hợp CSV thành Markdown và thu bằng chứng. KB03 dùng lại core thanh toán và helper fixture của P3.04; Base đã có log thực tế ngày 19/12/2026, Opt chờ đo. [KB04](docs/ket_qua_do/KB04/README.md) đã có báo cáo và 6 ảnh kiểm chứng Base/Opt.
+P3.05–KB03 có procedure Base/Opt, index phủ dùng chung KB08/KB10 và driver tải 2/10/20/40 phiên. Xem [hướng dẫn KB03](docs/ket_qua_do/KB03/README.md) để cài procedure, đo Base trước index, chạy Opt, tổng hợp CSV thành Markdown và thu bằng chứng. KB03 dùng lại core thanh toán và helper fixture của P3.04; Base có log ngày 19/12/2026 và Opt ngày 22/12/2026. [KB04](docs/ket_qua_do/KB04/README.md) đã có báo cáo và 6 ảnh kiểm chứng Base/Opt.
 
 ### app: khung dùng chung P4.01
 

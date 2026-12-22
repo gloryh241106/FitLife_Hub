@@ -20,6 +20,24 @@ async function withApi(config, adapter, action) {
   finally { await new Promise(resolve => server.close(resolve)); }
 }
 
+test('P4.05: invoice requires new ids, validates discounts, respects write lock and rounds per line', async () => {
+  const body = runBody('HD');
+  Object.assign(body.params, { MaHoaDon: '930050123', MaChiTiet: '930050124', DonGia: 101, TyLeGiamGia: '12.50' });
+  const route = '/scenarios/HD/run';
+  await withApi(readConfig({}), createMockAdapter(), async request => {
+    const result = await request(route, body);
+    assert.equal(result.body.data.tables[0].rows[0].ThanhTien, 88);
+    assert.equal(result.body.meta.procedure, 'dbo.usp_KB0304_LapHoaDonSanPham');
+    for (const bad of [{ MaHoaDon: '' }, { MaChiTiet: '930040001' }, { SoLuong: 0 },
+      { TyLeGiamGia: '100.01' }, { TyLeGiamGia: '1.001' }, { DonGia: -1 }, { SoLuong: 1e9, DonGia: 1e9 }]) {
+      assert.equal((await request(route, { ...body, params: { ...body.params, ...bad } })).status, 400);
+    }
+  });
+  await withApi(readConfig({ DATA_MODE: 'sql' }), createMockAdapter(), async request => {
+    assert.equal((await request(route, { ...body, confirmWrite: true })).status, 403);
+  });
+});
+
 test('default config uses mock and disables real database writes', () => {
   const config = readConfig({});
   assert.equal(config.mode, 'mock'); assert.equal(config.allowWrites, false);

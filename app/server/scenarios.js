@@ -63,5 +63,24 @@ export const scenarios = [
     procedures: { Base: 'dbo.usp_KB10_Base', Opt: 'dbo.usp_KB10_Opt' }, fields: payment('KB04').filter(f => !['SoTienThanhToan', 'DoTreMs'].includes(f.name)) },
 ];
 
-export function findScenario(id) { return scenarios.find(item => item.id === id); }
+// CN06 is shared by KB03 and KB04 and has a single implementation.
+const invoice = {
+  id: 'HD', title: 'Lập hóa đơn', owner: 'Thùy', status: 'ready', writes: true,
+  description: 'Lập hóa đơn cho một sản phẩm. Tồn kho chỉ thay đổi khi thanh toán.',
+  note: 'Dùng mã hóa đơn và mã chi tiết mới. Kiểm tra giá bán và tỷ lệ giảm trước khi lập.',
+  procedures: { Base: 'dbo.usp_KB0304_LapHoaDonSanPham', Opt: 'dbo.usp_KB0304_LapHoaDonSanPham' },
+  fields: [
+    field('MaHoaDon', 'Mã hóa đơn mới', 'bigint', ''),
+    field('MaChiTiet', 'Mã chi tiết mới', 'bigint', ''),
+    field('MaHoiVien', 'Mã hội viên', 'bigint', '60101'),
+    field('MaNhanVienLap', 'Nhân viên lập', 'varchar', 'NV004', { length: 20 }),
+    field('MaCN', 'Mã chi nhánh', 'varchar', 'CN01', { length: 20 }),
+    field('MaSP', 'Mã sản phẩm', 'varchar', 'SP01', { length: 20 }),
+    field('SoLuong', 'Số lượng', 'int', 1, { min: 1 }),
+    field('DonGia', 'Đơn giá (đồng)', 'money', 200000),
+    field('TyLeGiamGia', 'Giảm giá (%)', 'percent', 20, { min: 0, max: 100 }),
+    field('NgayLap', 'Ngày lập', 'datetime', '2026-12-01T09:00:00'),
+  ],
+};
+export function findScenario(id) { return id === invoice.id ? invoice : scenarios.find(item => item.id === id); }
 export function publicScenarios() { return scenarios.map(({ procedures, ...item }) => ({ ...item, procedures: procedures || null })); }

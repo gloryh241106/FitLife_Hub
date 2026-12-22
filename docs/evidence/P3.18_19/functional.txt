@@ -1,0 +1,56 @@
+﻿Changed database context to 'CSDLNC_FITLIFE_HUB'.
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 2 1 930030001 930030002 1
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+1 THANH_CONG 0
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+0 DA_THANH_TOAN 0
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+0 HET_HANG 0
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB03 1 1 1 0 0 160000 1 1 160000 PASS
+PhienBan KetQua
+-------- ------
+Base PASS gửi lặp, hết hàng, doanh thu và Loyalty
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 2 1 930030001 930030002 1
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+1 THANH_CONG 0
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+0 DA_THANH_TOAN 0
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+0 HET_HANG 0
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB03 1 1 1 0 0 160000 1 1 160000 PASS
+PhienBan KetQua
+-------- ------
+Opt PASS gửi lặp, hết hàng, doanh thu và Loyalty
+KetQua
+------
+PASS nguồn trùng trên hóa đơn khác
+KetQua
+------
+PASS sai số tiền
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB03 1 1 1 0 0 160000 1 1 160000 PASS
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 2 1 930030001 930030002 1
+KetQua
+------
+PASS rollback sau giảm tồn khi Loyalty lỗi
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 40 30 930030001 930030040 1
+PASS tất cả ca chức năng KB03. Chưa phải kết quả tải đồng thời.

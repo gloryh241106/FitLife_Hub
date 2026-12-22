@@ -1,0 +1,26 @@
+﻿
+> fitlife-hub-demo@0.1.0 test
+> node --test server/tests/*.test.js
+
+✔ P4.05: invoice requires new ids, validates discounts, respects write lock and rounds per line (222.9431ms)
+✔ default config uses mock and disables real database writes (0.7997ms)
+✔ mock API lists all ten integration points and runs Base/Opt with identical columns (36.8823ms)
+✔ API rejects unknown parameters, invalid money, bigint rounding and invalid dates (30.9692ms)
+✔ BIGINT string is preserved and optional parameters become null (0.4982ms)
+✔ real write requires both server opt-in and request confirmation (27.1252ms)
+✔ same in-flight invoice is not executed twice and cross-origin browser request is rejected (15.803ms)
+✔ check-ins with different ids run at the same time (KB09 needs two sessions) (11.5933ms)
+✔ multiple recordsets, empty table columns, and business errors survive API boundary (21.0293ms)
+✔ catalog paging and search are read-only, errors never return a connection string (27.5313ms)
+✔ branch and employee catalogs support insert, update, delete with validation (45.7409ms)
+✔ catalog writes are locked in SQL mode by default (9.0641ms)
+✔ P4.04: hồ sơ hội viên thêm, sửa, xóa; điểm, chi tiêu và hạng không nhận từ client (35.4908ms)
+✔ P4.04: KB08 và KB10 đăng ký đúng thủ tục Base/Opt và tham số theo chữ ký SQL (0.6638ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1021.9154

@@ -3,6 +3,7 @@ GO
 /* Chỉ vùng demo KB03, không reset KB04. Chạy riêng, ngoài các phiên tải.
    Sai kỳ vọng sẽ THROW. Không dùng kết quả file này làm số đo hiệu năng. */
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
 DECLARE @Ban VARCHAR(4)='Base',@SQL NVARCHAR(MAX);
 WHILE @Ban IS NOT NULL
 BEGIN

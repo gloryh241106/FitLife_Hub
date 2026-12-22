@@ -2,6 +2,10 @@
 
 Khung chạy chung cho nhóm: thanh điều hướng 10 kịch bản, Base/Opt, form tham số theo cấu hình, nhiều tập kết quả, lỗi nghiệp vụ và xuất JSON. Có trang sản phẩm/tồn kho chỉ đọc và trang chi nhánh/nhân sự thêm, sửa, xóa được. Không cần database để tích hợp giao diện.
 
+## Lập hóa đơn và chạy SQL thật
+
+Xem [cách cài, mở demo và chọn mã thử](../docs/bao_cao/P5.12_cai_dat_va_ban_giao.md) và [ảnh SQL thật](../docs/evidence/P4.07/README.md). Mục **Lập hóa đơn** dùng POST /api/scenarios/HD/run. Nhập hai mã mới và giá bán, xác nhận để lập đơn nháp rồi chọn KB03 hoặc KB04. Hệ thống chuyển mã, tiền, nguồn và ngày sang mẫu thanh toán. Người dùng kiểm tra và xác nhận lần nữa để ghi nhận giao dịch. Thuế và cổng thanh toán thực nằm ngoài phạm vi mô phỏng. Bộ kiểm thử nhiều phiên dùng script riêng.
+
 ## Chạy nhanh
 
 Node trên máy cần phù hợp `engines` trong package.json (đã thử bằng Node 26.13.1, npm 11.20.0). Từ thư mục dự án mở CMD:
@@ -111,7 +115,7 @@ Khung không tự import dữ liệu, cài DDL, tạo procedure/index, chạy fi
 
 ```bat
 copy .env.example .env
-npm install msnodesqlv8
+npm install --no-save msnodesqlv8@6.3.1
 ```
 
 Sửa `.env` (chỉ trên máy mình):

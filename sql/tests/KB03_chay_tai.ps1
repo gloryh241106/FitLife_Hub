@@ -14,7 +14,7 @@
     [string]$Server = 'localhost',
     [string]$Database = 'CSDLNC_FITLIFE_HUB',
     [string]$ConnectionString = $env:FITLIFE_SQL_CONNECTION_STRING,
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot '../../docs/ket_qua_do/KB03')
+    [string]$OutputDirectory
 )
 
 # Windows PowerShell 5.1 / PowerShell 7, System.Data.SqlClient; không cần module SqlServer.
@@ -30,6 +30,7 @@ if ($Cache -eq 'Cold' -and -not $AllowInstanceCacheFlush) {
     throw 'Cold cần -AllowInstanceCacheFlush và instance test riêng: DROPCLEANBUFFERS ảnh hưởng toàn instance.'
 }
 if ($RequireNoCoveringIndex -and $Version -ne 'Base') { throw 'RequireNoCoveringIndex chỉ dùng cho phép đo Base trước index.' }
+if (!$OutputDirectory) { $OutputDirectory = Join-Path $PSScriptRoot '../../docs/ket_qua_do/KB03' }
 Add-Type -AssemblyName System.Data
 if ([string]::IsNullOrWhiteSpace($ConnectionString)) {
     $builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder

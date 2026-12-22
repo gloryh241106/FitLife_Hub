@@ -1,0 +1,41 @@
+﻿New demo database FitLifeHub_Demo_P407
+ddl/01_ddl_danhmuc.sql
+ddl/02_ddl_nhanvien.sql
+ddl/03_ddl_hoivien.sql
+ddl/04_ddl_hoadon.sql
+ddl/05_ddl_quyen_goi.sql
+ddl/06_ddl_lichhen_checkin.sql
+CHINHANH 12
+DICHVU 10
+CUNGCAP_DICHVU 100
+GOIDICHVU 24
+GOI_DICHVU 40
+SANPHAM 40
+TONKHO 480
+NHANVIEN 168
+LICHSU_CONGTAC 240
+HOIVIEN 70000
+HOADON 72000
+CHITIET_HOADON 129600
+DIEUKIEN_CAPGOI 60000
+SOHUU_GOI 60000
+QUYEN_DICHVU 90000
+LICHHEN 72000
+CHECKIN 750000
+tests/03_P207_DoiChieu_KB01_KB07.sql
+solutions/KB10_01_proc.sql
+solutions/KB08_01_proc.sql
+solutions/KB03_00_lap_hoa_don.sql
+solutions/KB04_01_proc.sql
+solutions/KB03_01_proc.sql
+solutions/KB01_01_proc.sql
+solutions/KB02_01_proc.sql
+baseline/KB05_01_proc_base.sql
+baseline/KB06_01_proc_base.sql
+baseline/KB07_01_proc_base.sql
+solutions/KB05_02_proc_opt.sql
+solutions/KB06_03_proc_opt.sql
+solutions/KB07_02_proc_opt.sql
+solutions/KB03_02_index.sql
+tests/KB03_KB04_fixture.sql
+READY SQL_DATABASE=FitLifeHub_Demo_P407

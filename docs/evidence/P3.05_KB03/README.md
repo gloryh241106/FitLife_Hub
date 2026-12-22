@@ -10,7 +10,7 @@
 - [Biên bản kiểm tra kết quả](Base/P305_Base_KiemTra.json) và [manifest SHA-256](Base/manifest.json).
 - [Báo cáo P3.05 đang cập nhật](../../ket_qua_do/KB03/KB03_AVR.md) và [bảng tổng hợp tự động](../../ket_qua_do/KB03/KB03_TONG_HOP.md).
 
-Phần lưu bằng chứng này chỉ đọc kết quả có sẵn, không kết nối SQL Server. Lượt Warm có một warmup mỗi cấu hình, không tính warmup vào 8 lượt đo. Lượt thử AsIs được ghi riêng. Chưa có kết quả Opt.
+Phần xử lý Base ngày 19/12 chỉ đọc kết quả có sẵn. Lượt Warm có một warmup mỗi cấu hình, không tính warmup vào 8 lượt đo. Lượt thử AsIs được ghi riêng. Ngày 22/12 đã bổ sung [12 CSV Opt](Opt/CSV/), [terminal từng cấu hình](Opt/), [trạng thái trước](Before.txt), [kết quả tạo index](Opt/Index.txt) và [trạng thái sau](Opt/After.txt). 8 lượt Opt đều PASS. [Bảng P3.16](../../ket_qua_do/KB03/P3.16_KB03.csv) chỉ lấy 16 lượt Warm, không gồm lượt thử AsIs và thí nghiệm bổ sung.
 
 ## Thu kết quả tiếp theo bằng văn bản
 

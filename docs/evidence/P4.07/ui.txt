@@ -1,0 +1,7 @@
+﻿2026-12-22T09:42:38.444Z FitLifeHub_Demo_P407 17.0.1000.7
+products 44
+stock 484
+employees 169
+branches 13
+members 70042
+PASS UI HD -> KB03 and KB04
