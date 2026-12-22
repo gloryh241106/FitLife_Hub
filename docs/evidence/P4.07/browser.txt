@@ -1,0 +1,43 @@
+﻿
+> fitlife-hub-demo@0.1.0 test:ui
+> npm run build && playwright test
+
+
+> fitlife-hub-demo@0.1.0 build
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.68 kB │ gzip:  0.43 kB
+dist/assets/index-DuxCmCI2.css   31.21 kB │ gzip:  7.96 kB
+dist/assets/index-DY_MrmcL.js   248.48 kB │ gzip: 78.66 kB
+
+✓ built in 458ms
+
+Running 20 tests using 1 worker
+
+  ok  1 tests\catalog.spec.js:3:1 › branch and staff catalog: add, edit, search, delete (3.5s)
+  ok  2 tests\catalog.spec.js:26:1 › catalog form fits mobile viewport (843ms)
+  ok  3 tests\catalog.spec.js:34:1 › member screen (P4.04): add, edit, search, delete; loyalty columns are read-only (1.6s)
+  ok  4 tests\catalog.spec.js:59:1 › KB08 and KB10 run in Base and Opt with the same parameters (1.7s)
+  ok  5 tests\controls.spec.js:23:1 › theme and Base/Opt highlights slide through intermediate positions, including rapid changes (1.5s)
+  ok  6 tests\controls.spec.js:46:1 › sidebar hover and pointer clicks near its lower edge never create a horizontal scrollbar (3.9s)
+  ok  7 tests\controls.spec.js:79:1 › sliding highlights respect reduced motion and align after mobile resizing (1.2s)
+  ok  8 tests\invoice.spec.js:3:1 › P4.05: draft transfers invoice, amount and source to KB04 without auto-payment (1.2s)
+  ok  9 tests\shell.spec.js:6:1 › desktop: Base/Opt form, export, multiple result sets, check-in and catalog (2.9s)
+  ok 10 tests\shell.spec.js:43:1 › mobile: menu navigation, form and result fit viewport without horizontal page overflow (1.5s)
+  ok 11 tests\themes.spec.js:13:1 › theme choice preserves form, result and Base/Opt; persists across reloads (6.3s)
+  ok 12 tests\themes.spec.js:58:3 › pink: mobile controls, catalog and results stay usable without page overflow (2.1s)
+  ok 13 tests\themes.spec.js:58:3 › honey: mobile controls, catalog and results stay usable without page overflow (2.0s)
+  ok 14 tests\themes.spec.js:58:3 › blue: mobile controls, catalog and results stay usable without page overflow (2.1s)
+  ok 15 tests\themes.spec.js:58:3 › green: mobile controls, catalog and results stay usable without page overflow (2.1s)
+  ok 16 tests\themes.spec.js:91:1 › reduced motion disables twinkling and floating; theme works without localStorage (888ms)
+  ok 17 tests\themes.spec.js:114:3 › pink: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (5.1s)
+  ok 18 tests\themes.spec.js:114:3 › honey: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (4.4s)
+  ok 19 tests\themes.spec.js:114:3 › blue: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (4.7s)
+  ok 20 tests\themes.spec.js:114:3 › green: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (4.6s)
+
+  20 passed (58.6s)

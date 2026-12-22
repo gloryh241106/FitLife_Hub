@@ -1,0 +1,32 @@
+﻿2026-12-22T09:39:35.521Z FitLifeHub_Demo_P407 17.0.1000.7
+products 44
+stock 484
+employees 169
+branches 13
+members 70042
+Base KB05 dbo.usp_KB05_Base [ 510 ] report
+Opt KB05 dbo.usp_KB05_Opt [ 510 ] report
+Base KB06 dbo.usp_KB06_Base [ 1 ] report
+Opt KB06 dbo.usp_KB06_Opt [ 1 ] report
+Base KB07 dbo.usp_KB07_Base [ 104, 0 ] report
+Opt KB07 dbo.usp_KB07_Opt [ 104, 0 ] report
+Base KB08 dbo.usp_KB08_Base [ 1, 3 ] report
+Opt KB08 dbo.usp_KB08_Opt [ 1, 3 ] report
+Base KB01 dbo.usp_KB01_Base [ 1 ] Đã ghi nhận
+Base KB09 dbo.usp_KB09_Base [ 1 ] Đã ghi nhận
+Base KB02 dbo.usp_KB02_Base [ 1 ] Đã đặt lịch
+Base HD dbo.usp_KB0304_LapHoaDonSanPham [ 1 ] 175500
+Base KB10 dbo.usp_KB10_Base [ 1 ] 1
+Base KB03 dbo.usp_KB03_Base [ 1 ] THANH_CONG
+Base KB03 dbo.usp_KB03_Base [ 1 ] DA_THANH_TOAN
+Base KB04 dbo.usp_KB04_Base [ 1 ] THANH_CONG
+Opt KB01 dbo.usp_KB01_Opt [ 1 ] Đã ghi nhận
+Opt KB09 dbo.usp_KB09_Opt [ 1 ] Đã ghi nhận
+Opt KB02 dbo.usp_KB02_Opt [ 1 ] Đã đặt lịch
+Opt HD dbo.usp_KB0304_LapHoaDonSanPham [ 1 ] 175500
+Opt KB10 dbo.usp_KB10_Opt [ 1 ] 1
+Opt KB03 dbo.usp_KB03_Opt [ 1 ] THANH_CONG
+Opt KB03 dbo.usp_KB03_Opt [ 1 ] DA_THANH_TOAN
+Opt KB04 dbo.usp_KB04_Opt [ 1 ] HET_HANG
+PASS API KB01..KB10 Base + Opt
+PASS UI HD -> KB03 and KB04
