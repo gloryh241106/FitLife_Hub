@@ -1,0 +1,106 @@
+{
+  "task": "P3.05",
+  "scenario": "KB03",
+  "version": "Base",
+  "date_received": "2026-12-19",
+  "original_files_unmodified": true,
+  "source": "User-supplied terminal text and local driver CSV outputs",
+  "files": [
+    {
+      "file": "P305_Base_terminal_20261219.txt",
+      "kind": "original_user_terminal_text",
+      "bytes": 17695,
+      "sha256": "0447322f768d33b6e40d3b6aaddb0b0afde9c9f60904943fe769ac96b90efcd5"
+    },
+    {
+      "file": "CSV/KB03_Base_10sessions_1pairs_Warm_20261219_210018_901_summary.csv",
+      "kind": "original_driver_summary",
+      "bytes": 1507,
+      "sha256": "db378233ccdbf447ebfeaec015c07f85761471d595aabb83e78d6c2382578312"
+    },
+    {
+      "file": "CSV/KB03_Base_10sessions_1pairs_Warm_20261219_210018_901_requests.csv",
+      "kind": "original_driver_requests",
+      "bytes": 8836,
+      "sha256": "222b05fbd6bd063c51d5a48d78f1a5a1b86f603cea010cdcc9a7386d5296db5c"
+    },
+    {
+      "file": "CSV/KB03_Base_10sessions_1pairs_Warm_20261219_210018_901_average.csv",
+      "kind": "original_driver_average",
+      "bytes": 316,
+      "sha256": "72ec72505f62b4b8eaf268f5cfc47898253d1ca56c92d8e3b584e68f9a0eff25"
+    },
+    {
+      "file": "CSV/KB03_Base_20sessions_1pairs_Warm_20261219_210027_996_summary.csv",
+      "kind": "original_driver_summary",
+      "bytes": 1510,
+      "sha256": "34c13a75ba7353c2e22568b6eb74077859952145b17c3d91e0173578a8aecba5"
+    },
+    {
+      "file": "CSV/KB03_Base_20sessions_1pairs_Warm_20261219_210027_996_requests.csv",
+      "kind": "original_driver_requests",
+      "bytes": 8906,
+      "sha256": "2a9ce4c0aac8f53dfe1da6c8eb396d6894e5a432b260be33a7bba4d95fb3dcc3"
+    },
+    {
+      "file": "CSV/KB03_Base_20sessions_1pairs_Warm_20261219_210027_996_average.csv",
+      "kind": "original_driver_average",
+      "bytes": 316,
+      "sha256": "41374a1c5f16f77fba6120707ef217c521d4768aa2aca100262789700041e3d5"
+    },
+    {
+      "file": "CSV/KB03_Base_2sessions_1pairs_AsIs_20261219_205733_778_summary.csv",
+      "kind": "original_driver_summary",
+      "bytes": 954,
+      "sha256": "300d826e4d7fc64715a305c97b610acdf6322a21634d85d8dba9366ba1299ebe"
+    },
+    {
+      "file": "CSV/KB03_Base_2sessions_1pairs_AsIs_20261219_205733_778_requests.csv",
+      "kind": "original_driver_requests",
+      "bytes": 4498,
+      "sha256": "eecf143c5da0b5c8187abfeb3b8d0e439c25f7b5b625c0adbd55f8439efe9b7c"
+    },
+    {
+      "file": "CSV/KB03_Base_2sessions_1pairs_AsIs_20261219_205733_778_average.csv",
+      "kind": "original_driver_average",
+      "bytes": 311,
+      "sha256": "6962877e19e9f4f0d4145aa485d819d68a76361d4c2e8f880f8060e423ed2f2c"
+    },
+    {
+      "file": "CSV/KB03_Base_2sessions_1pairs_Warm_20261219_205944_048_summary.csv",
+      "kind": "original_driver_summary",
+      "bytes": 1502,
+      "sha256": "33eefb719312f55f62d8c75c13cf79b44cfa37b23b7b547933bb47241f066efe"
+    },
+    {
+      "file": "CSV/KB03_Base_2sessions_1pairs_Warm_20261219_205944_048_requests.csv",
+      "kind": "original_driver_requests",
+      "bytes": 8845,
+      "sha256": "32a2ded6a75dd0724046cedc34cb41d3e6621713315191a3f7ecdfa19d2cdaf9"
+    },
+    {
+      "file": "CSV/KB03_Base_2sessions_1pairs_Warm_20261219_205944_048_average.csv",
+      "kind": "original_driver_average",
+      "bytes": 312,
+      "sha256": "bd2a0e28b820ce408adf9722f5fb799a6d53c41e2295e8fcc72409fe90655651"
+    },
+    {
+      "file": "CSV/KB03_Base_40sessions_1pairs_Warm_20261219_210042_614_summary.csv",
+      "kind": "original_driver_summary",
+      "bytes": 1511,
+      "sha256": "2c92a4a80f4649fc4bc41646d131c2e3760d51edfb731fdb5063ea5b785a3453"
+    },
+    {
+      "file": "CSV/KB03_Base_40sessions_1pairs_Warm_20261219_210042_614_requests.csv",
+      "kind": "original_driver_requests",
+      "bytes": 9006,
+      "sha256": "7dfd3ec018e0eb232ea46cc892da72942b6e222d40d8a67ce2a6755cfb5679ec"
+    },
+    {
+      "file": "CSV/KB03_Base_40sessions_1pairs_Warm_20261219_210042_614_average.csv",
+      "kind": "original_driver_average",
+      "bytes": 318,
+      "sha256": "7101c59d235a10141e0db3b1671fd382d05d6fc9591f83688f61b86f9186d312"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+﻿Changed database context to 'CSDLNC_FITLIFE_HUB'.
+name is_disabled has_filter
+---- ----------- ----------
+IX_CHITIET_HOADON_MaHoaDon 0 0
+
+(1 rows affected)

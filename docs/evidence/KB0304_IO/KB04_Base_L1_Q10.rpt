@@ -1,0 +1,12 @@
+﻿SELECT MaSP,MaGoi,SoLuong,DonGia,TyLeGiamGia FROM dbo.CHITIET_HOADON WHERE MaHoaDon=930040001;
+
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+Table 'CHITIET_HOADON'. Scan count 1, logical reads 1078, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 12 ms.
+

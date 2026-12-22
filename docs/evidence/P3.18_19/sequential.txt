@@ -1,0 +1,50 @@
+﻿Changed database context to 'CSDLNC_FITLIFE_HUB'.
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 2 1 930030001 930030002 1
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+1 THANH_CONG 0
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB03 1 1 1 0 0 160000 1 1 160000 PASS
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 2 1 930030001 930030002 1
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+1 THANH_CONG 0
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB03 1 1 1 0 0 160000 1 1 160000 PASS
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB03 40 30 930030001 930030040 1
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB04 2 1 930040001 930040002 1
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+1 THANH_CONG 0
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB04 1 1 1 0 0 200000 2 2 200000 PASS
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB04 2 1 930040001 930040002 1
+DaApDung TrangThai SoLanThuLai
+-------- --------- -----------
+1 THANH_CONG 0
+KB TonBanDau DonThanhCong SoLuongDaBan TonCuoi ChenhLech DoanhThu DiemTuNguon DiemDaLuu ChiTieuDaLuu KetQua
+-- --------- ------------ ------------ ------- --------- -------- ----------- --------- ------------ ------
+KB04 1 1 1 0 0 200000 2 2 200000 PASS
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB04 2 1 930040001 930040002 1
+KB Version Stock Status SourceId PaidAt Method Revenue Points Spend
+-- ------- ----- ------ -------- ------ ------ ------- ------ -----
+KB03 Base 0 Thành công SEQ-KB03 2026-12-01 10:00:00 VNPay 160000 1 160000
+KB03 Opt 0 Thành công SEQ-KB03 2026-12-01 10:00:00 VNPay 160000 1 160000
+KB04 Base 0 Thành công SEQ-KB04 2026-12-01 10:00:00 VNPay 200000 2 200000
+KB04 Opt 0 Thành công SEQ-KB04 2026-12-01 10:00:00 VNPay 200000 2 200000
+PASS KB03/KB04 Base = Opt, valid sequential payment

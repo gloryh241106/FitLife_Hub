@@ -1,0 +1,73 @@
+P4.01 - UI and API verification
+Recorded at: 2026-12-19T15:31:18.032Z
+Mode: mock; no SQL Server connection
+Node: v26.13.1
+
+$ npm test
+
+> fitlife-hub-demo@0.1.0 test
+> node --test server/tests/*.test.js
+
+✔ default config uses mock and disables real database writes (0.9897ms)
+✔ mock API lists all ten integration points and runs Base/Opt with identical columns (139.0951ms)
+✔ API rejects unknown parameters, invalid money, bigint rounding and invalid dates (39.2105ms)
+✔ BIGINT string is preserved and optional parameters become null (0.2322ms)
+✔ real write requires both server opt-in and request confirmation (19.0127ms)
+✔ same in-flight invoice is not executed twice and cross-origin browser request is rejected (8.3687ms)
+✔ multiple recordsets, empty table columns, and business errors survive API boundary (11.6023ms)
+✔ catalog paging and search are read-only, errors never return a connection string (15.3715ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 555.1083
+
+Exit code: 0
+
+$ npm run test:ui
+
+> fitlife-hub-demo@0.1.0 test:ui
+> npm run build && playwright test
+
+
+> fitlife-hub-demo@0.1.0 build
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.68 kB │ gzip:  0.43 kB
+dist/assets/index-BtIOt-zN.css   31.10 kB │ gzip:  7.94 kB
+dist/assets/index-m7qNEgOE.js   243.11 kB │ gzip: 76.79 kB
+
+✓ built in 430ms
+
+Running 15 tests using 1 worker
+
+  ok  1 tests\controls.spec.js:23:1 › theme and Base/Opt highlights slide through intermediate positions, including rapid changes (2.0s)
+  ok  2 tests\controls.spec.js:46:1 › sidebar hover and pointer clicks near its lower edge never create a horizontal scrollbar (2.3s)
+  ok  3 tests\controls.spec.js:79:1 › sliding highlights respect reduced motion and align after mobile resizing (1.0s)
+  ok  4 tests\shell.spec.js:6:1 › desktop: Base/Opt form, export, multiple result sets, pending integration and catalog (1.9s)
+  ok  5 tests\shell.spec.js:42:1 › mobile: menu navigation, form and result fit viewport without horizontal page overflow (1.3s)
+  ok  6 tests\themes.spec.js:13:1 › theme choice preserves form, result and Base/Opt; persists across reloads (3.6s)
+  ok  7 tests\themes.spec.js:58:3 › pink: mobile controls, catalog and results stay usable without page overflow (1.2s)
+  ok  8 tests\themes.spec.js:58:3 › honey: mobile controls, catalog and results stay usable without page overflow (1.5s)
+  ok  9 tests\themes.spec.js:58:3 › blue: mobile controls, catalog and results stay usable without page overflow (1.9s)
+  ok 10 tests\themes.spec.js:58:3 › green: mobile controls, catalog and results stay usable without page overflow (1.8s)
+  ok 11 tests\themes.spec.js:91:1 › reduced motion disables twinkling and floating; theme works without localStorage (702ms)
+  ok 12 tests\themes.spec.js:114:3 › pink: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (3.0s)
+  ok 13 tests\themes.spec.js:114:3 › honey: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (2.5s)
+  ok 14 tests\themes.spec.js:114:3 › blue: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (2.5s)
+  ok 15 tests\themes.spec.js:114:3 › green: sidebar stays joined to frame while workspace scrolls, falling decor stays behind controls (2.4s)
+
+  15 passed (32.8s)
+(node:29612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+
