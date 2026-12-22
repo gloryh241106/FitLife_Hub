@@ -2,6 +2,8 @@
 
 Người thực hiện: Mai Phương Thùy. Kiểm chứng hai giao dịch cùng mua khi tồn kho còn 1, theo LG35. Kết quả thực nghiệm và sáu ảnh do Thùy cung cấp nằm trong [KB04_AVR.md](KB04_AVR.md); ảnh gốc và hash ở [thư mục evidence](../../evidence/P3.04_KB04/README.md).
 
+[Bổ sung IO/TIME và Actual Plan ngày 22/12](../../bao_cao/P5.06_giai_phap_ket_qua_KB03_04.md) · [So sánh phương án khóa](../KB03/KB0304_PA_thay_the.md).
+
 ## Cài đặt
 
 Trên CSDL `CSDLNC_FITLIFE_HUB` đã có đủ bảng từ DDL 01–06, chọn đúng database trong SSMS và chạy theo thứ tự:

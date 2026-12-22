@@ -1,10 +1,12 @@
 ﻿param(
-    [string]$InputDirectory=(Join-Path $PSScriptRoot '../../docs/ket_qua_do/KB03'),
-    [string]$OutputPath=(Join-Path $InputDirectory 'KB03_TONG_HOP.md')
+    [string]$InputDirectory,
+    [string]$OutputPath
 )
 # Chỉ đọc CSV kết quả thật và ghi Markdown; không kết nối SQL Server.
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version 2.0
+if (!$InputDirectory) { $InputDirectory=Join-Path $PSScriptRoot '../../docs/ket_qua_do/KB03' }
+if (!$OutputPath) { $OutputPath=Join-Path $InputDirectory 'KB03_TONG_HOP.md' }
 $culture=[Globalization.CultureInfo]::InvariantCulture
 function Number([object]$Value) {
     return [double]::Parse([string]$Value,[Globalization.NumberStyles]::Float,$culture)

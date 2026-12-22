@@ -1,0 +1,37 @@
+﻿Changed database context to 'CSDLNC_FITLIFE_HUB'.
+CSDL PhienBan snapshot_isolation_state_desc is_read_committed_snapshot_on
+---- -------- ----------------------------- -----------------------------
+CSDLNC_FITLIFE_HUB 17.0.1000.7 ON 0
+Ten ObjectId
+--- --------
+dbo.usp_KB03_Base 738101670
+dbo.usp_KB03_Opt 754101727
+dbo.usp_KB04_ThanhToanSanPham 914102297
+dbo.usp_KB0304_ChuanBi 962102468
+dbo.usp_KB0304_DoiChieu 978102525
+dbo.usp_KB10_CongLoyalty 802101898
+Bang name is_primary_key is_unique is_disabled Cot key_ordinal is_included_column
+---- ---- -------------- --------- ----------- --- ----------- ------------------
+CHITIET_HOADON IX_CHITIET_HOADON_MaHoaDon 0 0 0 MaHoaDon 1 0
+CHITIET_HOADON IX_CHITIET_HOADON_MaHoaDon 0 0 0 MaSP 0 1
+CHITIET_HOADON IX_CHITIET_HOADON_MaHoaDon 0 0 0 MaGoi 0 1
+CHITIET_HOADON IX_CHITIET_HOADON_MaHoaDon 0 0 0 SoLuong 0 1
+CHITIET_HOADON IX_CHITIET_HOADON_MaHoaDon 0 0 0 DonGia 0 1
+CHITIET_HOADON IX_CHITIET_HOADON_MaHoaDon 0 0 0 TyLeGiamGia 0 1
+CHITIET_HOADON PK_CHITIET_HOADON 1 1 0 MaChiTiet 1 0
+CHITIET_HOADON UX_CHITIET_HOADON_MaHoaDon_MaGoi 0 1 0 MaHoaDon 1 0
+CHITIET_HOADON UX_CHITIET_HOADON_MaHoaDon_MaGoi 0 1 0 MaGoi 2 0
+CHITIET_HOADON UX_CHITIET_HOADON_MaHoaDon_MaSP 0 1 0 MaHoaDon 1 0
+CHITIET_HOADON UX_CHITIET_HOADON_MaHoaDon_MaSP 0 1 0 MaSP 2 0
+HOADON PK_HOADON 1 1 0 MaHoaDon 1 0
+HOADON UX_HOADON_NguonThanhToan 0 1 0 PhuongThucThanhToan 1 0
+HOADON UX_HOADON_NguonThanhToan 0 1 0 ThamChieuNguon 2 0
+HOIVIEN PK_HOIVIEN 1 1 0 MaHoiVien 1 0
+HOIVIEN UQ_HOIVIEN_CCCD 0 1 0 CCCD 1 0
+TONKHO PK_TONKHO 1 1 0 MaCN 1 0
+TONKHO PK_TONKHO 1 1 0 MaSP 2 0
+Bang name is_disabled is_not_trusted
+---- ---- ----------- --------------
+SoHoaDon SoChiTiet
+-------- ---------
+72042 129642

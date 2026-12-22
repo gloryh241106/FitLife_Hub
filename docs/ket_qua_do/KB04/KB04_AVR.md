@@ -110,6 +110,19 @@ Bộ sáu ảnh xác nhận một lượt Base và một lượt Opt được th
 
 Sản phẩm bàn giao của P3.04 gồm các thủ tục `usp_KB04_Base`, `usp_KB04_Opt` trong repository, các script hai phiên/đối chiếu và bằng chứng trước/sau dưới đây. Kiểm chứng tính đúng đắn của P3.04 được tách khỏi phép đo tải nhiều phiên thuộc P3.05–KB03.
 
+## 5.1. Bổ sung IO/TIME và Actual Plan ngày 22/12/2026
+
+Hai lượt mỗi bản, từng lần chuẩn bị lại tồn 1, thanh toán thành công một yêu cầu, trễ 0, cùng cấu hình chưa có chỉ mục phủ. Đây là đợt riêng với sáu ảnh tranh chấp.
+
+| Truy vấn | Reads Base → Opt | CPU ms Base → Opt | Elapsed ms Base → Opt |
+|---|---:|---:|---:|
+| Q01–Q07 | 32 → 32 | 16 → 7,5 | 20,5 → 18,5 |
+| Q09 | 3 → 3 | 0 → 0 | 2,5 → 3,5 |
+| Q10 | 1.078 → 1.078 | 8 → 7,5 | 14 → 13,5 |
+| Q08–Q13 | 1.124 → 1.119 | 38,5 → 31 | 75 → 49 |
+
+[Plan UPDATE Base](../../evidence/KB0304_IO/KB04_Base_L1_Q08-Q13-11.sqlplan) và [Opt](../../evidence/KB0304_IO/KB04_Opt_L1_Q08-Q13-10.sqlplan) cho thấy thay đổi biểu thức cập nhật. Mức giảm đọc nhỏ. Lý do chọn Opt là ngăn bán vượt tồn. Xem [Messages từng lượt](../../evidence/KB0304_IO/IO_TIME.csv), [đối chứng khóa](../KB03/KB0304_PA_thay_the.md) và [P5.06](../../bao_cao/P5.06_giai_phap_ket_qua_KB03_04.md).
+
 ## 6. Tệp liên quan
 
 - Thủ tục: [KB04_01_proc.sql](../../../sql/solutions/KB04_01_proc.sql).

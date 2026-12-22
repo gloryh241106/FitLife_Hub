@@ -99,4 +99,13 @@ Ca này dùng riêng 2 đơn/tồn 1 của KB03. Một phiên đối chứng c�
 
 ## 7. Trạng thái bàn giao
 
-Ngày 19/12/2026, Thùy đã chạy Base trên CSDL chính thức: một lượt thử AsIs và 8 lượt Warm, tất cả đúng 30 thành công/10 hết hàng, tồn cuối 0 và PASS. Terminal và 15 CSV đã được lưu nguyên bản, kiểm tra chéo và tổng hợp trong [bằng chứng Base](../../evidence/P3.05_KB03/Base/P305_Base_BangChung.md). Phần xử lý bằng chứng chỉ đọc file có sẵn, không chạy lại SQL. Opt và IO/TIME/Actual Plan chưa có số liệu trong bộ được gửi.
+Ngày 19/12/2026, Thùy đã chạy Base trên CSDL chính thức: một lượt thử AsIs và 8 lượt Warm, tất cả đúng 30 thành công/10 hết hàng, tồn cuối 0 và PASS. Terminal và 15 CSV đã được lưu nguyên bản, kiểm tra chéo và tổng hợp trong [bằng chứng Base](../../evidence/P3.05_KB03/Base/P305_Base_BangChung.md). Phần xử lý bằng chứng chỉ đọc file có sẵn, không chạy lại SQL. Ngày 22/12/2026 đã đo [Opt](../../evidence/P3.05_KB03/Opt/) sau khi thêm chỉ mục. Tất cả 8 lượt Warm đều PASS. Trên CSDL này hiện đã có index, giữ nguyên khi demo. Muốn tái lập Base trước index cần CSDL nền riêng. Không xóa chỉ mục dùng chung.
+
+Tổng hợp lại từ thư mục bằng chứng và kiểm tra cả 640 yêu cầu Warm bằng Python 3.10 trở lên tại thư mục gốc.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File sql/tests/KB03_tong_hop.ps1 -InputDirectory docs/evidence/P3.05_KB03 -OutputPath docs/ket_qua_do/KB03/KB03_TONG_HOP.md
+python sql/tests/KB0304_doc_bang_chung.py
+```
+
+Thu plan tự động bằng [KB0304_do_plan.ps1](../../../sql/tests/KB0304_do_plan.ps1) với -KB KB03 hoặc KB04, -Version Base hoặc Opt, -OutputDirectory trỏ tới thư mục trống mới. Đo lần lượt KB03 Base, KB04 Base, KB04 Opt trước index, sau đó KB03 Opt sau index. Mỗi lần đặt lại vùng demo tương ứng, lưu hai lượt và các câu lệnh thành file riêng. Xem [P5.06](../../bao_cao/P5.06_giai_phap_ket_qua_KB03_04.md).
