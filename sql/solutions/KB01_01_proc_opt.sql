@@ -1,10 +1,9 @@
 /* =====================================================================
-   KB01_0_proc_base.sql - KB01 Check-in giờ cao điểm: bản BASELINE
-   usp_KB01_Base = thủ tục check-in lõi (check-in core):
-     giao dịch ngắn, khóa dòng hội viên (UPDLOCK, HOLDLOCK), kiểm tra LG18, LG26, LG28, LG29, một INSERT.
-   KHÔNG có SET LOCK_TIMEOUT và KHÔNG đổi lỗi trùng (2601/2627); mọi lỗi được rollback rồi ném lại nguyên trạng.
-   Thân thủ tục giống hệt usp_KB01_Opt (KB01_0_proc_base_opt.sql); hai bản chỉ khác hai điểm trên.
-   Chạy được trước và sau khi tối ưu schema (KB1_04_partition.sql, KB1_04_index.sql).
+   KB01_0_proc_base_opt.sql - KB01 Check-in giờ cao điểm: bản TỐI ƯU
+   usp_KB01_Opt = usp_KB01_Base (KB01_0_proc_base.sql) cộng thêm:
+     1) SET LOCK_TIMEOUT 5000: chờ khóa tối đa 5 giây rồi báo lỗi 1222, không treo vô hạn khi đông phiên;
+     2) bắt lỗi trùng 2601/2627 (vi phạm UX_CHECKIN_DangMo hoặc UX_CHECKIN_VeSpa) và đổi thành lỗi nghiệp vụ 50120.
+   Phát huy tối đa khi đã chạy KB1_04_partition.sql và KB1_04_index.sql.
    ===================================================================== */
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
@@ -12,7 +11,7 @@ GO
 -- USE <TenDatabase>;
 -- GO
 
-CREATE OR ALTER PROCEDURE dbo.usp_KB01_Base
+CREATE OR ALTER PROCEDURE dbo.usp_KB01_Opt
     @MaCheckIn    BIGINT,
     @MaHoiVien    BIGINT,
     @MaCN         VARCHAR(20),
@@ -24,6 +23,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
+    SET LOCK_TIMEOUT 5000;
 
     DECLARE @TenDV NVARCHAR(150);
     DECLARE @MaHoiVienCu BIGINT;
@@ -110,7 +110,10 @@ BEGIN
         SELECT @MaCheckIn AS MaCheckIn, @MaCN AS MaCN, N'Đã ghi nhận' AS KetQua;
     END TRY
     BEGIN CATCH
+        DECLARE @en INT = ERROR_NUMBER();
         IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+        IF @en IN (2601, 2627)
+            THROW 50120, N'Xung đột dữ liệu duy nhất: hội viên đã có lượt đang mở hoặc vé Spa đã dùng.', 1;
         THROW;
     END CATCH;
 END;
