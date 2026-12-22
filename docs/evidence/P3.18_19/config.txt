@@ -1,0 +1,21 @@
+﻿cpu_count MB
+--------- --
+16 15733
+
+(1 rows affected)
+OptimizedLocking
+----------------
+0
+
+(1 rows affected)
+name UsedKB
+---- ------
+PK_CHITIET_HOADON 8624
+UX_CHITIET_HOADON_MaHoaDon_MaGoi 2720
+UX_CHITIET_HOADON_MaHoaDon_MaSP 3064
+IX_CHITIET_HOADON_MaHoaDon 6392
+
+(4 rows affected)
+KB SoYeuCau TonBanDau HoaDonDau HoaDonCuoi SoCapSanPham
+-- -------- --------- --------- ---------- ------------
+KB04 2 1 930040001 930040002 1
