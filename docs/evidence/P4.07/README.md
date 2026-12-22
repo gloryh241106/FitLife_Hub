@@ -23,6 +23,27 @@ Sau thử API, hai đơn KB03 của vùng KBTEST_CN bán hai sản phẩm, tồn
 
 ![KB04 Opt hết hàng](KB04_Opt.png)
 
+## Máy thứ hai (Hoàng, 22/12/2026)
+
+SQL Server 17.0.1165.4, Node 24.11.0, bản gộp của `main` và nhánh này. Trình cài chạy với `-DuGiaiPhap`, tức cài thêm mọi chỉ mục và phân vùng `CHECKIN`, `HOADON`. [Nhật ký](may_thu_hai.txt).
+
+| Phần kiểm | Kết quả |
+|---|---|
+| Cài từ CSDL trống, nạp 1.304.717 dòng | Đạt, 30/30 khóa ngoại được tin cậy |
+| Mười kịch bản Base và Opt, lập hóa đơn rồi thanh toán | Đạt |
+| API và giao diện với dữ liệu minh họa | 14/14 và 20/20 |
+| Đối chiếu khi cài mọi giải pháp cùng lúc | KB01, KB02, KB09 64/64; KB05 85/85; KB06 32/32; KB07 20/20; KB10 lệch 0 hội viên |
+
+KB03 đo lại, 40 yêu cầu, tồn 30, trung bình hai lần ([CSV](may_thu_hai_KB03.csv)):
+
+| Cấu hình | 20 phiên: TC/s, p95 (ms) | 40 phiên: TC/s, p95 (ms) |
+|---|---|---|
+| Base, chưa có chỉ mục | 268,9; 75,0 | 246,4; 100,5 |
+| Base, có chỉ mục | 1.021,3; 8,6 | không đo |
+| Opt, có chỉ mục | 821,0; 10,1 | 969,6; 15,2 |
+
+Kết luận giống máy thứ nhất: khi không có độ trễ, phần nhanh hơn đến từ chỉ mục phủ, không phải từ khác biệt giữa hai thủ tục.
+
 ## Giới hạn
 
-[14 kiểm thử API](api.txt) và [20 kiểm thử trình duyệt](browser.txt) dùng mock hoặc adapter kiểm thử trên bản giải nén riêng cùng máy. API SQL thật kiểm tra tích hợp cả 10 kịch bản. Trình duyệt SQL thật tập trung vào ba màn hình trên. Chưa có xác nhận của máy khác, chưa kiểm thử toàn bộ thao tác sửa, xóa danh mục bằng SQL thật trong đợt này. Không dùng thời gian API làm benchmark SQL. Xem [hướng dẫn chạy lại](../../bao_cao/P5.12_cai_dat_va_ban_giao.md).
+[14 kiểm thử API](api.txt) và [20 kiểm thử trình duyệt](browser.txt) dùng mock hoặc adapter kiểm thử trên bản giải nén riêng cùng máy. API SQL thật kiểm tra tích hợp cả 10 kịch bản. Trình duyệt SQL thật tập trung vào ba màn hình trên. Chưa kiểm thử toàn bộ thao tác sửa, xóa danh mục bằng SQL thật trong đợt này. Không dùng thời gian API làm benchmark SQL. Xem [hướng dẫn chạy lại](../../bao_cao/P5.12_cai_dat_va_ban_giao.md).

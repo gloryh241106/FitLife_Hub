@@ -60,14 +60,20 @@ Tham số fixture và giải thích hai ca KB01/KB07 sau review nằm ở [FIXTU
 
 ### sql/solutions: giải pháp theo kịch bản
 
-Mỗi kịch bản có hai file:
+Thủ tục cùng tham số: `usp_KBxx_Base` (không giải pháp) và `usp_KBxx_Opt` (có giải pháp). Base của KB05, KB06, KB07 nằm ở `sql/baseline`. Các file chỉ mục và phân vùng **chỉ chạy sau khi đã đo xong Base**.
 
-- `KBxx_01_proc.sql`: hai thủ tục cùng tham số, `usp_KBxx_Base` (không giải pháp) và `usp_KBxx_Opt` (có giải pháp). Chưa tạo chỉ mục.
-- `KBxx_02_index.sql`: chỉ mục (và cấu hình khác nếu có) của giải pháp. **Chỉ chạy sau khi đã đo xong Base.**
+| Kịch bản | Thủ tục | Chỉ mục, phân vùng |
+|---|---|---|
+| KB01, KB09 | `KB01_01_proc.sql` | `KB01_02_partition.sql` (`CHECKIN` theo tuần), `KB01_03_index.sql` |
+| KB02 | `KB02_01_proc.sql` | `KB02_02_index.sql` |
+| KB03, KB04 | `KB03_00_lap_hoa_don.sql`, `KB04_01_proc.sql`, rồi `KB03_01_proc.sql` | `KB03_02_index.sql`, `KB04_02_index.sql` |
+| KB05 | `KB05_02_proc_opt.sql` | `KB05_01_index.sql` |
+| KB06 | `KB06_03_proc_opt.sql` | `KB06_01_partition_hoadon.sql` (`HOADON` theo tháng), `KB06_02_index.sql` |
+| KB07 | `KB07_02_proc_opt.sql` | `KB07_01_index.sql` |
+| KB08 | `KB08_01_proc.sql` | `KB08_02_index.sql` |
+| KB10 | `KB10_01_proc.sql` | `KB10_02_index.sql` |
 
-Hiện có giải pháp KB01/02/09 (check-in và lịch PT), KB03/KB04 (thanh toán sản phẩm/tồn kho), KB05–KB07 (báo cáo), KB08 (SNAPSHOT chống phantom read khi báo cáo doanh thu) và KB10 (cộng gia tăng Loyalty). Các kịch bản khác thêm vào cùng thư mục theo quy ước nhóm.
-
-P3.05–KB03 có procedure Base/Opt, index phủ dùng chung KB08/KB10 và driver tải 2/10/20/40 phiên. Xem [hướng dẫn KB03](docs/ket_qua_do/KB03/README.md) để cài procedure, đo Base trước index, chạy Opt, tổng hợp CSV thành Markdown và thu bằng chứng. KB03 dùng lại core thanh toán và helper fixture của P3.04; Base có log ngày 19/12/2026 và Opt ngày 22/12/2026. [KB04](docs/ket_qua_do/KB04/README.md) đã có báo cáo và 6 ảnh kiểm chứng Base/Opt.
+`KB05_07_go_giai_phap.sql` gỡ giải pháp KB05 đến KB07 về Base. Cách đo và kết quả từng kịch bản nằm ở `docs/ket_qua_do/KBxx/`.
 
 ### app: khung dùng chung P4.01
 
@@ -90,10 +96,14 @@ Mở `http://127.0.0.1:5173`. Mặc định chạy dữ liệu minh họa, khôn
 | [`03_P207_DoiChieu_KB01_KB07.sql`](sql/tests/03_P207_DoiChieu_KB01_KB07.sql) | Kiểm chứng 40 ca điều kiện KB01 và 3 lịch cố ý KB07; sai kỳ vọng thì `THROW`. Chỉ đọc dữ liệu, chưa phải benchmark hoặc kiểm thử procedure | Ngay sau khi nạp CSV, trước mọi ca ghi |
 | `kiem_tra_du_lieu_tinh_huong.sql` | Dữ liệu có đủ các tình huống cố ý cho KB01, KB02, KB05, KB07, KB10 không | Sau khi nạp CSV và chạy `usp_KB10_KhoiTao` |
 | `KB10_doi_chieu.sql` | Điểm và chi tiêu đang lưu phải khớp cách tính lại từ hóa đơn (kết quả đúng: 0 hội viên lệch). Dùng ngày hiện tại; với dữ liệu mốc 30/11/2026 hãy đặt `@D` thành `'2026-11-30'` | Sau khi tạo thủ tục KB10 và khởi tạo điểm |
-| `KB08_phien_A_baocao.sql`, `KB08_phien_B_thanhtoan.sql` | Hai phiên SSMS chạy tay để thấy phantom read: mở phiên A, trong 15 giây chạy phiên B ở tab khác | Khi thử mức cô lập KB08 |
-| `KB03_truoc_khi_do.sql`, `KB03_doi_chieu.sql` | Đọc cấu hình/index và kiểm tồn, số đơn, doanh thu, Loyalty | Trước và sau từng cấu hình tải KB03 |
-| `KB03_chay_tai.ps1`, `KB03_tong_hop.ps1` | Phát tải nhiều kết nối, ghi CSV từng lượt/trung bình và tổng hợp Markdown | Sau khi cài procedure KB03; Base trước index tùy chọn |
-| `KB03_kiem_thu.sql`, `KB03_deadlock.ps1`, `KB03_do_IO_TIME.sql` | Ca chức năng/rollback, deadlock chủ động và đo IO/TIME/Actual Plan | Chạy riêng ngoài đợt đo tải |
+| `KB01_02_09_kiem_thu.sql`, `KB01_02_09_dong_thoi.ps1` | 32 ca chức năng trên cả hai bản; đo và tạo tranh chấp nhiều phiên | Trên bản sao, trước mọi ca ghi khác |
+| `KB03_kiem_thu.sql`, `KB0304_doi_chieu_tuan_tu.sql`, `KB03_deadlock.ps1` | Chức năng, hoàn tác, so Base với Opt khi chạy tuần tự, deadlock chủ động | Sau khi chạy `KB03_KB04_fixture.sql` |
+| `KB03_chay_tai.ps1`, `KB03_tong_hop.ps1`, `KB0304_do_plan.ps1`, `KB04_so_sanh_khoa.ps1` | Tải nhiều phiên, tổng hợp CSV, thu IO/TIME và plan, so phương án khóa | Xem `docs/ket_qua_do/KB03/README.md` |
+| `KB04_phien_A.sql`, `KB04_phien_B.sql` | Hai phiên SSMS mua sản phẩm cuối cùng | Sau `KB04_chuan_bi.sql`; đối chiếu bằng `KB04_doi_chieu.sql` |
+| `KB05_doi_chieu.sql`, `KB06_doi_chieu.sql`, `KB07_doi_chieu.sql`, `KB05_07_kiem_tay.sql` | Opt phải bằng Base (85, 32, 20 ca); kiểm tay Base | Sau khi cài giải pháp |
+| `KB08_phien_A_baocao.sql`, `KB08_phien_B_thanhtoan.sql` | Hai phiên SSMS để thấy phantom read: mở phiên A, trong 15 giây chạy phiên B ở tab khác | Khi thử mức cô lập KB08 |
+| `KB10_HOIVIEN_kiem_thu_toan_ven.sql`, `P2.01_kiem_tra_LG30.sql` | Ràng buộc hội viên, Loyalty; khoảng công tác không chồng lấn | Sau khi cài thủ tục |
+| `P407_cai_demo.ps1` | Tạo CSDL demo mới: bảng, dữ liệu, thủ tục; thêm `-DuGiaiPhap` để cài mọi chỉ mục và phân vùng | Khi cần chạy ứng dụng với SQL Server |
 
 ### sql/baseline
 
@@ -101,9 +111,17 @@ Có `mau_do_hieu_nang.sql` (mẫu cách đo, xóa bộ đệm, bật thống kê
 
 ## Chạy từ đầu trên máy mình
 
+Cách nhanh, khoảng một phút, tạo CSDL demo riêng (chi tiết: [P5.12](docs/bao_cao/P5.12_cai_dat_va_ban_giao.md)):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File sql/tests/P407_cai_demo.ps1 -Database FitLifeHub_Demo_1 -DuGiaiPhap
+```
+
+Cách từng bước, dùng khi cần đo Base trước:
+
 1. Chạy `sql/ddl/01_...` đến `06_...` theo thứ tự. File 01 tự tạo CSDL `CSDLNC_FITLIFE_HUB` nếu chưa có, và mỗi file DDL tự chuyển sang CSDL đó bằng `USE`, nên không bao giờ tạo nhầm vào `master`. Hoặc chạy một lần bằng `sql/ddl/00_chay_tat_ca.sql` (SSMS: bật Query > SQLCMD Mode, sửa biến `ThuMuc`), file này chạy 01..06, kiểm thử ràng buộc và `99_kiem_tra_schema.sql`, gặp lỗi thì dừng.
 2. Giải nén `sql/data/csv/CHECKIN.zip`, nạp 17 file CSV theo `sql/data/csv/README.md`.
    Chạy `sql/tests/03_P207_DoiChieu_KB01_KB07.sql` trên dữ liệu vừa nạp trước mọi ca ghi; kỳ vọng KB01 đạt 40/40, KB07 đạt 3/3 và phân bổ 1/2/0 buổi.
 3. Tạo thủ tục của kịch bản (ví dụ `solutions/KB10_01_proc.sql`), rồi `EXEC dbo.usp_KB10_KhoiTao '2026-11-30'`.
 4. Chạy `tests/kiem_tra_du_lieu_co_ban.sql` và `tests/kiem_tra_du_lieu_tinh_huong.sql`.
-5. Đo Base theo "Quy trình đo chung", sau đó mới chạy `solutions/KBxx_02_index.sql`, kiểm lại bằng các file đối chiếu trong `tests/`, rồi đo Opt.
+5. Đo Base theo "Quy trình đo chung", sau đó mới chạy các file chỉ mục và phân vùng của kịch bản, kiểm lại bằng các file đối chiếu trong `tests/`, rồi đo Opt.

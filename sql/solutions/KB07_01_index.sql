@@ -32,9 +32,7 @@ GO
 IF EXISTS (SELECT 1 FROM sys.indexes
            WHERE object_id = OBJECT_ID(N'dbo.LICHHEN') AND name = N'IX_LICHHEN_MaPT_ThoiGianBatDau_P318')
     DROP INDEX IX_LICHHEN_MaPT_ThoiGianBatDau_P318 ON dbo.LICHHEN;
-GO
 CREATE NONCLUSTERED INDEX IX_LICHHEN_MaPT_ThoiGianBatDau_P318
     ON dbo.LICHHEN (MaPT, ThoiGianBatDau)
     INCLUDE (MaCN, TrangThai);
-GO
 */
