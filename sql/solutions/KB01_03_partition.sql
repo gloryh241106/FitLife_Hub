@@ -1,9 +1,9 @@
 /* =====================================================================
    KB1_04_partition.sql - KB01 Check-in giờ cao điểm: PARTITION
-   - pf_Tuan / ps_Tuan: partition function/scheme THEO TUẦN, dùng chung với KB05
+   - pf_Tuan / ps_Tuan: partition function/scheme THEO TUẦN, mốc CỐ ĐỊNH phủ tháng 11/2026, dùng chung với KB05
    - Chuyển CHECKIN sang partition theo ThoiGianVao (PK (MaCheckIn, MaCN) giữ nguyên)
-   - BaoTri_Partition_Tuan: thêm partition tuần mới, xóa lượt cũ hơn 30 ngày
-   Thứ tự chạy KB1: KB1_04_partition.sql -> KB1_04_index.sql -> KB1_04_proc.sql
+   - BaoTri_Partition_Tuan: chỉ thêm partition cho các tuần sắp tới (không xóa dữ liệu)
+   Thứ tự chạy KB1: KB1_04_partition.sql -> KB1_04_index.sql -> KB01_0_proc_base.sql, KB01_0_proc_base_opt.sql
    Yêu cầu: SQL Server 2016 SP1 trở lên.
    ===================================================================== */
 SET QUOTED_IDENTIFIER ON;
@@ -13,24 +13,18 @@ GO
 -- GO
 
 -- ---------------------------------------------------------------------
--- 1a. Partition function: biên là 0h thứ Hai hằng tuần, từ 6 tuần trước đến 8 tuần sau
---     (RANGE RIGHT: mỗi partition là [thứ Hai, thứ Hai kế tiếp)). Cột phân vùng DATETIME2(0).
+-- 1a. Partition function THEO TUẦN, mốc CỐ ĐỊNH phủ tháng 11/2026.
+--     Biên là 0h thứ Hai: 26/10, 02/11, 09/11, 16/11, 23/11, 30/11 và 07/12/2026.
+--     Ngày 01/11/2026 là Chủ nhật nên thuộc tuần bắt đầu 26/10; ngày 30/11 thuộc tuần bắt đầu 30/11.
+--     Vì vậy mọi tuần có ngày trong tháng 11/2026 đều có partition riêng.
+--     RANGE RIGHT: partition 1 chứa mọi thời điểm trước 26/10/2026; partition cuối chứa từ 07/12/2026 trở đi.
+--     Dữ liệu ngoài khoảng vẫn ghi bình thường vào partition ở hai đầu. Cột phân vùng DATETIME2(0).
 -- ---------------------------------------------------------------------
 IF NOT EXISTS (SELECT 1 FROM sys.partition_functions WHERE name = N'pf_Tuan')
-BEGIN
-    DECLARE @Goc  DATETIME2(0) = '19000101';   -- 01/01/1900 là thứ Hai, không phụ thuộc DATEFIRST
-    DECLARE @Thu2 DATETIME2(0) = DATEADD(DAY, DATEDIFF(DAY, @Goc, SYSDATETIME()) / 7 * 7, @Goc);
-    DECLARE @Ds NVARCHAR(MAX) = N'', @i INT = -6;
-
-    WHILE @i <= 8
-    BEGIN
-        SET @Ds += CASE WHEN @Ds = N'' THEN N'' ELSE N',' END
-                 + N'''' + CONVERT(NVARCHAR(19), DATEADD(WEEK, @i, @Thu2), 126) + N'''';
-        SET @i += 1;
-    END;
-
-    EXEC (N'CREATE PARTITION FUNCTION pf_Tuan (DATETIME2(0)) AS RANGE RIGHT FOR VALUES (' + @Ds + N')');
-END;
+    CREATE PARTITION FUNCTION pf_Tuan (DATETIME2(0))
+    AS RANGE RIGHT FOR VALUES ('2026-10-26T00:00:00', '2026-11-02T00:00:00', '2026-11-09T00:00:00',
+                               '2026-11-16T00:00:00', '2026-11-23T00:00:00', '2026-11-30T00:00:00',
+                               '2026-12-07T00:00:00');
 GO
 
 -- 1b. Partition scheme (tất cả vào PRIMARY; thực tế có thể tách filegroup theo tuần)
@@ -43,7 +37,7 @@ GO
 --    - Clustered index mới (ThoiGianVao, MaCheckIn, MaCN) trên ps_Tuan, nén ROW để giảm I/O và log.
 --    - PK (MaCheckIn, MaCN) giữ nguyên nhưng là NONCLUSTERED và KHÔNG phân vùng (ON [PRIMARY]),
 --      vì index duy nhất đã phân vùng bắt buộc chứa cột phân vùng ThoiGianVao.
---      Hệ quả: không dùng được SWITCH PARTITION để loại dữ liệu cũ (xem BaoTri_Partition_Tuan).
+--      Hệ quả: không dùng được SWITCH PARTITION để loại dữ liệu cũ (hiện không xóa dữ liệu, xem mục 6).
 -- ---------------------------------------------------------------------
 IF NOT EXISTS (SELECT 1 FROM sys.indexes
                WHERE object_id = OBJECT_ID('dbo.CHECKIN') AND name = N'CIX_CHECKIN_ThoiGianVao')
@@ -66,19 +60,17 @@ GO
 
 -- ---------------------------------------------------------------------
 -- 6. Bảo trì partition (chạy hằng tuần bằng SQL Agent):
---    - thêm partition cho các tuần sắp tới (SPLIT);
---    - xóa theo lô các lượt cũ hơn @GiuNgay ngày (mặc định 30).
+--    - chỉ thêm partition cho các tuần sắp tới (SPLIT), từ biên cuối hiện có đến thứ Hai của tuần
+--      cách hôm nay @SoTuanTruoc tuần. KHÔNG xóa dữ liệu.
 --    KHÔNG MERGE partition cũ ở đây: pf_Tuan dùng chung với KB05, merge sẽ ảnh hưởng bảng khác.
---    Chỉ MERGE RANGE khi chắc chắn không bảng nào dùng pf_Tuan còn dữ liệu trong khoảng đó.
 -- ---------------------------------------------------------------------
 CREATE OR ALTER PROCEDURE dbo.BaoTri_Partition_Tuan
-    @SoTuanTruoc INT = 4,
-    @GiuNgay     INT = 30
+    @SoTuanTruoc INT = 4
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    DECLARE @Goc  DATETIME2(0) = '19000101';
+    DECLARE @Goc  DATETIME2(0) = '19000101';   -- 01/01/1900 là thứ Hai, không phụ thuộc DATEFIRST
     DECLARE @Now  DATETIME2(0) = CAST(SYSDATETIME() AS DATETIME2(0));
     DECLARE @Thu2 DATETIME2(0) = DATEADD(DAY, DATEDIFF(DAY, @Goc, @Now) / 7 * 7, @Goc);
     DECLARE @CanDen DATETIME2(0) = DATEADD(WEEK, @SoTuanTruoc, @Thu2);
@@ -94,13 +86,6 @@ BEGIN
         SET @Max = DATEADD(WEEK, 1, @Max);
         ALTER PARTITION SCHEME ps_Tuan NEXT USED [PRIMARY];
         ALTER PARTITION FUNCTION pf_Tuan() SPLIT RANGE (@Max);
-    END;
-
-    DECLARE @Han DATETIME2(0) = DATEADD(DAY, -@GiuNgay, @Now);
-    WHILE 1 = 1
-    BEGIN
-        DELETE TOP (20000) FROM dbo.CHECKIN WHERE ThoiGianVao < @Han;
-        IF @@ROWCOUNT = 0 BREAK;
     END;
 END;
 GO

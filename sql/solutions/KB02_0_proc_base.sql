@@ -4,7 +4,8 @@
      (KB02_0_proc_base_opt.sql), nhưng viết theo cách thông thường "kiểm tra rồi ghi":
        + không BEGIN TRANSACTION, mỗi câu lệnh tự commit;
        + không UPDLOCK/HOLDLOCK, không SET TRANSACTION ISOLATION LEVEL, không LOCK_TIMEOUT;
-       + không thử lại khi gặp lỗi tranh chấp, lỗi được ném thẳng cho người gọi.
+       + không thử lại khi gặp lỗi tranh chấp, lỗi được ném thẳng cho người gọi;
+       + lỗi khi ghi được ném lại, KHÔNG bao giờ trả "Đã đặt lịch" khi INSERT thất bại.
    - @TreMs: chỉ dùng khi thử nghiệm, chờ giữa bước kiểm tra và bước ghi để lộ rõ lỗi tranh chấp.
      Mặc định 0 (không chờ).
    Hậu quả mong đợi khi hai phiên cùng đặt một PT cùng lúc: cả hai cùng qua bước kiểm tra trùng giờ
@@ -123,10 +124,18 @@ BEGIN
     END;
 
     -- LG23: lịch mới luôn ở trạng thái Đã đặt.
-    INSERT INTO LICHHEN (MaLichHen, MaPT, MaCN, MaSoHuuGoi, ThoiGianBatDau, ThoiGianKetThuc,
-                         TrangThai, MocXacNhanKQ, DiemDanhGia, ThoiDiemDanhGia)
-    VALUES (@MaLichHen, @MaPT, @MaCN, @MaSoHuuGoi, @ThoiGianBatDau, @ThoiGianKetThuc,
-            N'Đã đặt', NULL, NULL, NULL);
+    -- Lỗi khi ghi (vd vi phạm unique index, khóa ngoại, CHECK) chỉ hủy câu lệnh INSERT; nếu không bắt,
+    -- thủ tục chạy tiếp xuống SELECT và báo "Đã đặt lịch" dù lịch không được ghi.
+    -- Bắt lỗi rồi ném lại (không rollback, không khóa) để không bao giờ báo thành công khi ghi thất bại.
+    BEGIN TRY
+        INSERT INTO LICHHEN (MaLichHen, MaPT, MaCN, MaSoHuuGoi, ThoiGianBatDau, ThoiGianKetThuc,
+                             TrangThai, MocXacNhanKQ, DiemDanhGia, ThoiDiemDanhGia)
+        VALUES (@MaLichHen, @MaPT, @MaCN, @MaSoHuuGoi, @ThoiGianBatDau, @ThoiGianKetThuc,
+                N'Đã đặt', NULL, NULL, NULL);
+    END TRY
+    BEGIN CATCH
+        THROW;
+    END CATCH;
 
     SELECT @MaLichHen AS MaLichHen, N'Đã đặt lịch' AS KetQua;
 END;

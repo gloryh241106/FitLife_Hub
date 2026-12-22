@@ -1,8 +1,10 @@
 /* =====================================================================
-   KB1_04_proc.sql - KB01 Check-in giờ cao điểm: PROCEDURE
-   Check_In v2: cùng chữ ký và nghiệp vụ với bản trong procedures_checkin_datlich.sql, khác ở
-   LOCK_TIMEOUT, đổi lỗi unique (2601/2627) thành lỗi nghiệp vụ, tra cứu bằng các index của KB1_04_index.sql.
-   Chạy SAU KB1_04_partition.sql và KB1_04_index.sql.
+   KB01_0_proc_base.sql - KB01 Check-in giờ cao điểm: bản BASELINE
+   usp_KB01_Base = thủ tục check-in lõi (check-in core):
+     giao dịch ngắn, khóa dòng hội viên (UPDLOCK, HOLDLOCK), kiểm tra LG18, LG26, LG28, LG29, một INSERT.
+   KHÔNG có SET LOCK_TIMEOUT và KHÔNG đổi lỗi trùng (2601/2627); mọi lỗi được rollback rồi ném lại nguyên trạng.
+   Thân thủ tục giống hệt usp_KB01_Opt (KB01_0_proc_base_opt.sql); hai bản chỉ khác hai điểm trên.
+   Chạy được trước và sau khi tối ưu schema (KB1_04_partition.sql, KB1_04_index.sql).
    ===================================================================== */
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
@@ -10,13 +12,7 @@ GO
 -- USE <TenDatabase>;
 -- GO
 
--- ---------------------------------------------------------------------
--- 5. Check_In v2: cùng chữ ký và cùng nghiệp vụ với v1; khác ở
---    - SET LOCK_TIMEOUT: không treo vô hạn khi đông phiên;
---    - lỗi vi phạm unique index (2601/2627) được đổi thành thông báo nghiệp vụ;
---    - mọi tra cứu dùng index ở KB1_04_index.sql; giao dịch giữ ngắn, chỉ một INSERT ghi dữ liệu.
--- ---------------------------------------------------------------------
-CREATE OR ALTER PROCEDURE dbo.Check_In
+CREATE OR ALTER PROCEDURE dbo.usp_KB01_Base
     @MaCheckIn    BIGINT,
     @MaHoiVien    BIGINT,
     @MaCN         VARCHAR(20),
@@ -28,7 +24,6 @@ AS
 BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
-    SET LOCK_TIMEOUT 5000;
 
     DECLARE @TenDV NVARCHAR(150);
     DECLARE @MaHoiVienCu BIGINT;
@@ -43,6 +38,7 @@ BEGIN
 
         BEGIN TRANSACTION;
 
+        -- Khóa dòng hội viên: mọi thao tác check-in của cùng hội viên chạy tuần tự (LG26).
         IF NOT EXISTS (SELECT 1 FROM HOIVIEN WITH (UPDLOCK, HOLDLOCK) WHERE MaHoiVien = @MaHoiVien)
             THROW 50102, N'Hội viên không tồn tại.', 1;
 
@@ -53,10 +49,11 @@ BEGIN
         IF @TenDV IS NULL
             THROW 50104, N'Dịch vụ không tồn tại.', 1;
 
+        -- LG18: (chi nhánh, dịch vụ) phải có trong CUNGCAP_DICHVU.
         IF NOT EXISTS (SELECT 1 FROM CUNGCAP_DICHVU WHERE MaCN = @MaCN AND MaDV = @MaDV)
             THROW 50105, N'Chi nhánh không cung cấp dịch vụ này.', 1;
 
-        -- LG29: gửi lại cùng sự kiện thì trả kết quả cũ (tra qua PK không phân vùng).
+        -- LG29: gửi lại cùng sự kiện thì trả kết quả cũ, không tác động lần hai.
         SELECT @MaHoiVienCu = MaHoiVien
         FROM CHECKIN WITH (UPDLOCK, HOLDLOCK)
         WHERE MaCheckIn = @MaCheckIn AND MaCN = @MaCN;
@@ -69,10 +66,12 @@ BEGIN
             RETURN;
         END;
 
-        -- LG26: dùng UX_CHECKIN_DangMo (chỉ chứa các lượt đang mở nên rất nhỏ).
+        -- LG26: mỗi hội viên chỉ có một lượt đang mở trên toàn hệ thống
+        -- (nhanh hơn khi đã có UX_CHECKIN_DangMo trong KB1_04_index.sql).
         IF EXISTS (SELECT 1 FROM CHECKIN WHERE MaHoiVien = @MaHoiVien AND TrangThaiLuot = N'Đang mở')
             THROW 50107, N'Hội viên đang có một lượt check-in chưa đóng.', 1;
 
+        -- LG28: vé Spa chỉ tiêu thụ một lượt.
         IF @TenDV = N'Spa'
         BEGIN
             IF @MaSoHuuGoi IS NULL
@@ -84,7 +83,8 @@ BEGIN
             SET @MaSoHuuSpa = @MaSoHuuGoi;
         END;
 
-        -- LG18: chuỗi tra quyền, mỗi bước là một index seek (xem KB1_04_index.sql).
+        -- LG18: quyền thuộc hội viên, có dịch vụ D, còn hiệu lực tại thời điểm vào
+        -- (nhanh hơn khi đã có các index trong KB1_04_index.sql).
         IF NOT EXISTS (
             SELECT 1
             FROM HOADON          h
@@ -110,12 +110,8 @@ BEGIN
         SELECT @MaCheckIn AS MaCheckIn, @MaCN AS MaCN, N'Đã ghi nhận' AS KetQua;
     END TRY
     BEGIN CATCH
-        DECLARE @en INT = ERROR_NUMBER();
         IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
-        IF @en IN (2601, 2627)
-            THROW 50120, N'Xung đột dữ liệu duy nhất: hội viên đã có lượt đang mở hoặc vé Spa đã dùng.', 1;
         THROW;
     END CATCH;
 END;
 GO
-
