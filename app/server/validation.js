@@ -25,6 +25,10 @@ function validateFields(fields, input) {
     }
     if (field.type === 'bigint') {
       if (typeof value !== 'string' || !/^\d{1,19}$/.test(value) || BigInt(value) < 1n || BigInt(value) > 9223372036854775807n) invalid(`${field.label} phải là chuỗi số nguyên BIGINT dương.`);
+    } else if (field.type === 'percent') {
+      if (!['string', 'number'].includes(typeof value) || !/^\d{1,3}(\.\d{1,2})?$/.test(String(value)) || Number(value) > 100)
+        invalid('Giảm giá phải từ 0 đến 100 với tối đa hai chữ số thập phân.');
+      value = Number(value);
     } else if (['int', 'money'].includes(field.type)) {
       if (!['number', 'string'].includes(typeof value) || (typeof value === 'string' && !/^\d+$/.test(value))) invalid(`${field.label} phải là số nguyên không âm.`);
       value = Number(value);
@@ -52,6 +56,13 @@ export function validateRun(scenario, body) {
   if (Object.keys(body).some(k => !['mode', 'params', 'confirmWrite'].includes(k))) invalid('Có trường không được hỗ trợ.');
   if (!['Base', 'Opt'].includes(body.mode)) invalid('Chọn chế độ Base hoặc Opt.');
   const params = validateFields(scenario.fields, body.params);
+  if (scenario.id === 'HD') {
+    if (params.SoLuong * params.DonGia > 1e12) invalid('Tổng tiền vượt giới hạn thanh toán của ứng dụng.');
+    for (const id of [params.MaHoaDon, params.MaChiTiet]) {
+      if ([930030000n, 930040000n].some(start => BigInt(id) > start && BigInt(id) <= start + 1000n))
+        invalid('Mã hóa đơn hoặc chi tiết thuộc vùng đặt lại của KB03/KB04.');
+    }
+  }
   const start = params.TuNgay || params.TuThoiDiem;
   const end = params.DenNgay || params.DenThoiDiem;
   if (start && end && start >= end) invalid('Mốc bắt đầu phải trước mốc kết thúc.');
