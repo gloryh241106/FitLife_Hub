@@ -1,7 +1,7 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
 /* P3.08 - Đối chiếu usp_KB05_Opt với usp_KB05_Base (EXCEPT hai chiều + đếm dòng), in PASS/FAIL. Người làm: Hoang. Review: Thuy.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12, SAU KB05_02_proc_opt (KB05_01 tùy chọn).
+   Chạy sau KB05_02_proc_opt (KB05_01 tùy chọn).
    Phần A (dữ liệu thật tháng 11/2026, 750.000 check-in; nếu chưa nạp thì so trên tập rỗng, vô nghĩa): làm mới 2 lần (idempotent),
      Opt = Base cho toàn hệ thống/một chi nhánh, kỳ có ngày chưa làm mới, kỳ đi qua ngày hiện tại.
    Phần B (dữ liệu mẫu, BEGIN TRAN ... ROLLBACK, 05/03/2025 và hôm nay): lượt vắt qua khung và nửa đêm, lượt thiếu giờ ra, khung không có ai,

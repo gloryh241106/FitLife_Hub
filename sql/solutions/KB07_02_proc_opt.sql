@@ -1,8 +1,9 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
-/* P3.06 - KB07: bảng TH_HOAHONG_THANG và TH_HOAHONG_THIEUCANCU (mới, ngoài 18 quan hệ GĐ1; Q06). Người làm: Hoang. Review: Trung.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Thứ tự: sau KB07_01. Gỡ về Base: KB05_07_go_giai_phap.sql. Chạy lại XÓA kết quả đã tổng hợp (nạp lại bằng usp_KB07_TinhThang). */
+/* P3.06 - KB07: bảng kết quả tháng TH_HOAHONG_*, thủ tục tính tháng và Opt. Người làm: Hoang. Review: Trung.
+   Chạy sau KB07_01. Chạy lại sẽ xóa kết quả đã tính (nạp lại bằng usp_KB07_TinhThang).
+   usp_KB07_Opt trả hai result set giống Base: kỳ đúng một tháng đã tính với cùng đơn giá thì đọc bảng, ngược lại tính trực tiếp.
+   Sửa LICHHEN của tháng đã tính thì chạy lại TinhThang. @DungBangTongHop = 0 để luôn tính trực tiếp. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -11,7 +12,7 @@ IF OBJECT_ID(N'dbo.TH_HOAHONG_THIEUCANCU', N'U') IS NOT NULL DROP TABLE dbo.TH_H
 IF OBJECT_ID(N'dbo.TH_HOAHONG_THANG',      N'U') IS NOT NULL DROP TABLE dbo.TH_HOAHONG_THANG;
 GO
 
--- TH_HOAHONG_THANG: một dòng cho mỗi (tháng, PT, chi nhánh công tác lúc dạy); Thang là ngày đầu tháng; DonGiaBuoi lưu kèm để tái lập kết quả đã chốt. PK dẫn bằng Thang, không thêm index (~400 dòng).
+-- Một dòng cho mỗi (tháng, PT, chi nhánh công tác lúc dạy). Lưu DonGiaBuoi để tái lập kết quả đã chốt.
 CREATE TABLE dbo.TH_HOAHONG_THANG (
     Thang             DATE          NOT NULL,
     MaPT              VARCHAR(20)   NOT NULL,
@@ -25,14 +26,12 @@ CREATE TABLE dbo.TH_HOAHONG_THANG (
     CONSTRAINT FK_TH_HOAHONG_THANG_NHANVIEN FOREIGN KEY (MaPT)        REFERENCES dbo.NHANVIEN (MaNhanVien),
     CONSTRAINT FK_TH_HOAHONG_THANG_CHINHANH FOREIGN KEY (MaCNCongTac) REFERENCES dbo.CHINHANH (MaCN),
     CONSTRAINT CK_TH_HOAHONG_THANG_SoBuoi     CHECK (SoBuoi >= 0),
-    -- GIẢ ĐỊNH: thêm các CHECK dưới đây (kế hoạch chỉ nêu SoBuoi >= 0); tiền không âm theo LG01.
     CONSTRAINT CK_TH_HOAHONG_THANG_NoiKhac    CHECK (SoBuoiDayNoiKhac >= 0 AND SoBuoiDayNoiKhac <= SoBuoi),
     CONSTRAINT CK_TH_HOAHONG_THANG_Tien       CHECK (DonGiaBuoi >= 0 AND TienHoaHong >= 0)
 );
 GO
 
--- TH_HOAHONG_THIEUCANCU: buổi "chưa đủ căn cứ" của tháng (số khoảng khớp = 0 hoặc > 1).
--- GIẢ ĐỊNH: không đặt FK tới LICHHEN (không chặn lưu trữ lịch cũ; đây là ảnh chụp lúc tính); MaCNDay lấy lại từ LICHHEN theo PK khi đọc.
+-- Buổi chưa đủ căn cứ của tháng (số khoảng khớp = 0 hoặc > 1). Không đặt FK tới LICHHEN vì đây là ảnh chụp lúc tính.
 CREATE TABLE dbo.TH_HOAHONG_THIEUCANCU (
     Thang           DATE         NOT NULL,
     MaLichHen       BIGINT       NOT NULL,
@@ -45,25 +44,15 @@ CREATE TABLE dbo.TH_HOAHONG_THIEUCANCU (
 );
 GO
 
-/* ======================================================================== */
-/* P3.06 - KB07: usp_KB07_TinhThang, usp_KB07_Opt, usp_KB07_Opt_Apply (phương án so sánh P3.18). Người làm: Hoang. Review: Trung.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Thứ tự: sau KB07_01 và các bảng ở trên. Gỡ về Base: KB05_07_go_giai_phap.sql. KB07_doi_chieu.sql kiểm Opt = Base.
-   usp_KB07_Opt trả hai result set như usp_KB07_Base (cùng cột, kiểu, thứ tự), hai đường chạy:
-   - đọc TH_HOAHONG_* khi kỳ đúng một tháng dương lịch đã tính bằng usp_KB07_TinhThang với cùng đơn giá (GIẢ ĐỊNH: kỳ đã chốt không đổi;
-     nếu LICHHEN bị sửa thì chạy lại TinhThang hoặc gọi Opt với @DungBangTongHop = 0);
-   - ngược lại tính trực tiếp (D8: JOIN theo khoảng), dùng IX_LICHHEN_ThoiGianBatDau nếu có.
-   GIẢ ĐỊNH: thêm tham số cuối @DungBangTongHop (mặc định 1) để ép tính trực tiếp khi đo P3.18; các tham số khác giống Base. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
 
-/* usp_KB07_TinhThang (Q06): tính và ghi kết quả một tháng; chạy lại thì thay thế, không cộng dồn (DELETE + INSERT một giao dịch).
-   sp_getapplock theo tháng (hai đợt cùng tháng xếp hàng). Đọc theo SNAPSHOT nếu KB08 đã bật ALLOW_SNAPSHOT_ISOLATION và người gọi
-   chưa mở giao dịch. Lỗi: 50072 @Thang sai; 50073 đơn giá sai; 50074 không lấy được applock. */
+/* usp_KB07_TinhThang (Q06): tính và thay thế kết quả một tháng, không cộng dồn; applock theo tháng.
+   Lỗi: 50072 @Thang sai; 50073 đơn giá sai; 50074 không lấy được applock. */
 CREATE OR ALTER PROCEDURE dbo.usp_KB07_TinhThang
     @Thang      DATE,                        -- ngày đầu tháng
-    @DonGiaBuoi DECIMAL(19,0) = 100000       -- GIẢ ĐỊNH: 100.000 VNĐ/buổi, tham số mô phỏng (GT12)
+    @DonGiaBuoi DECIMAL(19,0) = 100000       -- hoa hồng mô phỏng 100.000 VNĐ/buổi (GT12)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -152,9 +141,9 @@ CREATE OR ALTER PROCEDURE dbo.usp_KB07_Opt
     @TuThoiDiem      DATETIME2(0),
     @DenThoiDiem     DATETIME2(0),               -- nửa mở: [@TuThoiDiem, @DenThoiDiem)
     @MaPT            VARCHAR(20)   = NULL,       -- NULL = tất cả PT
-    @DonGiaBuoi      DECIMAL(19,0) = 100000,     -- GIẢ ĐỊNH: 100.000 VNĐ/buổi (GT12)
+    @DonGiaBuoi      DECIMAL(19,0) = 100000,     -- như Base (GT12)
     @KetQua          TINYINT       = 0,          -- 0 = cả hai result set, 1 = chỉ (1), 2 = chỉ (2) (như Base)
-    @DungBangTongHop BIT           = 1           -- 0 = luôn tính trực tiếp (để đo P3.18)
+    @DungBangTongHop BIT           = 1           -- 0 = luôn tính trực tiếp
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -237,9 +226,8 @@ BEGIN
 END
 GO
 
-/* usp_KB07_Opt_Apply: phương án so sánh P3.18 (OUTER APPLY TOP 1 thay LEFT JOIN theo khoảng), luôn tính trực tiếp, cùng chữ ký và
-   kết quả với Base. Số khoảng khớp lấy bằng COUNT(*) OVER () trong APPLY (trước khi TOP cắt) nên buổi chồng lấn hoặc thiếu căn cứ
-   vẫn được phát hiện như Base; PK (MaNhanVien, ThoiDiemBatDau) phục vụ mỗi APPLY bằng một seek. */
+/* usp_KB07_Opt_Apply: phương án so sánh, dùng OUTER APPLY TOP 1 thay LEFT JOIN theo khoảng. Kết quả giống Base:
+   COUNT(*) OVER () đếm trước khi TOP cắt nên vẫn phát hiện buổi chồng lấn hoặc thiếu căn cứ. */
 CREATE OR ALTER PROCEDURE dbo.usp_KB07_Opt_Apply
     @TuThoiDiem  DATETIME2(0),
     @DenThoiDiem DATETIME2(0),

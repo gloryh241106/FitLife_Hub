@@ -1,7 +1,7 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
 /* P3.07 - Đối chiếu usp_KB06_Opt / usp_KB06_BanChay_Opt với Base, kiểm TH_DOANHTHU_NGAY. Người làm: Hoang. Review: Son.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12 (cần KB06_01..03; chạy được cả khi đã hoàn tác partition bằng KB05_07_go_giai_phap.sql).
+   Chạy sau khi đo Base (cần KB06_01..03; chạy được cả khi đã hoàn tác partition bằng KB05_07_go_giai_phap.sql).
    Phần A (dữ liệu thật, GHI vào TH_DOANHTHU_NGAY): Opt = Base (EXCEPT hai chiều) cho các kỳ, từng chi nhánh + toàn công ty, gom tháng/ngày,
      ba biến thể Opt: V1 mặc định, V2 @HomNay = 15/11/2026, V3 @DungBangTongHop = 0; cửa sổ thanh toán 0..31 ngày; bảng = tính trực tiếp;
      làm mới 2 lần không đổi; bảng chưa làm mới tới gần đây / thiếu đầu.

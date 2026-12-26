@@ -1,13 +1,8 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
-/* P3.08 - KB05: chỉ mục IX_CHECKIN_MaCN_ThoiGianVao trên CHECKIN. Người làm: Hoang. Review: Thuy.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Phụ thuộc P3.01 (Trung): aligned trên partition scheme của CHECKIN (ps_CHECKIN_Tuan, cột ThoiGianVao) nếu đã có, nếu chưa thì
-   tạo ON [PRIMARY]; chạy được cả hai trường hợp. Schema thật: CHECKIN PK (MaCheckIn, MaCN), TrangThaiLuot IN (N'Đang mở', N'Đã đóng').
-   Phối hợp Trung: nếu KB01/KB09 đã có index (MaCN, ThoiGianVao) thì dùng chung, chỉ thêm INCLUDE (ThoiGianRa). Mỗi INSERT/UPDATE
-   check-in sửa thêm index này (25.000 + 25.000 lượt/ngày): đo lại KB01 (< 50 ms) và KB09 (P3.19).
-   GIẢ ĐỊNH: INCLUDE (ThoiGianRa, TrangThaiLuot); Base/Opt không đọc TrangThaiLuot, có thể bỏ để giảm chi phí ghi (P3.18).
-   Chạy lại được (DROP rồi CREATE). */
+/* P3.08 - KB05: chỉ mục IX_CHECKIN_MaCN_ThoiGianVao. Người làm: Hoang. Review: Thuy.
+   Chạy sau khi đo Base. Chạy lại được (DROP rồi CREATE). Nếu CHECKIN đã partition theo ThoiGianVao thì tạo aligned, chưa thì tạo ON [PRIMARY].
+   Đánh đổi: mỗi lần check-in, check-out phải ghi thêm chỉ mục này. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -17,8 +12,7 @@ IF EXISTS (SELECT 1 FROM sys.indexes
     DROP INDEX IX_CHECKIN_MaCN_ThoiGianVao ON dbo.CHECKIN;
 GO
 
--- CHECKIN đã được partition chưa (bất kể tên scheme của Trung), và cột partition là gì?
--- Bảng CHECKIN: PK (MaCheckIn, MaCN) clustered; partition tuần theo ThoiGianVao thì scheme phải gắn vào clustered index.
+-- CHECKIN đã partition chưa, theo cột nào? (đọc từ clustered index)
 DECLARE @TenPS SYSNAME, @CotPS SYSNAME;
 SELECT @TenPS = ps.name, @CotPS = col.name
 FROM sys.indexes i

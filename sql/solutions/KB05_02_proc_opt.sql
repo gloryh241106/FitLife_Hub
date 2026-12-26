@@ -1,11 +1,10 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
-/* P3.08 - KB05: bảng tổng hợp TH_LAPDAY_GIO (dẫn xuất, ngoài 18 quan hệ GĐ1). Người làm: Hoang. Review: Thuy.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Lưu TỔNG GIÂY (cộng được), không lưu tỷ lệ; tỷ lệ tính lại từ SucChuaToiDa hiện hành (D4: bảng tổng hợp, D9: khung 1 giờ).
-   GIẢ ĐỊNH: mỗi ngày làm mới ghi đủ 24 dòng giờ cho mỗi chi nhánh (8.640 dòng/tháng); lưới giờ mở cửa áp lúc đọc, và sự có mặt
-   của dòng (MaCN, Ngay) báo hiệu "ngày đã làm mới" để usp_KB05_Opt tự tính trực tiếp những ngày chưa làm mới.
-   Chạy lại được: DROP rồi tạo lại (dựng lại bằng usp_KB05_CapNhatTongHop). */
+/* P3.08 - KB05: bảng tổng hợp TH_LAPDAY_GIO, hàm và thủ tục Opt. Người làm: Hoang. Review: Thuy.
+   Chạy sau khi đo Base. Chạy lại sẽ dựng lại bảng rỗng, nạp bằng usp_KB05_CapNhatTongHop.
+   Lưu tổng giây (cộng được), tỷ lệ tính lúc đọc theo SucChuaToiDa. Ngày đã làm mới có đủ 24 dòng giờ cho mỗi chi nhánh.
+   Opt đọc bảng cho ngày đã làm mới, tính trực tiếp ngày còn lại nên vẫn đúng khi chưa làm mới.
+   Sửa giờ ra của ngày cũ thì làm mới lại ngày đó. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -28,17 +27,6 @@ CREATE TABLE dbo.TH_LAPDAY_GIO (
 GO
 -- Không thêm index/phân vùng: bảng nhỏ, PK clustered đủ.
 
-/* ======================================================================== */
-/* P3.08 - KB05: fn_KB05_TongHopGio, usp_KB05_CapNhatTongHop, usp_KB05_Opt. Người làm: Hoang. Review: Thuy.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   TH_LAPDAY_GIO tạo ở phần trên của file này; KB05_01_index là tùy chọn (chỉ khác tốc độ).
-   - fn_KB05_TongHopGio: logic Q02-Q05 của Base thành inline TVF, trả dòng thưa cho [@Tu, @Den); dùng chung cho làm mới và tính trực tiếp.
-   - usp_KB05_CapNhatTongHop (Q09): làm mới ngày ĐÃ ĐÓNG, DELETE + INSERT một giao dịch, sp_getapplock, idempotent.
-   - usp_KB05_Opt (Q10): cùng chữ ký/cột với Base. Ngày đã đóng và đã làm mới đọc từ TH_LAPDAY_GIO; ngày hiện tại và ngày chưa
-     làm mới tính trực tiếp, nên Opt luôn đúng kể cả khi quên làm mới (chỉ chậm hơn).
-   Sửa tay giờ ra ngày cũ (LG26) hoặc đóng lượt vắt qua nửa đêm sau khi làm mới: gọi lại usp_KB05_CapNhatTongHop cho ngày đó.
-   GIẢ ĐỊNH: "hôm nay" theo SYSDATETIME, ngày < hôm nay là đã đóng; lượt kéo dài tối đa 24 giờ và khung bắt đầu giờ chẵn (như Base).
-   Không đặt mức cô lập trong proc (SNAPSHOT chỉ có sau khi KB08 bật); báo cáo chỉ đọc nên không chặn check-in. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO

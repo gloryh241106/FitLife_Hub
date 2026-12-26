@@ -1,44 +1,14 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
-/* P3.07 - Partition HOADON theo tháng trên NgayLapHoaDon (KB06, D7). Người làm: Hoang. Review: Son.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Thứ tự KB06: 01 partition -> 02 index -> 03 bảng tổng hợp + proc Opt. Hoàn tác: KB05_07_go_giai_phap.sql (phần KB06).
-
-   LÝ DO (Chap07 T45-46; seminar-1 T8-T19): bảng lớn tăng theo thời gian, truy vấn doanh thu luôn lọc theo khoảng ngày, nên
-   partition RANGE theo ngày giúp loại partition (partition elimination) và quản trị theo kỳ (SWITCH/MERGE/archive từng tháng).
-   Làm đủ chuỗi bước của seminar-1: filegroup + file dữ liệu -> partition function -> partition scheme -> bảng/clustered index trên scheme.
-
-   BỐ CỤC (dữ liệu hiện tại NgayLapHoaDon từ 29/11/2025 đến 30/11/2026):
-   - pf_HOADON_Thang RANGE RIGHT, 17 mốc đầu tháng 01/11/2025 .. 01/03/2027 => 18 partition: partition 1 (< 01/11/2025, trống),
-     partition 2..14 = T11/2025..T11/2026 (13 tháng có dữ liệu), partition 15 = T12/2026, 16 = T01/2027, 17 = T02/2027,
-     18 = từ 01/03/2027 trở đi. Các tháng tương lai có sẵn chỗ, không cần SPLIT ngay.
-   - 6 filegroup theo QUÝ, mỗi filegroup một file .ndf trong thư mục dữ liệu mặc định của instance (SERVERPROPERTY
-     'InstanceDefaultDataPath'); tên có tiền tố tên database để DB thật và DB thử không trùng nhau:
-       <DB>_HD_2025Q4  <- partition 1..3   (trước T11/2025, T11, T12/2025)
-       <DB>_HD_2026Q1  <- partition 4..6   (T01..T03/2026)
-       <DB>_HD_2026Q2  <- partition 7..9   (T04..T06/2026)
-       <DB>_HD_2026Q3  <- partition 10..12 (T07..T09/2026)
-       <DB>_HD_2026Q4  <- partition 13..15 (T10..T12/2026)
-       <DB>_HD_2027Q1  <- partition 16..18 (T01/2027 trở đi)
-     Chia theo quý để vẫn thấy rõ lợi ích tách filegroup (sao lưu/khôi phục từng filegroup, đưa quý cũ sang ổ chậm) mà không phải
-     quản lý 18 file.
-   - clustered index CX_HOADON_NgayLapHoaDon trên ps_HOADON_Thang(NgayLapHoaDon); PK_HOADON (MaHoaDon) thành NONCLUSTERED trên
-     [PRIMARY] (không aligned, vì PK phải giữ MaHoaDon, không chứa cột partition).
-   Hệ quả: tra theo PK thêm một key lookup; muốn SWITCH phải bỏ PK; NC index tạo sau mà không ghi ON sẽ tự aligned.
-   Đổi PK là phần rủi ro nhất, làm trong MỘT giao dịch (lỗi là ROLLBACK): lưu và DROP mọi FK tham chiếu HOADON, DROP PK cũ,
-   tạo clustered trên ps, thêm PK nonclustered, tạo lại FK đúng định nghĩa cũ. Các bước tạo filegroup/file làm TRƯỚC giao dịch
-   (ALTER DATABASE ADD FILE không chạy được trong giao dịch). HOADON bị khóa Sch-M: chạy ngoài giờ.
-   Chạy lại được: nếu đã partition thì chỉ in thông báo và sys.partitions; filegroup/file đã có thì bỏ qua.
-   Cách thêm tháng tương lai (trước 01/03/2027): ALTER PARTITION SCHEME ps_HOADON_Thang NEXT USED [<filegroup>];
-   ALTER PARTITION FUNCTION pf_HOADON_Thang() SPLIT RANGE ('2027-04-01').
-
-   PHƯƠNG ÁN SO SÁNH P3.18 (mặc định KHÔNG dùng): tất cả partition cùng [PRIMARY], bỏ bước tạo filegroup/file:
-       CREATE PARTITION SCHEME ps_HOADON_Thang AS PARTITION pf_HOADON_Thang ALL TO ([PRIMARY]);
-   Cách đo: gỡ bằng KB05_07_go_giai_phap.sql, sửa đoạn tạo scheme theo mẫu trên, chạy lại, so Logical Reads (loại partition vẫn có tác dụng vì
-   nó dựa vào hàm partition, không phụ thuộc filegroup; khác biệt chỉ ở quản trị/I/O khi có nhiều ổ đĩa).
-   GIẢ ĐỊNH: PK hiện tại clustered trên (MaHoaDon), tên mới luôn là PK_HOADON (script gỡ dùng cùng tên).
-   GIẢ ĐỊNH: tiền tố CX_ cho tên clustered index (nhóm chưa có quy ước, có thể đổi).
-   GIẢ ĐỊNH: dữ liệu ngoài khoảng 01/11/2025..01/03/2027 vẫn đúng nhưng rơi vào partition đầu/cuối (cần SPLIT khi sang 2027-03). */
+/* P3.07 - KB06: partition HOADON theo tháng trên NgayLapHoaDon. Người làm: Hoang. Review: Son.
+   Chạy sau khi đo Base, ngoài giờ (khóa bảng). Thứ tự: 01 partition, 02 index, 03 proc. Hoàn tác: KB05_07_go_giai_phap.sql. Chạy lại được.
+   Lý do: báo cáo lọc theo khoảng ngày nên chỉ đọc partition liên quan (Chap07 T45-46; seminar-1 T8-T19).
+   - RANGE RIGHT, 17 mốc đầu tháng 11/2025 đến 03/2027, thành 18 partition; 6 filegroup theo quý, mỗi filegroup một file.
+     Tên filegroup có tiền tố tên CSDL để không trùng file giữa các CSDL.
+   - Clustered index chuyển sang NgayLapHoaDon; PK_HOADON (MaHoaDon) thành NONCLUSTERED trên [PRIMARY] vì không chứa cột partition,
+     nên tra theo PK thêm một key lookup.
+   - Đổi PK trong một giao dịch, lỗi thì ROLLBACK. ADD FILE không chạy được trong giao dịch nên làm trước.
+   Thêm tháng mới: ALTER PARTITION SCHEME ... NEXT USED, rồi ALTER PARTITION FUNCTION ... SPLIT RANGE. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO

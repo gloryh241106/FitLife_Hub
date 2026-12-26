@@ -30,8 +30,8 @@ CREATE OR ALTER PROCEDURE dbo.usp_KB07_Base
     @TuThoiDiem  DATETIME2(0),
     @DenThoiDiem DATETIME2(0),               -- nửa mở: [@TuThoiDiem, @DenThoiDiem)
     @MaPT        VARCHAR(20)   = NULL,       -- NULL = tất cả PT
-    @DonGiaBuoi  DECIMAL(19,0) = 100000,     -- GIẢ ĐỊNH: hoa hồng mô phỏng 100.000 VNĐ/buổi (GT12)
-    @KetQua      TINYINT       = 0           -- GIẢ ĐỊNH: 0 = cả hai result set, 1 = chỉ (1), 2 = chỉ (2) (để INSERT ... EXEC trong test)
+    @DonGiaBuoi  DECIMAL(19,0) = 100000,     -- hoa hồng mô phỏng 100.000 VNĐ/buổi (GT12)
+    @KetQua      TINYINT       = 0           -- 0 = cả hai result set, 1 = chỉ (1), 2 = chỉ (2)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -124,7 +124,7 @@ CREATE OR ALTER PROCEDURE dbo.usp_KB07_DieuChuyen
 AS
 BEGIN
     SET NOCOUNT ON;
-    -- GIẢ ĐỊNH: XACT_ABORT chỉ bật SAU các kiểm tra đầu vào, vì THROW khi đã bật sẽ hủy luôn giao dịch ngoài của người gọi.
+    -- Bật XACT_ABORT sau các kiểm tra đầu vào để THROW không hủy giao dịch ngoài của người gọi.
 
     IF @MaNhanVien IS NULL OR @ThoiDiem IS NULL OR @MaCNMoi IS NULL
         THROW 50035, N'KB07: thiếu tham số điều chuyển.', 1;

@@ -1,10 +1,14 @@
 ﻿USE CSDLNC_FITLIFE_HUB;
 GO
-/* P3.07 - Bảng tổng hợp TH_DOANHTHU_NGAY (KB06, Bảng 17, Q09/Q10; dẫn xuất, ngoài 18 quan hệ GĐ1). Người làm: Hoang. Review: Son.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Thứ tự: sau KB06_01/02; phần proc ở dưới cùng file. Một dòng cho mỗi (ngày thanh toán, chi nhánh bán) có hóa đơn Thành công; chỉ
-   usp_KB06_CapNhatTongHop ghi bảng này (không trigger, không thêm chi phí cho đường ghi nền KB03). Chỉ tạo nếu chưa có.
-   GIẢ ĐỊNH: ngày/chi nhánh không có hóa đơn Thành công thì không có dòng (như Base); DoanhThu >= 0 (TyLeGiamGia tối đa 100%). */
+/* P3.07 - KB06: bảng tổng hợp TH_DOANHTHU_NGAY, hàm và thủ tục Opt. Người làm: Hoang. Review: Son.
+   Chạy sau KB06_01, KB06_02. Chạy lại được. Quy tắc doanh thu và kết quả giống Base.
+   - Bảng có một dòng cho mỗi (ngày thanh toán, chi nhánh bán), chỉ do usp_KB06_CapNhatTongHop ghi, không dùng trigger.
+     Sửa trạng thái thanh toán của ngày cũ thì làm mới lại ngày đó; làm mới theo khoảng liên tục.
+   - Opt đọc bảng cho ngày đã đóng trong khoảng đã làm mới, phần còn lại tính trực tiếp.
+   - Loại partition bằng điều kiện NgayLapHoaDon từ @CuaSoNgay ngày trước kỳ. Giả định hóa đơn được thanh toán trong
+     @CuaSoNgay ngày (mặc định 31, kiểm bằng KB06_doi_chieu.sql); NULL thì tắt điều kiện.
+   - Đọc theo SNAPSHOT nếu CSDL đã bật và người gọi chưa mở giao dịch.
+   - @HomNay chỉ để thử; @DungBangTongHop = 0 để đo riêng partition và chỉ mục. */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -32,22 +36,6 @@ ELSE
     PRINT N'KB06_03: TH_DOANHTHU_NGAY đã có, giữ nguyên.';
 GO
 
-/* ======================================================================== */
-/* P3.07 - fn_KB06_DoanhThuNgay, usp_KB06_CapNhatTongHop, usp_KB06_Opt, usp_KB06_BanChay_Opt (CN25). Người làm: Hoang. Review: Son.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Thứ tự: sau KB06_01/02 và bảng TH_DOANHTHU_NGAY ở trên. Chạy lại được (CREATE OR ALTER). Cùng quy tắc doanh thu với usp_KB06_Base; Opt trả cùng tập kết
-   quả, cột, thứ tự như Base.
-   - TH_DOANHTHU_NGAY do usp_KB06_CapNhatTongHop làm mới (xóa rồi chèn lại, idempotent, không trigger); proc thanh toán KB03/KB08
-     không phải sửa. Khi trạng thái Thành công bị đổi hồi tố, gọi lại cho ngày thanh toán cũ ("Hủy" hiểu là không Thành công).
-   - Chỉ ghi ngày < hôm nay (dòng một phần của hôm nay sẽ bị tin là đầy đủ vào ngày mai). Opt đọc bảng cho ngày < hôm nay và tính
-     trực tiếp phần còn lại; chỉ tin bảng trong [MIN(Ngay), MAX(Ngay)], nên bảng chưa làm mới tới gần đây vẫn cho kết quả đúng.
-     Làm mới theo khoảng LIÊN TỤC.
-   - Loại partition: truy vấn trực tiếp thêm NgayLapHoaDon >= DATEADD(DAY, -@CuaSoNgay, @Tu) AND NgayLapHoaDon < @Den.
-     GIẢ ĐỊNH: 0 <= ThoiDiemThanhToan - NgayLapHoaDon <= @CuaSoNgay (mặc định 31, kiểm bằng KB06_doi_chieu.sql); NULL tắt điều kiện.
-   - Khóa: làm mới dùng sp_getapplock + DELETE/INSERT một giao dịch. Nếu KB08 đã bật ALLOW_SNAPSHOT_ISOLATION thì làm mới và báo cáo
-     Opt đọc theo SNAPSHOT (không đổi mức cô lập khi người gọi đã mở giao dịch).
-   - Tham số kỹ thuật cuối chữ ký (có mặc định): @CuaSoNgay, @HomNay (NULL = hôm nay, để thử), @DungBangTongHop (0 = chỉ partition + index, P3.18).
-   GIẢ ĐỊNH: @MaCN không tồn tại trả tập rỗng như Base (không báo lỗi). */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO

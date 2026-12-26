@@ -3,11 +3,7 @@ GO
 /* Gỡ giải pháp KB05, KB06, KB07 về Base (ba phần: KB07, KB05, KB06). Người làm: Hoang.
    Phần nào chưa cài thì bỏ qua; chạy lại được. Không xóa hai index dùng chung của KB06_02 (KB08/KB10 cần). */
 
-/* P3.06 - KB07: gỡ giải pháp Opt, về Base. Người làm: Hoang. Review: Trung.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Gỡ usp_KB07_Opt, usp_KB07_Opt_Apply, usp_KB07_TinhThang, TH_HOAHONG_*, IX_LICHHEN_ThoiGianBatDau (và IX_..._P318 nếu có).
-   Không đụng usp_KB07_Base/SaiChiNhanhHienTai/DieuChuyen, fn_NoiCongTacTaiThoiDiem, PK/UX/trigger LICHSU_CONGTAC. Chạy lại được;
-   dữ liệu đã tổng hợp trong TH_* sẽ mất. */
+-- KB07: gỡ thủ tục Opt, bảng TH_HOAHONG_* (mất dữ liệu đã tính) và chỉ mục. Giữ nguyên các đối tượng của Base.
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -30,11 +26,7 @@ BEGIN
 END
 GO
 
-/* ======================================================================== */
-/* P3.08 - KB05: gỡ toàn bộ giải pháp, về cấu hình Base. Người làm: Hoang.
-   Gỡ indexed view, usp_KB05_Opt, usp_KB05_CapNhatTongHop, fn_KB05_TongHopGio, TH_LAPDAY_GIO, IX_CHECKIN_MaCN_ThoiGianVao.
-   Không đụng usp_KB05_Base và partition pf_/ps_CHECKIN_Tuan (của Trung). Nếu Trung dùng chung IX_CHECKIN_MaCN_ThoiGianVao
-   cho KB01/KB09 thì bỏ dòng DROP INDEX. Chạy lại được. */
+-- KB05: gỡ thủ tục, hàm, bảng TH_LAPDAY_GIO và chỉ mục. Giữ Base và partition của CHECKIN.
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -49,18 +41,9 @@ IF EXISTS (SELECT 1 FROM sys.indexes
     DROP INDEX IX_CHECKIN_MaCN_ThoiGianVao ON dbo.CHECKIN;
 GO
 
-/* ======================================================================== */
-/* P3.07 - Hoàn tác KB06_01: đưa HOADON về BASELINE. Người làm: Hoang. Review: Son.
-   -- CHỈ CHẠY SAU P2.09 (baseline) VÀ SAU HỌP H2 10/12
-   Kết quả: PK_HOADON CLUSTERED trên [PRIMARY], không còn CX_HOADON_NgayLapHoaDon, ps_/pf_HOADON_Thang; FK tạo lại đúng định nghĩa cũ;
-   các filegroup/file <DB>_HD_* do KB06_01 tạo được gỡ nếu đã trống.
-   Một giao dịch cho phần cấu trúc bảng (lỗi là ROLLBACK); gỡ file/filegroup làm SAU giao dịch (ALTER DATABASE không chạy trong
-   giao dịch). Chạy lại được: đã ở baseline thì chỉ in thông báo (và dọn filegroup còn sót nếu có).
-   KHÔNG xóa index dùng chung IX_HOADON_ThoiDiemThanhToan, IX_CHITIET_HOADON_MaHoaDon (của KB08/KB10/Thùy, xem KB06_02): index
-   NONCLUSTERED nào trên HOADON còn nằm trên ps_HOADON_Thang (aligned) đều được chuyển về [PRIMARY], giữ nguyên định nghĩa
-   (khóa + ASC/DESC, INCLUDE, WHERE, UNIQUE) bằng CREATE ... WITH (DROP_EXISTING = ON) ON [PRIMARY]; ps không thể DROP khi còn index trên nó.
-   KHÔNG xóa TH_DOANHTHU_NGAY và proc Opt (vẫn đúng, chỉ chậm hơn).
-   GIẢ ĐỊNH: PK sau hoàn tác luôn tên PK_HOADON. Chưa xử lý tùy chọn index (FILLFACTOR, IGNORE_DUP_KEY...): index của nhóm đều mặc định. */
+/* KB06: đưa HOADON về Base (PK_HOADON clustered trên [PRIMARY], không partition). Đổi cấu trúc trong một giao dịch, lỗi thì ROLLBACK.
+   Chỉ mục dùng chung đang aligned được chuyển về [PRIMARY], giữ định nghĩa, vì partition scheme không DROP được khi còn chỉ mục trên nó.
+   Giữ TH_DOANHTHU_NGAY và thủ tục Opt (vẫn đúng, chỉ chậm hơn). */
 SET ANSI_NULLS ON;
 SET QUOTED_IDENTIFIER ON;
 GO
@@ -176,9 +159,8 @@ BEGIN
 END
 GO
 
--- 6. Gỡ file + filegroup <DB>_HD_* do KB06_01 tạo (ngoài giao dịch). Chỉ gỡ khi không còn partition scheme nào dùng và file đã trống;
---    không gỡ được thì chỉ cảnh báo (không làm hỏng phần hoàn tác ở trên).
---    Lưu ý: file đã gỡ vẫn hiện trong sys.database_files với state OFFLINE cho tới lần BACKUP LOG kế tiếp (recovery FULL); đây là bình thường.
+-- 6. Gỡ file và filegroup do KB06_01 tạo, chỉ khi đã trống; không gỡ được thì cảnh báo.
+--    File đã gỡ còn hiện OFFLINE tới lần BACKUP LOG kế tiếp (recovery FULL).
 DECLARE @FG SYSNAME, @sql2 NVARCHAR(MAX);
 DECLARE cur2 CURSOR LOCAL FAST_FORWARD FOR
     SELECT fg.name FROM sys.filegroups fg
