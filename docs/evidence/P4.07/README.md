@@ -23,6 +23,12 @@ Sau thử API, hai đơn KB03 của vùng KBTEST_CN bán hai sản phẩm, tồn
 
 ![KB04 Opt hết hàng](KB04_Opt.png)
 
+Bản Base, chụp ngày 26/12/2026 trên FitLifeHub_Demo_Thuy_P509:
+
+![KB03 Base thanh toán thành công](KB03_Base.png)
+
+![KB04 Base thanh toán thành công](KB04_Base.png)
+
 ## Máy thứ hai (Hoàng, 22/12/2026)
 
 SQL Server 17.0.1165.4, Node 24.11.0, bản gộp của `main` và nhánh này. Trình cài chạy với `-DuGiaiPhap`, tức cài thêm mọi chỉ mục và phân vùng `CHECKIN`, `HOADON`. [Nhật ký](may_thu_hai.txt).
