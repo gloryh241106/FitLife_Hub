@@ -73,6 +73,7 @@ export function createApp({ config, adapter }) {
     if (error.type === 'entity.too.large') return res.status(413).json({ error: { code: 'BODY_TOO_LARGE', message: 'Nội dung yêu cầu quá lớn.' } });
     const sqlNumber = error.number || error.originalError?.info?.number;
     if (sqlNumber === 2627 || sqlNumber === 2601) return res.status(409).json({ error: { code: 'DUPLICATE', message: 'Mã đã tồn tại.', sqlNumber } });
+    if (sqlNumber === 1222) return res.status(409).json({ error: { code: 'LOCK_TIMEOUT', message: 'Yêu cầu khác đang giữ dữ liệu này quá 5 giây. Thử lại sau.', sqlNumber } });
     if (sqlNumber === 547) {
       const constraint = error.message.match(/\b(?:CK|FK)_\w+/)?.[0];
       const message = error.message.includes('REFERENCE') ? 'Không xóa được vì dữ liệu khác đang tham chiếu' : constraint?.startsWith('FK_') ? 'Mã tham chiếu không tồn tại' : 'Dữ liệu vi phạm ràng buộc';

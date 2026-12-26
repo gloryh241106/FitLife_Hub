@@ -148,6 +148,10 @@ test('multiple recordsets, empty table columns, and business errors survive API 
     const result = await request('/scenarios/KB03/run', runBody());
     assert.equal(result.status, 422); assert.equal(result.body.error.sqlNumber, 51007);
   });
+  await withApi(readConfig({}), { async execute() { throw Object.assign(new Error('Lock request time out period exceeded.'), { number: 1222 }); } }, async request => {
+    const result = await request('/scenarios/KB03/run', runBody());
+    assert.equal(result.status, 409); assert.equal(result.body.error.code, 'LOCK_TIMEOUT');
+  });
 });
 
 test('catalog paging and search are read-only, errors never return a connection string', async () => {

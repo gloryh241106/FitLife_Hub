@@ -29,7 +29,7 @@ export const scenarios = [
     procedures: { Base: 'dbo.usp_KB01_Base', Opt: 'dbo.usp_KB01_Opt' }, fields: checkIn('750001') },
   { id: 'KB02', title: 'Đặt lịch PT', owner: 'Trung', status: 'ready', writes: true,
     description: 'Đặt một buổi tập với PT, kiểm tra quyền và lịch trùng.',
-    note: 'Để thấy lỗi của Base: mở hai cửa sổ, nhập độ trễ 5000 ms, cùng PT, hai khung giờ lệch nhau 30 phút, khác mã lịch hẹn và hội viên (42004 với quyền 63, 42005 với quyền 74), rồi chạy cùng lúc.',
+    note: 'Để thấy lỗi của Base: mở hai cửa sổ, nhập độ trễ 3000 ms, cùng PT, hai khung giờ lệch nhau 30 phút, khác mã lịch hẹn và hội viên (42004 với quyền 63, 42005 với quyền 74), rồi chạy cùng lúc.',
     procedures: { Base: 'dbo.usp_KB02_Base', Opt: 'dbo.usp_KB02_Opt' },
     fields: [field('MaLichHen', 'Mã lịch hẹn (mới)', 'bigint', '72001'), field('MaHoiVien', 'Mã hội viên', 'bigint', '42004'), field('MaSoHuuGoi', 'Mã quyền', 'bigint', '63'), field('MaPT', 'Mã PT', 'varchar', 'NV007', { length: 20 }), field('MaCN', 'Mã chi nhánh', 'varchar', 'CN02', { length: 20 }), field('ThoiGianBatDau', 'Giờ bắt đầu', 'datetime', '2026-12-02T10:00:00'), field('ThoiGianKetThuc', 'Giờ kết thúc', 'datetime', '2026-12-02T11:00:00'), delay()] },
   ...['KB03', 'KB04'].map(id => ({
@@ -55,7 +55,7 @@ export const scenarios = [
     fields: [field('MaCN', 'Mã chi nhánh', 'varchar', 'CN01', { length: 20 }), field('TuNgay', 'Từ thời điểm', 'datetime', '2026-11-01T00:00:00'), field('DenNgay', 'Đến thời điểm', 'datetime', '2026-12-01T00:00:00'), field('ChoGiay', 'Chờ giữa hai lần đọc (giây)', 'int', 0, { min: 0, max: 15 })] },
   { id: 'KB09', title: 'Check-in đồng thời', owner: 'Trung', status: 'ready', writes: true,
     description: 'Hai thiết bị gửi check-in của cùng một hội viên.',
-    note: 'Để thấy lỗi của Base: mở hai cửa sổ, nhập độ trễ 5000 ms, cùng hội viên, khác mã check-in, rồi chạy cùng lúc. Chỉ mục UX_CHECKIN_DangMo cũng chặn lỗi này, nên muốn thấy hai lượt mở thì CSDL phải chưa có chỉ mục đó.',
+    note: 'Để thấy lỗi của Base: mở hai cửa sổ, nhập độ trễ 3000 ms, cùng hội viên, khác mã check-in, rồi chạy cùng lúc. Chỉ mục UX_CHECKIN_DangMo cũng chặn lỗi này, nên muốn thấy hai lượt mở thì CSDL phải chưa có chỉ mục đó.',
     procedures: { Base: 'dbo.usp_KB09_Base', Opt: 'dbo.usp_KB09_Opt' }, fields: [...checkIn('750002'), delay()] },
   { id: 'KB10', title: 'Loyalty hội viên', owner: 'Sơn', status: 'ready', writes: true,
     description: 'Chạy luồng thanh toán của KB10 và cập nhật Loyalty.',

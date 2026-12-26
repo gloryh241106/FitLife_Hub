@@ -103,7 +103,7 @@ Mở `http://127.0.0.1:5173`. Mặc định chạy dữ liệu minh họa, khôn
 | `KB05_doi_chieu.sql`, `KB06_doi_chieu.sql`, `KB07_doi_chieu.sql`, `KB05_07_kiem_tay.sql` | Opt phải bằng Base (85, 32, 20 ca); kiểm tay Base | Sau khi cài giải pháp |
 | `KB08_phien_A_baocao.sql`, `KB08_phien_B_thanhtoan.sql` | Hai phiên SSMS để thấy phantom read: mở phiên A, trong 15 giây chạy phiên B ở tab khác | Khi thử mức cô lập KB08 |
 | `KB10_HOIVIEN_kiem_thu_toan_ven.sql`, `P2.01_kiem_tra_LG30.sql` | Ràng buộc hội viên, Loyalty; khoảng công tác không chồng lấn | Sau khi cài thủ tục |
-| `P407_cai_demo.ps1` | Tạo CSDL demo mới: bảng, dữ liệu, thủ tục; thêm `-DuGiaiPhap` để cài mọi chỉ mục và phân vùng | Khi cần chạy ứng dụng với SQL Server |
+| `P407_cai_demo.ps1` | Tạo CSDL demo mới: bảng, dữ liệu, thủ tục; thêm `-DuGiaiPhap` để cài mọi chỉ mục, phân vùng và nạp bảng tổng hợp | Khi cần chạy ứng dụng với SQL Server |
 
 ### sql/baseline
 

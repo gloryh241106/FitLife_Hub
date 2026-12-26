@@ -1,6 +1,6 @@
 # Windows PowerShell 5.1, local SQL Server. Creates a NEW test database only.
 param([ValidatePattern('^FitLifeHub_Demo_[A-Za-z0-9_]+$')][string]$Database='FitLifeHub_Demo_P407',
-    [switch]$DuGiaiPhap)  # cài thêm mọi chỉ mục và phân vùng của KB01, 02, 05-10
+    [switch]$DuGiaiPhap)  # cài thêm chỉ mục, phân vùng và nạp bảng tổng hợp tháng 08-11/2026
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName Microsoft.VisualBasic
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -69,6 +69,9 @@ try {
     foreach ($file in 'KB05_02_proc_opt','KB06_03_proc_opt','KB07_02_proc_opt','KB03_02_index') { Install-DemoFile "solutions/$file.sql" }
     if ($DuGiaiPhap) {
         foreach ($file in 'KB01_02_partition','KB01_03_index','KB05_01_index','KB02_02_index','KB06_01_partition_hoadon','KB06_02_index','KB07_01_index','KB08_02_index','KB10_02_index') { Install-DemoFile "solutions/$file.sql" }
+        # Nạp bảng tổng hợp KB05-07; để trống thì Opt phải tính trực tiếp, không nhanh hơn Base.
+        Invoke-DemoBatch "EXEC dbo.usp_KB05_CapNhatTongHop '2026-08-01','2026-12-01'; EXEC dbo.usp_KB06_CapNhatTongHop '2026-08-01','2026-12-01';"
+        foreach ($thang in '2026-08-01','2026-09-01','2026-10-01','2026-11-01') { Invoke-DemoBatch "EXEC dbo.usp_KB07_TinhThang '$thang';" }
     }
     Install-DemoFile 'tests/KB03_KB04_fixture.sql'
     Invoke-DemoBatch "EXEC dbo.usp_KB0304_ChuanBi 'KB03'; EXEC dbo.usp_KB0304_ChuanBi 'KB04';"
