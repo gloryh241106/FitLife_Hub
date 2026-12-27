@@ -117,6 +117,17 @@ Cách nhanh, khoảng một phút, tạo CSDL demo riêng (chi tiết: [P5.12](d
 powershell -NoProfile -ExecutionPolicy Bypass -File sql/tests/P407_cai_demo.ps1 -Database FitLifeHub_Demo_1 -DuGiaiPhap
 ```
 
+Yêu cầu: Windows, SQL Server 2025 instance mặc định trên `localhost`, đăng nhập bằng tài khoản Windows có quyền tạo CSDL. Trình cài không hỗ trợ trực tiếp Docker, SQLEXPRESS hoặc LocalDB.
+
+Sau khi trình cài báo READY, chạy trong SSMS để nạp bảng tổng hợp cho KB05, KB06, KB07. Nếu bỏ qua, Opt vẫn cho kết quả đúng nhưng chưa thể hiện mức cải thiện thời gian như báo cáo:
+
+```sql
+USE FitLifeHub_Demo_1;
+EXEC dbo.usp_KB05_CapNhatTongHop '2026-11-01', '2026-12-01';
+EXEC dbo.usp_KB06_CapNhatTongHop '2026-08-01', '2026-12-01';
+EXEC dbo.usp_KB07_TinhThang '2026-11-01';
+```
+
 Cách từng bước, dùng khi cần đo Base trước:
 
 1. Chạy `sql/ddl/01_...` đến `06_...` theo thứ tự. File 01 tự tạo CSDL `CSDLNC_FITLIFE_HUB` nếu chưa có, và mỗi file DDL tự chuyển sang CSDL đó bằng `USE`, nên không bao giờ tạo nhầm vào `master`. Hoặc chạy một lần bằng `sql/ddl/00_chay_tat_ca.sql` (SSMS: bật Query > SQLCMD Mode, sửa biến `ThuMuc`), file này chạy 01..06, kiểm thử ràng buộc và `99_kiem_tra_schema.sql`, gặp lỗi thì dừng.
